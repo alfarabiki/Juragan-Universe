@@ -11,3 +11,4 @@
 2026-12-10T03:05:45Z | browser-v29-sectors | exit=1 | PYTHONUTF8=1 python tests/browser_v29_sectors.py
 2026-12-10T03:06:34Z | browser_v29 | exit=0 | python tools/run_browser.py tests/browser_v29.py
 2026-12-10T03:06:46Z | browser_v29_sectors | exit=0 | python tools/run_browser.py tests/browser_v29_sectors.py
+2026-12-10T03:15:45Z | soak-v30 | exit=0 | node tools/soak-v30.cjs 10 30
