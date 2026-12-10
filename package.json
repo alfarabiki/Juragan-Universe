@@ -1,0 +1,16 @@
+{
+  "name": "juragan-universe-alpha",
+  "version": "29.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "simulate": "node tools/simulate.cjs",
+    "soak": "node tools/soak-v22.cjs",
+    "server": "node server/index.cjs",
+    "build:web": "node deploy/prepare-web.cjs",
+    "soak:kitchen": "node tools/soak-v29.cjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 123456789,
+    "origin": "Tabungan pertama",
+    "day": 10,
+    "level": 133,
+    "cash": 1479000,
+    "served": 392,
+    "sectors": [
+      "warung",
+      "kos",
+      "gym",
+      "laundry",
+      "retail"
+    ],
+    "valid": true
+  },
+  {
+    "seed": 239482,
+    "origin": "Warisan Bapak",
+    "day": 10,
+    "level": 133,
+    "cash": 785000,
+    "served": 394,
+    "sectors": [
+      "warung",
+      "kos",
+      "gym",
+      "laundry",
+      "retail"
+    ],
+    "valid": true
+  },
+  {
+    "seed": 345,
+    "origin": "Mimpi mahasiswa",
+    "day": 11,
+    "level": 142,
+    "cash": 1070000,
+    "served": 419,
+    "sectors": [
+      "warung",
+      "kos",
+      "gym",
+      "laundry",
+      "retail"
+    ],
+    "valid": true
+  }
+]

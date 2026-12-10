@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: V13 migration preserves existing money, room, member and save integrity
+ok 1 - V13 migration preserves existing money, room, member and save integrity
+  ---
+  duration_ms: 6.100361
+  type: 'test'
+  ...
+# Subtest: V13 sick worker earns less, dependents consume budget and savings remain separate
+ok 2 - V13 sick worker earns less, dependents consume budget and savings remain separate
+  ---
+  duration_ms: 2.582475
+  type: 'test'
+  ...
+# Subtest: V13 household costs lower affordability and protected amount is not discretionary
+ok 3 - V13 household costs lower affordability and protected amount is not discretionary
+  ---
+  duration_ms: 0.500836
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.158602

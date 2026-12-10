@@ -1,0 +1,2 @@
+Validated GLB files: 38
+Baked GLB meshes: 38

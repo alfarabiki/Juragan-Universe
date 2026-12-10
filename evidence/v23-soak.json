@@ -1,0 +1,167 @@
+{
+  "scenario": "organic initial capital, hired staff, automation, scheduled station purchase and maintenance; no seed cash injection",
+  "worlds": 16,
+  "totalDays": 480,
+  "results": [
+    {
+      "seed": 1,
+      "days": 30,
+      "stations": 4,
+      "served": 985,
+      "waste": 0,
+      "missed": 4,
+      "cash": 7090000,
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 30,
+      "stations": 4,
+      "served": 955,
+      "waste": 0,
+      "missed": 5,
+      "cash": 6901000,
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 30,
+      "stations": 4,
+      "served": 881,
+      "waste": 1,
+      "missed": 5,
+      "cash": 6473000,
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 30,
+      "stations": 4,
+      "served": 889,
+      "waste": 2,
+      "missed": 15,
+      "cash": 6596000,
+      "valid": true
+    },
+    {
+      "seed": 5,
+      "days": 30,
+      "stations": 4,
+      "served": 948,
+      "waste": 0,
+      "missed": 6,
+      "cash": 6744000,
+      "valid": true
+    },
+    {
+      "seed": 6,
+      "days": 30,
+      "stations": 4,
+      "served": 1001,
+      "waste": 0,
+      "missed": 1,
+      "cash": 7141000,
+      "valid": true
+    },
+    {
+      "seed": 7,
+      "days": 30,
+      "stations": 4,
+      "served": 950,
+      "waste": 0,
+      "missed": 4,
+      "cash": 6785000,
+      "valid": true
+    },
+    {
+      "seed": 8,
+      "days": 30,
+      "stations": 4,
+      "served": 958,
+      "waste": 2,
+      "missed": 2,
+      "cash": 6697000,
+      "valid": true
+    },
+    {
+      "seed": 9,
+      "days": 30,
+      "stations": 4,
+      "served": 969,
+      "waste": 0,
+      "missed": 0,
+      "cash": 6936000,
+      "valid": true
+    },
+    {
+      "seed": 10,
+      "days": 30,
+      "stations": 4,
+      "served": 893,
+      "waste": 0,
+      "missed": 16,
+      "cash": 6424000,
+      "valid": true
+    },
+    {
+      "seed": 11,
+      "days": 30,
+      "stations": 4,
+      "served": 957,
+      "waste": 0,
+      "missed": 4,
+      "cash": 6768000,
+      "valid": true
+    },
+    {
+      "seed": 12,
+      "days": 30,
+      "stations": 4,
+      "served": 980,
+      "waste": 0,
+      "missed": 0,
+      "cash": 6894000,
+      "valid": true
+    },
+    {
+      "seed": 13,
+      "days": 30,
+      "stations": 4,
+      "served": 1043,
+      "waste": 0,
+      "missed": 0,
+      "cash": 7440000,
+      "valid": true
+    },
+    {
+      "seed": 14,
+      "days": 30,
+      "stations": 4,
+      "served": 963,
+      "waste": 0,
+      "missed": 6,
+      "cash": 6887000,
+      "valid": true
+    },
+    {
+      "seed": 15,
+      "days": 30,
+      "stations": 4,
+      "served": 1042,
+      "waste": 0,
+      "missed": 0,
+      "cash": 7302000,
+      "valid": true
+    },
+    {
+      "seed": 16,
+      "days": 30,
+      "stations": 4,
+      "served": 927,
+      "waste": 1,
+      "missed": 9,
+      "cash": 6719000,
+      "valid": true
+    }
+  ]
+}

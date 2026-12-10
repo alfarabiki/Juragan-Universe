@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: V13 migration preserves existing money, room, member and save integrity
+ok 1 - V13 migration preserves existing money, room, member and save integrity
+  ---
+  duration_ms: 3.968728
+  type: 'test'
+  ...
+# Subtest: V13 sick worker earns less, dependents consume budget and savings remain separate
+ok 2 - V13 sick worker earns less, dependents consume budget and savings remain separate
+  ---
+  duration_ms: 2.939416
+  type: 'test'
+  ...
+# Subtest: V13 household costs lower affordability and protected amount is not discretionary
+ok 3 - V13 household costs lower affordability and protected amount is not discretionary
+  ---
+  duration_ms: 0.977695
+  type: 'test'
+  ...
+# Subtest: V14 mutual affinity and choice; exclusive reciprocal partner; separate money
+ok 4 - V14 mutual affinity and choice; exclusive reciprocal partner; separate money
+  ---
+  duration_ms: 3.866506
+  type: 'test'
+  ...
+# Subtest: V14 opt-out and remote contact cannot create relationship
+ok 5 - V14 opt-out and remote contact cannot create relationship
+  ---
+  duration_ms: 0.400866
+  type: 'test'
+  ...
+# Subtest: V14 commitment and separation update both partners
+ok 6 - V14 commitment and separation update both partners
+  ---
+  duration_ms: 0.498492
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.795385

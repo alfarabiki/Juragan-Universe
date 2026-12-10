@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: V28 table move blocks while occupied; validated move retains ownership and cash
+ok 1 - V28 table move blocks while occupied; validated move retains ownership and cash
+  ---
+  duration_ms: 5.572605
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57.979049

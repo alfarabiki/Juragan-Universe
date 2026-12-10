@@ -1,0 +1,272 @@
+
+> juragan-universe-alpha@8.0.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: seed repeatable; different seeds yield different worlds
+ok 1 - seed repeatable; different seeds yield different worlds
+  ---
+  duration_ms: 7.878285
+  type: 'test'
+  ...
+# Subtest: procurement ledger and invalid quantity
+ok 2 - procurement ledger and invalid quantity
+  ---
+  duration_ms: 1.401896
+  type: 'test'
+  ...
+# Subtest: order cook serve consumes inputs and pays from NPC
+ok 3 - order cook serve consumes inputs and pays from NPC
+  ---
+  duration_ms: 1.626827
+  type: 'test'
+  ...
+# Subtest: employee delegation serves customers
+ok 4 - employee delegation serves customers
+  ---
+  duration_ms: 2.348936
+  type: 'test'
+  ...
+# Subtest: level gate and job skip no world advance or duplicate charge
+ok 5 - level gate and job skip no world advance or duplicate charge
+  ---
+  duration_ms: 2.586763
+  type: 'test'
+  ...
+# Subtest: natural completion and blocked duplicate
+ok 6 - natural completion and blocked duplicate
+  ---
+  duration_ms: 0.42721
+  type: 'test'
+  ...
+# Subtest: simulated purchase idempotent; unknown receipt rejected
+ok 7 - simulated purchase idempotent; unknown receipt rejected
+  ---
+  duration_ms: 0.212543
+  type: 'test'
+  ...
+# Subtest: cross-business same NPC and ledger
+ok 8 - cross-business same NPC and ledger
+  ---
+  duration_ms: 4.018793
+  type: 'test'
+  ...
+# Subtest: save roundtrip and tamper check
+ok 9 - save roundtrip and tamper check
+  ---
+  duration_ms: 1.258832
+  type: 'test'
+  ...
+# Subtest: 50 seeded runs, bounded state and balanced ledgers
+ok 10 - 50 seeded runs, bounded state and balanced ledgers
+  ---
+  duration_ms: 156.403578
+  type: 'test'
+  ...
+# Subtest: FIFO spoilage and inventory reconciliation
+ok 11 - FIFO spoilage and inventory reconciliation
+  ---
+  duration_ms: 2.124652
+  type: 'test'
+  ...
+# Subtest: supplier selection changes actual cost
+ok 12 - supplier selection changes actual cost
+  ---
+  duration_ms: 0.25648
+  type: 'test'
+  ...
+# Subtest: delegation replenishes stock and controls cleanliness
+ok 13 - delegation replenishes stock and controls cleanliness
+  ---
+  duration_ms: 0.835357
+  type: 'test'
+  ...
+# Subtest: sector capacity and stock management
+ok 14 - sector capacity and stock management
+  ---
+  duration_ms: 0.198535
+  type: 'test'
+  ...
+# Subtest: laundry capacity and actual service settlement
+ok 15 - laundry capacity and actual service settlement
+  ---
+  duration_ms: 0.716394
+  type: 'test'
+  ...
+# Subtest: leases and memberships do not charge before due date
+ok 16 - leases and memberships do not charge before due date
+  ---
+  duration_ms: 0.62176
+  type: 'test'
+  ...
+# Subtest: invalid save shapes safely rejected
+ok 17 - invalid save shapes safely rejected
+  ---
+  duration_ms: 0.151817
+  type: 'test'
+  ...
+# Subtest: 100 seeds: 14 simulated days, all sectors active, no negative balances
+ok 18 - 100 seeds: 14 simulated days, all sectors active, no negative balances
+  ---
+  duration_ms: 524.669954
+  type: 'test'
+  ...
+# Subtest: natural progression from origin through all five businesses, without unlocking or injecting money
+ok 19 - natural progression from origin through all five businesses, without unlocking or injecting money
+  ---
+  duration_ms: 11.145042
+  type: 'test'
+  ...
+# Subtest: deterministic travel, one physical location, elapsed minute accounting
+ok 20 - deterministic travel, one physical location, elapsed minute accounting
+  ---
+  duration_ms: 193.153087
+  type: 'test'
+  ...
+# Subtest: NPC at hospital cannot place food order; treatment pays external provider once and recovers
+ok 21 - NPC at hospital cannot place food order; treatment pays external provider once and recovers
+  ---
+  duration_ms: 14.933031
+  type: 'test'
+  ...
+# Subtest: social interactions require co-location and are reciprocal
+ok 22 - social interactions require co-location and are reciprocal
+  ---
+  duration_ms: 4.561607
+  type: 'test'
+  ...
+# Subtest: low condition and gym usage can create an injury, leading to medical visit
+ok 23 - low condition and gym usage can create an injury, leading to medical visit
+  ---
+  duration_ms: 13.166632
+  type: 'test'
+  ...
+# Subtest: 20 seeded worlds, 10 days, shared ledgers and routes valid
+ok 24 - 20 seeded worlds, 10 days, shared ledgers and routes valid
+  ---
+  duration_ms: 1232.484799
+  type: 'test'
+  ...
+# Subtest: mutual social plans require both NPCs to be interested and physically together
+ok 25 - mutual social plans require both NPCs to be interested and physically together
+  ---
+  duration_ms: 0.531179
+  type: 'test'
+  ...
+# Subtest: serialized world preserves journey, health, room and financial state
+ok 26 - serialized world preserves journey, health, room and financial state
+  ---
+  duration_ms: 15.483832
+  type: 'test'
+  ...
+# Subtest: all 90 inter-place pedestrian routes connected, no blocked cells and no diagonal shortcuts
+ok 27 - all 90 inter-place pedestrian routes connected, no blocked cells and no diagonal shortcuts
+  ---
+  duration_ms: 75.877537
+  type: 'test'
+  ...
+# Subtest: legacy in-flight journey migration preserves deadline and builds path
+ok 28 - legacy in-flight journey migration preserves deadline and builds path
+  ---
+  duration_ms: 1.944783
+  type: 'test'
+  ...
+# Subtest: route cache isolated from save mutation
+ok 29 - route cache isolated from save mutation
+  ---
+  duration_ms: 0.135816
+  type: 'test'
+  ...
+# Subtest: V6 migration preserves ledger, occupants and IDs
+ok 30 - V6 migration preserves ledger, occupants and IDs
+  ---
+  duration_ms: 9.695155
+  type: 'test'
+  ...
+# Subtest: room footprint, corridor, move and sell; no charge on rejection
+ok 31 - room footprint, corridor, move and sell; no charge on rejection
+  ---
+  duration_ms: 2.001656
+  type: 'test'
+  ...
+# Subtest: every simulated minute checked, deterministic noise and victim effect; resolve exactly once
+ok 32 - every simulated minute checked, deterministic noise and victim effect; resolve exactly once
+  ---
+  duration_ms: 3.290458
+  type: 'test'
+  ...
+# Subtest: cat incident affects hygiene; cleaning and pet care prevent immediate replay
+ok 33 - cat incident affects hygiene; cleaning and pet care prevent immediate replay
+  ---
+  duration_ms: 6.399476
+  type: 'test'
+  ...
+# Subtest: AC prevents heat complaint but raises electricity costs
+ok 34 - AC prevents heat complaint but raises electricity costs
+  ---
+  duration_ms: 4.447942
+  type: 'test'
+  ...
+# Subtest: rent charged once at due date, not by legacy engine
+ok 35 - rent charged once at due date, not by legacy engine
+  ---
+  duration_ms: 17.073389
+  type: 'test'
+  ...
+# Subtest: café construction uses real job clock and diamond; sales debit shared NPC budget
+ok 36 - café construction uses real job clock and diamond; sales debit shared NPC budget
+  ---
+  duration_ms: 16.496816
+  type: 'test'
+  ...
+# Subtest: room expansion syncs capacity
+ok 37 - room expansion syncs capacity
+  ---
+  duration_ms: 0.644978
+  type: 'test'
+  ...
+# Subtest: 30 seeded multi-business worlds for 10 game days, no invariant failure
+ok 38 - 30 seeded multi-business worlds for 10 game days, no invariant failure
+  ---
+  duration_ms: 610.706709
+  type: 'test'
+  ...
+# Subtest: migrate legacy save without losing balances
+ok 39 - migrate legacy save without losing balances
+  ---
+  duration_ms: 1.604894
+  type: 'test'
+  ...
+# Subtest: furniture placement, collision, capacity, move and resale
+ok 40 - furniture placement, collision, capacity, move and resale
+  ---
+  duration_ms: 0.53129
+  type: 'test'
+  ...
+# Subtest: blocked construction and sector restriction
+ok 41 - blocked construction and sector restriction
+  ---
+  duration_ms: 0.396976
+  type: 'test'
+  ...
+# Subtest: NPC daily schedule and social memory are deterministic
+ok 42 - NPC daily schedule and social memory are deterministic
+  ---
+  duration_ms: 19.331278
+  type: 'test'
+  ...
+# Subtest: 25 seeded V6 worlds keep valid property, NPC and accounting
+ok 43 - 25 seeded V6 worlds keep valid property, NPC and accounting
+  ---
+  duration_ms: 123.415394
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1575.67299

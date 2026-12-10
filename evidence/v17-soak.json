@@ -1,0 +1,73 @@
+{
+  "scenario": "seeded funding and XP fixture; not organic progression",
+  "worlds": 4,
+  "stage": "17",
+  "daysPerWorld": 20,
+  "totalDays": 80,
+  "results": [
+    {
+      "seed": 1,
+      "days": 20,
+      "accepted": 8,
+      "occupied": 8,
+      "members": 8,
+      "ptSessions": 20,
+      "monthlyRent": 0,
+      "trainingCompleted": 140,
+      "injuries": 7,
+      "relationships": 8,
+      "savings": 1710358,
+      "rivalSales": 637,
+      "floors": 2,
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 20,
+      "accepted": 8,
+      "occupied": 8,
+      "members": 8,
+      "ptSessions": 20,
+      "monthlyRent": 0,
+      "trainingCompleted": 140,
+      "injuries": 6,
+      "relationships": 8,
+      "savings": 1642942,
+      "rivalSales": 590,
+      "floors": 2,
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 20,
+      "accepted": 8,
+      "occupied": 8,
+      "members": 8,
+      "ptSessions": 20,
+      "monthlyRent": 0,
+      "trainingCompleted": 139,
+      "injuries": 4,
+      "relationships": 7,
+      "savings": 1595622,
+      "rivalSales": 637,
+      "floors": 2,
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 20,
+      "accepted": 8,
+      "occupied": 8,
+      "members": 8,
+      "ptSessions": 19,
+      "monthlyRent": 0,
+      "trainingCompleted": 132,
+      "injuries": 5,
+      "relationships": 8,
+      "savings": 1493619,
+      "rivalSales": 643,
+      "floors": 2,
+      "valid": true
+    }
+  ]
+}

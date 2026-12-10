@@ -1,0 +1,634 @@
+
+> juragan-universe-alpha@29.0.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: room is paid individually, cannot furnish or list before ownership; no auto occupancy
+ok 1 - room is paid individually, cannot furnish or list before ownership; no auto occupancy
+  ---
+  duration_ms: 38.616348
+  type: 'test'
+  ...
+# Subtest: monthly affordability, liquid balance and pet restriction independently enforced
+ok 2 - monthly affordability, liquid balance and pet restriction independently enforced
+  ---
+  duration_ms: 6.354728
+  type: 'test'
+  ...
+# Subtest: application then owner approval debits same NPC budget exactly once, locks 30-day contract
+ok 3 - application then owner approval debits same NPC budget exactly once, locks 30-day contract
+  ---
+  duration_ms: 2.484919
+  type: 'test'
+  ...
+# Subtest: changed quote expires; applicant cannot be charged after repricing
+ok 4 - changed quote expires; applicant cannot be charged after repricing
+  ---
+  duration_ms: 2.128839
+  type: 'test'
+  ...
+# Subtest: gym and PT use recurring affordability, trainer slots and rolling PT spend
+ok 5 - gym and PT use recurring affordability, trainer slots and rolling PT spend
+  ---
+  duration_ms: 27.338663
+  type: 'test'
+  ...
+# Subtest: legacy opened rooms preserved and closed room slots migrated without free inventory
+ok 6 - legacy opened rooms preserved and closed room slots migrated without free inventory
+  ---
+  duration_ms: 0.433035
+  type: 'test'
+  ...
+# Subtest: 30-day renewal uses locked rent; default exits and returns room to market
+ok 7 - 30-day renewal uses locked rent; default exits and returns room to market
+  ---
+  duration_ms: 1.985716
+  type: 'test'
+  ...
+# Subtest: new capacity after paid expansion is unowned and empty
+ok 8 - new capacity after paid expansion is unowned and empty
+  ---
+  duration_ms: 0.594695
+  type: 'test'
+  ...
+# Subtest: discretionary spending preserves accrued monthly commitments; emergency balance remains available
+ok 9 - discretionary spending preserves accrued monthly commitments; emergency balance remains available
+  ---
+  duration_ms: 5.72394
+  type: 'test'
+  ...
+# Subtest: seed repeatable; different seeds yield different worlds
+ok 10 - seed repeatable; different seeds yield different worlds
+  ---
+  duration_ms: 3.569002
+  type: 'test'
+  ...
+# Subtest: procurement ledger and invalid quantity
+ok 11 - procurement ledger and invalid quantity
+  ---
+  duration_ms: 0.502638
+  type: 'test'
+  ...
+# Subtest: order cook serve consumes inputs and pays from NPC
+ok 12 - order cook serve consumes inputs and pays from NPC
+  ---
+  duration_ms: 1.159977
+  type: 'test'
+  ...
+# Subtest: employee delegation serves customers
+ok 13 - employee delegation serves customers
+  ---
+  duration_ms: 1.090533
+  type: 'test'
+  ...
+# Subtest: level gate and job skip no world advance or duplicate charge
+ok 14 - level gate and job skip no world advance or duplicate charge
+  ---
+  duration_ms: 0.916975
+  type: 'test'
+  ...
+# Subtest: natural completion and blocked duplicate
+ok 15 - natural completion and blocked duplicate
+  ---
+  duration_ms: 0.298615
+  type: 'test'
+  ...
+# Subtest: simulated purchase idempotent; unknown receipt rejected
+ok 16 - simulated purchase idempotent; unknown receipt rejected
+  ---
+  duration_ms: 0.328098
+  type: 'test'
+  ...
+# Subtest: cross-business same NPC and ledger
+ok 17 - cross-business same NPC and ledger
+  ---
+  duration_ms: 2.222728
+  type: 'test'
+  ...
+# Subtest: save roundtrip and tamper check
+ok 18 - save roundtrip and tamper check
+  ---
+  duration_ms: 0.626583
+  type: 'test'
+  ...
+# Subtest: 50 seeded runs, bounded state and balanced ledgers
+ok 19 - 50 seeded runs, bounded state and balanced ledgers
+  ---
+  duration_ms: 91.082883
+  type: 'test'
+  ...
+# Subtest: FIFO spoilage and inventory reconciliation
+ok 20 - FIFO spoilage and inventory reconciliation
+  ---
+  duration_ms: 0.287157
+  type: 'test'
+  ...
+# Subtest: supplier selection changes actual cost
+ok 21 - supplier selection changes actual cost
+  ---
+  duration_ms: 0.123463
+  type: 'test'
+  ...
+# Subtest: delegation replenishes stock and controls cleanliness
+ok 22 - delegation replenishes stock and controls cleanliness
+  ---
+  duration_ms: 0.612822
+  type: 'test'
+  ...
+# Subtest: sector capacity and stock management
+ok 23 - sector capacity and stock management
+  ---
+  duration_ms: 0.183793
+  type: 'test'
+  ...
+# Subtest: laundry capacity and actual service settlement
+ok 24 - laundry capacity and actual service settlement
+  ---
+  duration_ms: 0.679021
+  type: 'test'
+  ...
+# Subtest: leases and memberships do not charge before due date
+ok 25 - leases and memberships do not charge before due date
+  ---
+  duration_ms: 0.346216
+  type: 'test'
+  ...
+# Subtest: invalid save shapes safely rejected
+ok 26 - invalid save shapes safely rejected
+  ---
+  duration_ms: 0.103083
+  type: 'test'
+  ...
+# Subtest: 100 seeds: 14 simulated days, all sectors active, no negative balances
+ok 27 - 100 seeds: 14 simulated days, all sectors active, no negative balances
+  ---
+  duration_ms: 373.016439
+  type: 'test'
+  ...
+# Subtest: natural progression from origin through all five businesses, without unlocking or injecting money
+ok 28 - natural progression from origin through all five businesses, without unlocking or injecting money
+  ---
+  duration_ms: 7.425804
+  type: 'test'
+  ...
+# Subtest: visit needs mutual affinity, consent, policy and physical co-location
+ok 29 - visit needs mutual affinity, consent, policy and physical co-location
+  ---
+  duration_ms: 3.267273
+  type: 'test'
+  ...
+# Subtest: visitor must arrive with host, leaves after time, no duplicated visit
+ok 30 - visitor must arrive with host, leaves after time, no duplicated visit
+  ---
+  duration_ms: 0.619101
+  type: 'test'
+  ...
+# Subtest: rule change cancels planned visit and health prevents attendance
+ok 31 - rule change cancels planned visit and health prevents attendance
+  ---
+  duration_ms: 0.444672
+  type: 'test'
+  ...
+# Subtest: nighttime noisy guest affects only physically present neighbour and generates complaint once
+ok 32 - nighttime noisy guest affects only physically present neighbour and generates complaint once
+  ---
+  duration_ms: 1.0275
+  type: 'test'
+  ...
+# Subtest: deterministic travel, one physical location, elapsed minute accounting
+ok 33 - deterministic travel, one physical location, elapsed minute accounting
+  ---
+  duration_ms: 135.273474
+  type: 'test'
+  ...
+# Subtest: NPC at hospital cannot place food order; treatment pays external provider once and recovers
+ok 34 - NPC at hospital cannot place food order; treatment pays external provider once and recovers
+  ---
+  duration_ms: 26.281579
+  type: 'test'
+  ...
+# Subtest: social interactions require co-location and are reciprocal
+ok 35 - social interactions require co-location and are reciprocal
+  ---
+  duration_ms: 1.488986
+  type: 'test'
+  ...
+# Subtest: low condition and gym usage can create an injury, leading to medical visit
+ok 36 - low condition and gym usage can create an injury, leading to medical visit
+  ---
+  duration_ms: 7.055561
+  type: 'test'
+  ...
+# Subtest: 20 seeded worlds, 10 days, shared ledgers and routes valid
+ok 37 - 20 seeded worlds, 10 days, shared ledgers and routes valid
+  ---
+  duration_ms: 1174.23625
+  type: 'test'
+  ...
+# Subtest: mutual social plans require both NPCs to be interested and physically together
+ok 38 - mutual social plans require both NPCs to be interested and physically together
+  ---
+  duration_ms: 0.535848
+  type: 'test'
+  ...
+# Subtest: serialized world preserves journey, health, room and financial state
+ok 39 - serialized world preserves journey, health, room and financial state
+  ---
+  duration_ms: 25.928824
+  type: 'test'
+  ...
+# Subtest: all 90 inter-place pedestrian routes connected, no blocked cells and no diagonal shortcuts
+ok 40 - all 90 inter-place pedestrian routes connected, no blocked cells and no diagonal shortcuts
+  ---
+  duration_ms: 62.01995
+  type: 'test'
+  ...
+# Subtest: legacy in-flight journey migration preserves deadline and builds path
+ok 41 - legacy in-flight journey migration preserves deadline and builds path
+  ---
+  duration_ms: 2.595654
+  type: 'test'
+  ...
+# Subtest: route cache isolated from save mutation
+ok 42 - route cache isolated from save mutation
+  ---
+  duration_ms: 0.205156
+  type: 'test'
+  ...
+# Subtest: V6 migration preserves ledger, occupants and IDs
+ok 43 - V6 migration preserves ledger, occupants and IDs
+  ---
+  duration_ms: 7.972566
+  type: 'test'
+  ...
+# Subtest: room footprint, corridor, move and sell; no charge on rejection
+ok 44 - room footprint, corridor, move and sell; no charge on rejection
+  ---
+  duration_ms: 0.949153
+  type: 'test'
+  ...
+# Subtest: every simulated minute checked, deterministic noise and victim effect; resolve exactly once
+ok 45 - every simulated minute checked, deterministic noise and victim effect; resolve exactly once
+  ---
+  duration_ms: 5.228032
+  type: 'test'
+  ...
+# Subtest: cat incident affects hygiene; cleaning and pet care prevent immediate replay
+ok 46 - cat incident affects hygiene; cleaning and pet care prevent immediate replay
+  ---
+  duration_ms: 0.504061
+  type: 'test'
+  ...
+# Subtest: AC prevents heat complaint but raises electricity costs
+ok 47 - AC prevents heat complaint but raises electricity costs
+  ---
+  duration_ms: 0.868723
+  type: 'test'
+  ...
+# Subtest: rent charged once at due date, not by legacy engine
+ok 48 - rent charged once at due date, not by legacy engine
+  ---
+  duration_ms: 3.374833
+  type: 'test'
+  ...
+# Subtest: café construction uses real job clock and diamond; sales debit shared NPC budget
+ok 49 - café construction uses real job clock and diamond; sales debit shared NPC budget
+  ---
+  duration_ms: 2.567631
+  type: 'test'
+  ...
+# Subtest: room expansion syncs capacity
+ok 50 - room expansion syncs capacity
+  ---
+  duration_ms: 0.305355
+  type: 'test'
+  ...
+# Subtest: 30 seeded multi-business worlds for 10 game days, no invariant failure
+ok 51 - 30 seeded multi-business worlds for 10 game days, no invariant failure
+  ---
+  duration_ms: 432.556157
+  type: 'test'
+  ...
+# Subtest: migrate legacy save without losing balances
+ok 52 - migrate legacy save without losing balances
+  ---
+  duration_ms: 1.669605
+  type: 'test'
+  ...
+# Subtest: furniture placement, collision, capacity, move and resale
+ok 53 - furniture placement, collision, capacity, move and resale
+  ---
+  duration_ms: 0.552533
+  type: 'test'
+  ...
+# Subtest: blocked construction and sector restriction
+ok 54 - blocked construction and sector restriction
+  ---
+  duration_ms: 0.310272
+  type: 'test'
+  ...
+# Subtest: NPC daily schedule and social memory are deterministic
+ok 55 - NPC daily schedule and social memory are deterministic
+  ---
+  duration_ms: 20.035031
+  type: 'test'
+  ...
+# Subtest: 25 seeded V6 worlds keep valid property, NPC and accounting
+ok 56 - 25 seeded V6 worlds keep valid property, NPC and accounting
+  ---
+  duration_ms: 110.894382
+  type: 'test'
+  ...
+# Subtest: V13 migration preserves existing money, room, member and save integrity
+ok 57 - V13 migration preserves existing money, room, member and save integrity
+  ---
+  duration_ms: 3.509654
+  type: 'test'
+  ...
+# Subtest: V13 sick worker earns less, dependents consume budget and savings remain separate
+ok 58 - V13 sick worker earns less, dependents consume budget and savings remain separate
+  ---
+  duration_ms: 2.574662
+  type: 'test'
+  ...
+# Subtest: V13 household costs lower affordability and protected amount is not discretionary
+ok 59 - V13 household costs lower affordability and protected amount is not discretionary
+  ---
+  duration_ms: 0.469789
+  type: 'test'
+  ...
+# Subtest: V14 mutual affinity and choice; exclusive reciprocal partner; separate money
+ok 60 - V14 mutual affinity and choice; exclusive reciprocal partner; separate money
+  ---
+  duration_ms: 3.84321
+  type: 'test'
+  ...
+# Subtest: V14 opt-out and remote contact cannot create relationship
+ok 61 - V14 opt-out and remote contact cannot create relationship
+  ---
+  duration_ms: 0.40962
+  type: 'test'
+  ...
+# Subtest: V14 commitment and separation update both partners
+ok 62 - V14 commitment and separation update both partners
+  ---
+  duration_ms: 0.637338
+  type: 'test'
+  ...
+# Subtest: V15 PT charges exactly once, capacity and daily limit enforced, equipment purchase tracked
+ok 63 - V15 PT charges exactly once, capacity and daily limit enforced, equipment purchase tracked
+  ---
+  duration_ms: 4.675499
+  type: 'test'
+  ...
+# Subtest: V15 completed program affects fitness or triggers hospital path; no phantom payment
+ok 64 - V15 completed program affects fitness or triggers hospital path; no phantom payment
+  ---
+  duration_ms: 16.617736
+  type: 'test'
+  ...
+# Subtest: V15 rejects absent and injured NPCs and does not consume money
+ok 65 - V15 rejects absent and injured NPCs and does not consume money
+  ---
+  duration_ms: 0.465733
+  type: 'test'
+  ...
+# Subtest: V15 save migration and deterministic seeded simulation
+ok 66 - V15 save migration and deterministic seeded simulation
+  ---
+  duration_ms: 119.346127
+  type: 'test'
+  ...
+# Subtest: V15 injury from completed exercise reaches hospital and creates medical expense
+ok 67 - V15 injury from completed exercise reaches hospital and creates medical expense
+  ---
+  duration_ms: 7.890395
+  type: 'test'
+  ...
+# Subtest: floor requires open kos and funds
+ok 68 - floor requires open kos and funds
+  ---
+  duration_ms: 3.370446
+  type: 'test'
+  ...
+# Subtest: paid construction, no premature rooms or repeat payment
+ok 69 - paid construction, no premature rooms or repeat payment
+  ---
+  duration_ms: 56.530278
+  type: 'test'
+  ...
+# Subtest: diamond quote stale and replay rejected; no double completion
+ok 70 - diamond quote stale and replay rejected; no double completion
+  ---
+  duration_ms: 1.133277
+  type: 'test'
+  ...
+# Subtest: new room requires purchase and bed before listing
+ok 71 - new room requires purchase and bed before listing
+  ---
+  duration_ms: 14.36392
+  type: 'test'
+  ...
+# Subtest: V15 save migrated without losing cash or room fixtures
+ok 72 - V15 save migrated without losing cash or room fixtures
+  ---
+  duration_ms: 3.705034
+  type: 'test'
+  ...
+# Subtest: rival purchase debits NPC and external expense, not player
+ok 73 - rival purchase debits NPC and external expense, not player
+  ---
+  duration_ms: 3.390998
+  type: 'test'
+  ...
+# Subtest: rival refuses repeat, poor NPC, wrong location, stockout
+ok 74 - rival refuses repeat, poor NPC, wrong location, stockout
+  ---
+  duration_ms: 0.499894
+  type: 'test'
+  ...
+# Subtest: player pricing changes relative offer attractiveness
+ok 75 - player pricing changes relative offer attractiveness
+  ---
+  duration_ms: 0.352405
+  type: 'test'
+  ...
+# Subtest: seeded market simulation valid with actual external sales
+ok 76 - seeded market simulation valid with actual external sales
+  ---
+  duration_ms: 178.95051
+  type: 'test'
+  ...
+# Subtest: V19 menu purchase, stock, sale and ledger conservation
+ok 77 - V19 menu purchase, stock, sale and ledger conservation
+  ---
+  duration_ms: 3.865654
+  type: 'test'
+  ...
+# Subtest: V19 reject stock overflow, invalid price, closed cafe and unaffordable purchase
+ok 78 - V19 reject stock overflow, invalid price, closed cafe and unaffordable purchase
+  ---
+  duration_ms: 0.650939
+  type: 'test'
+  ...
+# Subtest: V19 legacy migration preserves cash and old cafe settings
+ok 79 - V19 legacy migration preserves cash and old cafe settings
+  ---
+  duration_ms: 1.615574
+  type: 'test'
+  ...
+# (node:11202) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: sandbox purchase replay, cross account, conflicting sku, spend, insufficient funds
+ok 80 - sandbox purchase replay, cross account, conflicting sku, spend, insufficient funds
+  ---
+  duration_ms: 3.069639
+  type: 'test'
+  ...
+# Subtest: cloud CAS save, isolation, invalid data, durable SQLite reopen
+ok 81 - cloud CAS save, isolation, invalid data, durable SQLite reopen
+  ---
+  duration_ms: 21.197762
+  type: 'test'
+  ...
+# Subtest: HTTP sandbox auth, cookie, save and admin isolation
+ok 82 - HTTP sandbox auth, cookie, save and admin isolation
+  ---
+  duration_ms: 76.504414
+  type: 'test'
+  ...
+# Subtest: production mode fails closed
+ok 83 - production mode fails closed
+  ---
+  duration_ms: 0.319966
+  type: 'test'
+  ...
+# Subtest: one physical stove; recruiting does not add equipment
+ok 84 - one physical stove; recruiting does not add equipment
+  ---
+  duration_ms: 4.706576
+  type: 'test'
+  ...
+# Subtest: expansion debits exactly once per purchased slot; maximum four
+ok 85 - expansion debits exactly once per purchased slot; maximum four
+  ---
+  duration_ms: 1.587143
+  type: 'test'
+  ...
+# Subtest: plate ready then eating; payment once and seat held
+ok 86 - plate ready then eating; payment once and seat held
+  ---
+  duration_ms: 8.938774
+  type: 'test'
+  ...
+# Subtest: closed, broken, repair and missing ingredients are explicit
+ok 87 - closed, broken, repair and missing ingredients are explicit
+  ---
+  duration_ms: 5.057507
+  type: 'test'
+  ...
+# Subtest: cancel cooked order tracks waste and frees station without refund
+ok 88 - cancel cooked order tracks waste and frees station without refund
+  ---
+  duration_ms: 0.784607
+  type: 'test'
+  ...
+# Subtest: expired cooked order tracks waste
+ok 89 - expired cooked order tracks waste
+  ---
+  duration_ms: 1.104924
+  type: 'test'
+  ...
+# Subtest: insufficient funds show reason; credit alternative or cancel
+ok 90 - insufficient funds show reason; credit alternative or cancel
+  ---
+  duration_ms: 1.315278
+  type: 'test'
+  ...
+# Subtest: V22 migration preserves old in-flight orders; reject corrupt station
+ok 91 - V22 migration preserves old in-flight orders; reject corrupt station
+  ---
+  duration_ms: 0.96105
+  type: 'test'
+  ...
+# Subtest: seat sale cannot strand customers
+ok 92 - seat sale cannot strand customers
+  ---
+  duration_ms: 2.063372
+  type: 'test'
+  ...
+# Subtest: staff skips blocked order instead of stalling the service queue
+ok 93 - staff skips blocked order instead of stalling the service queue
+  ---
+  duration_ms: 1.120608
+  type: 'test'
+  ...
+# Subtest: V24 six recipes, menu gating, ingredient costs and FIFO consumption
+ok 94 - V24 six recipes, menu gating, ingredient costs and FIFO consumption
+  ---
+  duration_ms: 6.508598
+  type: 'test'
+  ...
+# Subtest: V24 last menu protected, disabled item is not selected by new orders
+ok 95 - V24 last menu protected, disabled item is not selected by new orders
+  ---
+  duration_ms: 48.384228
+  type: 'test'
+  ...
+# Subtest: V24 new perishables expire, stock and ledger reconcile
+ok 96 - V24 new perishables expire, stock and ledger reconcile
+  ---
+  duration_ms: 37.334451
+  type: 'test'
+  ...
+# Subtest: V25 distinct station wear, unavailable slot skipped
+ok 97 - V25 distinct station wear, unavailable slot skipped
+  ---
+  duration_ms: 5.964958
+  type: 'test'
+  ...
+# Subtest: V25 bought stations, cap and migration preserve ongoing orders
+ok 98 - V25 bought stations, cap and migration preserve ongoing orders
+  ---
+  duration_ms: 1.227156
+  type: 'test'
+  ...
+# Subtest: V26 service transfers exactly one plate and one payment; dirty after dining
+ok 99 - V26 service transfers exactly one plate and one payment; dirty after dining
+  ---
+  duration_ms: 2.608001
+  type: 'test'
+  ...
+# Subtest: V26 blocked plate service gives remedy and keeps order and cash
+ok 100 - V26 blocked plate service gives remedy and keeps order and cash
+  ---
+  duration_ms: 1.450659
+  type: 'test'
+  ...
+# Subtest: V26 automated dish wash is accounted
+ok 101 - V26 automated dish wash is accounted
+  ---
+  duration_ms: 1.314247
+  type: 'test'
+  ...
+# Subtest: V28 table move blocks while occupied; validated move retains ownership and cash
+ok 102 - V28 table move blocks while occupied; validated move retains ownership and cash
+  ---
+  duration_ms: 1.55188
+  type: 'test'
+  ...
+# Subtest: V29 rejects tampered plate and station ledgers
+ok 103 - V29 rejects tampered plate and station ledgers
+  ---
+  duration_ms: 0.849425
+  type: 'test'
+  ...
+1..103
+# tests 103
+# suites 0
+# pass 103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1499.101294

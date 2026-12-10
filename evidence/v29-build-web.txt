@@ -1,0 +1,5 @@
+
+> juragan-universe-alpha@29.0.0 build:web
+> node deploy/prepare-web.cjs
+
+Web assets prepared; not an APK

@@ -1,0 +1,3 @@
+Android tooling probe: adb, emulator, sdkmanager, gradle not found on PATH.
+GitHub probe: git ls-remote https://github.com/ionic-team/capacitor.git HEAD -> Could not resolve host: github.com.
+Web build preparation executed successfully. No native package generated.

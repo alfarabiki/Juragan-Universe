@@ -1,0 +1,17 @@
+# V18 visual follow-up / V19–V22 checkpoint (development only)
+Baseline: original V18 zip; 76/76 tests rerun. Keep prior logs intact. V19 included because it was between V18 and V20. No release approval.
+
+## V18 follow-up — design
+Carry over 38 original GLB, both orientations and camera. CSS refinements: clearer panel depth, focus outline, muted sage/cream, responsive wrapping and input sizes. No new mesh or native GPU verification. Preserve reference screenshot and visual design V18. Browser renderer remains Canvas2D fallback.
+
+## V19 — cafe vertical slice
+`src/sector-v19.js` extends V18 entrypoint. Two optional products (roti bakar, es kopi susu) independently priced, enabled, stocked with cash, consumed only by visiting NPCs with discretionary budget. Old cafe drink remains available under prior engine. New menu purchase: stock order -> ledger debit -> enabled stock -> NPC journey to cafe -> eligibility/cooldown -> debit NPC -> player ledger credit -> hunger/energy -> memory and bounded history. No duplicate purchases inside cooldown. Menu choice currently chooses cheapest eligible new item, does not yet model ingredients individually, seating duration/queue, staff or service capacity across all menu sales. Hospital remains an external service; full sector expansion not complete. Legacy migration adds defaults without changing balance. Three new node tests. V19 engine regression 79/79.
+
+## V20 — server sandbox
+`server/store.cjs`: SQLite transaction, guest account, hashed session token, revision-CAS backup, independent demo wallet journal, idempotent SKU credit and spend. `server/index.cjs`: loopback-only HTTP, guest cookie, content-type and origin check, admin bearer check, restricted static files. `owner.html`: separate sandbox metrics; no real revenue. Guest backup calls from game account panel; offline export/import validates save and confirms overwrite. Wallet sandbox HTTP endpoints are deliberately NOT connected to local game acceleration; client save can contain demo values and cannot grant server wallet. Server production startup fails closed. No payment provider, refund, real authentication or payment processing implemented. Session expiry/revocation server side, rate limits, MFA/RBAC, encrypted production storage, TLS, audit, recovery and authoritative job integration remain release blockers. V20 tests 4/4; wallet soak 20 accounts, 1000 credits, 500 spends, 1500 replay requests, integrity pass.
+
+## V21 — deployment preparation
+Manifest/icon/service worker static assets only, no API caching; `deploy/prepare-web.cjs` copies the web build. Capacitor config prepared with provisional app ID; no native packages installed. Android SDK, adb, emulator, Gradle unavailable; git DNS failure. No APK/AAB, signing, physical-device validation or iOS project. PWA offline installation unverified in browser environment. Refer to DEPLOYMENT.md.
+
+## V22 — integration and release gate
+Full regression 83/83. Funded fixture 8 worlds x 30 game days = 240 cumulative days, 2779 additional cafe menu sales, 8/8 state validation. This is not organic progression. Chromium mocked-storage smoke: cafe stock and enable, account panel, portrait bounds, no page errors. Node HTTP integration: guest auth, SQLite revision save, cross-account isolation, owner authorization; no browser-origin cloud test. Keep all evidence. No native GPU context. NO-GO for public launch. Prior V18 limitations still apply. This checkpoint is a tested increment, not a complete universe or final release.

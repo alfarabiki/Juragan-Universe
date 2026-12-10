@@ -1,0 +1,65 @@
+{
+  "scenario": "seeded funding and XP fixture; not organic progression",
+  "worlds": 4,
+  "stage": "14",
+  "daysPerWorld": 15,
+  "totalDays": 60,
+  "results": [
+    {
+      "seed": 1,
+      "days": 15,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 5,
+      "monthlyRent": 0,
+      "trainingCompleted": 0,
+      "injuries": 0,
+      "relationships": 7,
+      "savings": 1150549,
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 15,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 6,
+      "monthlyRent": 0,
+      "trainingCompleted": 0,
+      "injuries": 0,
+      "relationships": 9,
+      "savings": 1190295,
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 15,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 7,
+      "monthlyRent": 0,
+      "trainingCompleted": 0,
+      "injuries": 0,
+      "relationships": 8,
+      "savings": 1104985,
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 15,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 8,
+      "monthlyRent": 0,
+      "trainingCompleted": 0,
+      "injuries": 0,
+      "relationships": 8,
+      "savings": 1036683,
+      "valid": true
+    }
+  ]
+}

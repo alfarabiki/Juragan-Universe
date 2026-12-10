@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: rival purchase debits NPC and external expense, not player
+ok 1 - rival purchase debits NPC and external expense, not player
+  ---
+  duration_ms: 3.07694
+  type: 'test'
+  ...
+# Subtest: rival refuses repeat, poor NPC, wrong location, stockout
+ok 2 - rival refuses repeat, poor NPC, wrong location, stockout
+  ---
+  duration_ms: 0.559302
+  type: 'test'
+  ...
+# Subtest: player pricing changes relative offer attractiveness
+ok 3 - player pricing changes relative offer attractiveness
+  ---
+  duration_ms: 0.301479
+  type: 'test'
+  ...
+# Subtest: seeded market simulation valid with actual external sales
+ok 4 - seeded market simulation valid with actual external sales
+  ---
+  duration_ms: 147.24054
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.813284

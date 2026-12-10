@@ -1,0 +1,2 @@
+Renderer: {'renderer': 'Canvas2D fallback', 'frames': 16, 'models': 0}
+PASS: start, rendered frames, property purchase, camera, NPC detail, hospital, cafe, mobile viewport, invariant, no JS errors. No GPU or device claim.

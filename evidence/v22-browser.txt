@@ -1,0 +1,2 @@
+Renderer: {'renderer': 'Canvas2D fallback', 'frames': 32, 'models': 0}
+PASS: cafe stock and toggle, account panel, portrait bounds, engine integrity; mocked browser storage.

@@ -1,0 +1,212 @@
+{
+  "scenario": "organic starting cash, automated staff, scheduled equipment expansion & maintenance; new recipes enabled unless legacy",
+  "mode": "full",
+  "worlds": 12,
+  "totalDays": 360,
+  "results": [
+    {
+      "seed": 1,
+      "days": 30,
+      "stations": 4,
+      "served": 999,
+      "waste": 0,
+      "missed": 1,
+      "cash": 6820200,
+      "washed": 996,
+      "stationUses": [
+        653,
+        327,
+        16,
+        4
+      ],
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 30,
+      "stations": 4,
+      "served": 947,
+      "waste": 1,
+      "missed": 1,
+      "cash": 6357200,
+      "washed": 944,
+      "stationUses": [
+        654,
+        276,
+        12,
+        6
+      ],
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 30,
+      "stations": 4,
+      "served": 906,
+      "waste": 1,
+      "missed": 8,
+      "cash": 5951600,
+      "washed": 903,
+      "stationUses": [
+        654,
+        241,
+        11,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 30,
+      "stations": 4,
+      "served": 886,
+      "waste": 0,
+      "missed": 15,
+      "cash": 6183400,
+      "washed": 883,
+      "stationUses": [
+        662,
+        207,
+        14,
+        4
+      ],
+      "valid": true
+    },
+    {
+      "seed": 5,
+      "days": 30,
+      "stations": 4,
+      "served": 926,
+      "waste": 2,
+      "missed": 11,
+      "cash": 6283200,
+      "washed": 923,
+      "stationUses": [
+        669,
+        247,
+        13,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "seed": 6,
+      "days": 30,
+      "stations": 4,
+      "served": 958,
+      "waste": 0,
+      "missed": 5,
+      "cash": 6599800,
+      "washed": 955,
+      "stationUses": [
+        652,
+        286,
+        19,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "seed": 7,
+      "days": 30,
+      "stations": 4,
+      "served": 890,
+      "waste": 1,
+      "missed": 10,
+      "cash": 6359600,
+      "washed": 887,
+      "stationUses": [
+        662,
+        214,
+        13,
+        3
+      ],
+      "valid": true
+    },
+    {
+      "seed": 8,
+      "days": 30,
+      "stations": 4,
+      "served": 914,
+      "waste": 0,
+      "missed": 10,
+      "cash": 5961400,
+      "washed": 911,
+      "stationUses": [
+        650,
+        245,
+        20,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "seed": 9,
+      "days": 30,
+      "stations": 4,
+      "served": 997,
+      "waste": 0,
+      "missed": 1,
+      "cash": 6661800,
+      "washed": 994,
+      "stationUses": [
+        654,
+        328,
+        14,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "seed": 10,
+      "days": 30,
+      "stations": 4,
+      "served": 881,
+      "waste": 2,
+      "missed": 17,
+      "cash": 6195000,
+      "washed": 878,
+      "stationUses": [
+        674,
+        193,
+        14,
+        3
+      ],
+      "valid": true
+    },
+    {
+      "seed": 11,
+      "days": 30,
+      "stations": 4,
+      "served": 964,
+      "waste": 0,
+      "missed": 0,
+      "cash": 6473400,
+      "washed": 961,
+      "stationUses": [
+        657,
+        289,
+        15,
+        4
+      ],
+      "valid": true
+    },
+    {
+      "seed": 12,
+      "days": 30,
+      "stations": 4,
+      "served": 1032,
+      "waste": 0,
+      "missed": 0,
+      "cash": 6770000,
+      "washed": 1029,
+      "stationUses": [
+        659,
+        353,
+        15,
+        5
+      ],
+      "valid": true
+    }
+  ]
+}

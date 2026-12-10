@@ -1,0 +1,2 @@
+Renderer: {'renderer': 'Canvas2D fallback', 'frames': 22, 'models': 0}
+PASS: live customers and food, single-stove busy reason, buy second stove, parallel cooking, real timer, serve, responsive bounds, no JS errors; mocked storage and seeded scenario.

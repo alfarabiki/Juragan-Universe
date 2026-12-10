@@ -1,0 +1,321 @@
+{
+  "palette": {
+    "cream": "#EEE9DF",
+    "sage": "#788E78",
+    "wood": "#A48365",
+    "blue": "#647C90",
+    "gold": "#D9B36C",
+    "charcoal": "#303A36",
+    "metal": "#A9B7B2",
+    "white": "#F7F3E7",
+    "brick": "#BB8064",
+    "glass": "#97B8BA",
+    "skin": "#C79978"
+  },
+  "models": [
+    {
+      "id": "table",
+      "file": "models/table.glb",
+      "mesh_count": 5,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "stool",
+      "file": "models/stool.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "stove",
+      "file": "models/stove.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "fridge",
+      "file": "models/fridge.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "bed",
+      "file": "models/bed.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "washer",
+      "file": "models/washer.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "treadmill",
+      "file": "models/treadmill.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "shelf",
+      "file": "models/shelf.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "counter",
+      "file": "models/counter.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "cart",
+      "file": "models/cart.glb",
+      "mesh_count": 7,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "plot",
+      "file": "models/plot.glb",
+      "mesh_count": 1,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "building_shell",
+      "file": "models/building_shell.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "npc",
+      "file": "models/npc.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "tree",
+      "file": "models/tree.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "car",
+      "file": "models/car.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "lamp",
+      "file": "models/lamp.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "cctv",
+      "file": "models/cctv.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "fan",
+      "file": "models/fan.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "bin",
+      "file": "models/bin.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "gas_cylinder",
+      "file": "models/gas_cylinder.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "sofa",
+      "file": "models/sofa.glb",
+      "mesh_count": 5,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "ac",
+      "file": "models/ac.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "tv",
+      "file": "models/tv.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "desk",
+      "file": "models/desk.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "router",
+      "file": "models/router.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "wardrobe",
+      "file": "models/wardrobe.glb",
+      "mesh_count": 5,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "weight_bench",
+      "file": "models/weight_bench.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "dumbbell_rack",
+      "file": "models/dumbbell_rack.glb",
+      "mesh_count": 9,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "exercise_mat",
+      "file": "models/exercise_mat.glb",
+      "mesh_count": 2,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "locker",
+      "file": "models/locker.glb",
+      "mesh_count": 5,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "water_station",
+      "file": "models/water_station.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "plant_pot",
+      "file": "models/plant_pot.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "motorbike",
+      "file": "models/motorbike.glb",
+      "mesh_count": 5,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "balcony_rail",
+      "file": "models/balcony_rail.glb",
+      "mesh_count": 7,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "water_tank",
+      "file": "models/water_tank.glb",
+      "mesh_count": 3,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "rival_stall",
+      "file": "models/rival_stall.glb",
+      "mesh_count": 6,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "window_frame",
+      "file": "models/window_frame.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    },
+    {
+      "id": "street_bench",
+      "file": "models/street_bench.glb",
+      "mesh_count": 4,
+      "units": "meters",
+      "up": "Z in generator; import orientation needs verification",
+      "runtime": "GLB source baked into WebGL triangle data"
+    }
+  ]
+}

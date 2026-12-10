@@ -1,0 +1,36 @@
+TAP version 13
+# (node:5294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: sandbox purchase replay, cross account, conflicting sku, spend, insufficient funds
+ok 1 - sandbox purchase replay, cross account, conflicting sku, spend, insufficient funds
+  ---
+  duration_ms: 7.861048
+  type: 'test'
+  ...
+# Subtest: cloud CAS save, isolation, invalid data, durable SQLite reopen
+ok 2 - cloud CAS save, isolation, invalid data, durable SQLite reopen
+  ---
+  duration_ms: 16.515846
+  type: 'test'
+  ...
+# Subtest: HTTP sandbox auth, cookie, save and admin isolation
+ok 3 - HTTP sandbox auth, cookie, save and admin isolation
+  ---
+  duration_ms: 69.019088
+  type: 'test'
+  ...
+# Subtest: production mode fails closed
+ok 4 - production mode fails closed
+  ---
+  duration_ms: 0.275731
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.750956

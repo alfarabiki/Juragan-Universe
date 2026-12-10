@@ -1,0 +1,1840 @@
+{
+  "version": "29.0",
+  "nodes": [
+    {
+      "id": "A",
+      "title": "Kos & property",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.1",
+      "title": "Room",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.1.1",
+      "title": "Furnishings",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.1.1.1",
+      "title": "Placement & access",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.1.1.1.1",
+      "title": "Kasur",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kebutuhan tidur; syarat kamar terisi"
+    },
+    {
+      "id": "A.1.1.1.2",
+      "title": "Sofa",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kenyamanan"
+    },
+    {
+      "id": "A.1.1.1.3",
+      "title": "Kipas",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Cegah keluhan panas; listrik"
+    },
+    {
+      "id": "A.1.1.1.4",
+      "title": "AC",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kenyamanan; daya 5 unit"
+    },
+    {
+      "id": "A.1.1.1.5",
+      "title": "TV",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kenyamanan; listrik"
+    },
+    {
+      "id": "A.1.1.1.6",
+      "title": "Meja kerja",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kenyamanan"
+    },
+    {
+      "id": "A.1.1.1.7",
+      "title": "Wi-Fi",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Cegah keluhan streaming"
+    },
+    {
+      "id": "A.1.1.1.8",
+      "title": "Lemari",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "place/move/sell",
+      "consequence": "Kenyamanan"
+    },
+    {
+      "id": "A.1.2",
+      "title": "Tenant contract",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.1.2.1",
+      "title": "Rent & due date",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "30-day due date",
+      "consequence": "locked rent -> NPC budget, owner cash or vacancy"
+    },
+    {
+      "id": "A.1.2.2",
+      "title": "Pet rule",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "B.1.1.2"
+      ],
+      "trigger": "roomRule",
+      "consequence": "eligibility; reject change if current tenant has pet"
+    },
+    {
+      "id": "A.1.2.3",
+      "title": "Guest & visitor policy",
+      "status": "implemented",
+      "source": "src/guests.js",
+      "test": "tests/guests.test.cjs",
+      "dependencies": [
+        "B.3.2"
+      ],
+      "trigger": "visitor request",
+      "consequence": "mutual visit, curfew and complaint"
+    },
+    {
+      "id": "B",
+      "title": "Minute cases",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.1",
+      "title": "Kos complaints",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.1.1",
+      "title": "Household behavior",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.1.1.1",
+      "title": "Live streaming noise",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "22:00; stream/noise/quiet/neighbor",
+      "consequence": "victim sleep/mood -> reminder or mediation"
+    },
+    {
+      "id": "B.1.1.2",
+      "title": "Cat visits neighbor",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "07:00; pet, petCare, neighbor",
+      "consequence": "room clean and victim mood -> clean/remind"
+    },
+    {
+      "id": "B.1.1.3",
+      "title": "Sleep talking",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": null,
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "01:00; habit, neighbor",
+      "consequence": "sleep/mood -> mediate/remind"
+    },
+    {
+      "id": "B.1.1.4",
+      "title": "Heat",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "13:00; no working cooling, not rain",
+      "consequence": "mood -> inspect/install cooling"
+    },
+    {
+      "id": "B.1.1.5",
+      "title": "Wi-Fi slow",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": null,
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "23:00; stream, no working router",
+      "consequence": "mood -> inspect/install router"
+    },
+    {
+      "id": "B.1.1.6",
+      "title": "Broken item",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": null,
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "10:00; fixture condition below 20",
+      "consequence": "mood -> repair"
+    },
+    {
+      "id": "B.1.1.7",
+      "title": "Leak",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": null,
+      "dependencies": [
+        "A.1",
+        "C.1"
+      ],
+      "trigger": "16:00; rain and condition below 85",
+      "consequence": "condition -> repair"
+    },
+    {
+      "id": "B.1.2",
+      "title": "Escalation after 1440 game minutes",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": null,
+      "dependencies": [
+        "B.1.1"
+      ],
+      "trigger": "open complaint age",
+      "consequence": "mood decreases; notification"
+    },
+    {
+      "id": "B.2",
+      "title": "Health",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.2.1",
+      "title": "Gym risk",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.2.1.1",
+      "title": "Injury trigger",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [
+        "D.2.1",
+        "C.1"
+      ],
+      "trigger": "visit, equipment wear, fatigue, seeded draw",
+      "consequence": "health falls; hospital trip"
+    },
+    {
+      "id": "B.2.1.2",
+      "title": "Hospital arrival/treatment",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "arrival while untreated",
+      "consequence": "external expense, debt, six-hour recovery"
+    },
+    {
+      "id": "B.2.1.3",
+      "title": "Recovery & debt repayment",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [
+        "B.2.1.2"
+      ],
+      "trigger": "recovery deadline / midnight",
+      "consequence": "restore activities, repay outstanding debt"
+    },
+    {
+      "id": "B.2.1.4",
+      "title": "Doctor capacity / sick leave",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "B.2.1.2"
+      ],
+      "trigger": "hospital demand",
+      "consequence": "queue, workforce, salary"
+    },
+    {
+      "id": "B.3",
+      "title": "Social",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.3.1",
+      "title": "Reciprocal acquaintance",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [
+        "C.1"
+      ],
+      "trigger": "30 min; co-location",
+      "consequence": "mutual affinity"
+    },
+    {
+      "id": "B.3.2",
+      "title": "Mutual invitation",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [
+        "B.3.1",
+        "D.3"
+      ],
+      "trigger": "both interests high; affinity threshold",
+      "consequence": "shared destination plan; independent travel/budget"
+    },
+    {
+      "id": "B.3.3",
+      "title": "Dating, family and visitors",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "B.3.2"
+      ],
+      "trigger": "mutual consent, relationship progression",
+      "consequence": "household, shared activities, guest policy"
+    },
+    {
+      "id": "C",
+      "title": "World & mobility",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "C.1",
+      "title": "Exclusive place, trip, elapsed minute",
+      "status": "implemented",
+      "source": "src/life.js",
+      "test": "tests/life.test.cjs",
+      "dependencies": [],
+      "trigger": "elapsed minute",
+      "consequence": "arrival, schedule, preferences, distance"
+    },
+    {
+      "id": "C.2",
+      "title": "Obstacle-aware grid routes (not navmesh)",
+      "status": "implemented",
+      "source": "src/navigation.js",
+      "test": "tests/navigation.test.cjs",
+      "dependencies": [
+        "C.1"
+      ],
+      "trigger": "route request",
+      "consequence": "walkable path, avoid buildings"
+    },
+    {
+      "id": "C.3",
+      "title": "Visual position",
+      "status": "partial",
+      "source": "src/world.js",
+      "test": "tests/browser_v8.py",
+      "dependencies": [
+        "C.1"
+      ],
+      "trigger": "frame",
+      "consequence": "grid interpolation and Canvas fallback; GPU unverified"
+    },
+    {
+      "id": "D",
+      "title": "Businesses",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "D.1",
+      "title": "Warung orders and menu",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/engine.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "NPC present and hungry",
+      "consequence": "recipe, stock, service, cash"
+    },
+    {
+      "id": "D.2",
+      "title": "Gym",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "D.2.1",
+      "title": "Membership and exercise",
+      "status": "implemented",
+      "source": "src/admissions.js + src/engine.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "monthly eligibility / visit",
+      "consequence": "wear, hunger, health risk"
+    },
+    {
+      "id": "D.3",
+      "title": "Café sales and build",
+      "status": "implemented",
+      "source": "src/neighborhood.js",
+      "test": "tests/neighborhood.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "job complete / present buyer",
+      "consequence": "stock, shared budget and cash"
+    },
+    {
+      "id": "D.4",
+      "title": "Laundry and retail",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/engine.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "eligible present customer",
+      "consequence": "service jobs, stock"
+    },
+    {
+      "id": "D.5",
+      "title": "Other 24 sectors",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "C.1",
+        "E.1"
+      ],
+      "trigger": "expansion",
+      "consequence": "sector-specific operations"
+    },
+    {
+      "id": "E",
+      "title": "Economy & commerce",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "E.1",
+      "title": "Shared ledger & NPC budgets",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/engine.test.cjs",
+      "dependencies": [],
+      "trigger": "validated command / service",
+      "consequence": "cash invariants"
+    },
+    {
+      "id": "E.2",
+      "title": "Diamond local sandbox",
+      "status": "partial",
+      "source": "src/engine.js",
+      "test": "tests/engine.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "demo receipt / acceleration",
+      "consequence": "not authoritative"
+    },
+    {
+      "id": "E.3",
+      "title": "Real commerce and owner backend",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "E.2"
+      ],
+      "trigger": "platform verified receipt",
+      "consequence": "server wallet, audit, reconciliation"
+    },
+    {
+      "id": "E.4",
+      "title": "Native release / deployment",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "C.2",
+        "E.3"
+      ],
+      "trigger": "release gate",
+      "consequence": "signed package, device evidence"
+    },
+    {
+      "id": "A.1.2.4",
+      "title": "Room purchase",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "roomBuy",
+      "consequence": "cash debit -> owned empty room"
+    },
+    {
+      "id": "A.1.2.4.1",
+      "title": "Furnish and list",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "A.1.1",
+        "A.1.2.4"
+      ],
+      "trigger": "roomList",
+      "consequence": "working bed and condition -> listing"
+    },
+    {
+      "id": "A.1.2.4.2",
+      "title": "Hourly applications",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "A.1.2.4.1",
+        "E.1.1",
+        "A.1.2.2"
+      ],
+      "trigger": "hourly tick",
+      "consequence": "candidate scoring, pending record"
+    },
+    {
+      "id": "A.1.2.4.2.1",
+      "title": "Approval / rejection",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "A.1.2.4.2"
+      ],
+      "trigger": "application",
+      "consequence": "revalidate, unique lease or reject"
+    },
+    {
+      "id": "A.1.2.4.2.2",
+      "title": "Stale quote and expiry",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "A.1.2.4.2"
+      ],
+      "trigger": "changed rate / 3 days",
+      "consequence": "expire without charge"
+    },
+    {
+      "id": "D.2.2",
+      "title": "Gym monthly plan",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1.1"
+      ],
+      "trigger": "eligibility / renewal",
+      "consequence": "deduct budget or terminate member"
+    },
+    {
+      "id": "D.2.2.1",
+      "title": "PT hiring and wage",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "hire / midnight",
+      "consequence": "staff slots, wage cost"
+    },
+    {
+      "id": "D.2.2.2",
+      "title": "PT session eligibility",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "D.2.2.1",
+        "E.1.1",
+        "B.2"
+      ],
+      "trigger": "physical visit",
+      "consequence": "session charge, mood, cooldown"
+    },
+    {
+      "id": "E.1.1",
+      "title": "Monthly affordability",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1"
+      ],
+      "trigger": "income and obligations",
+      "consequence": "rent/gym/PT spending cap"
+    },
+    {
+      "id": "E.1.1.1",
+      "title": "Accrued rent and gym reserve",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1.1",
+        "A.1.2.1",
+        "D.2.2"
+      ],
+      "trigger": "discretionary transaction",
+      "consequence": "protect upcoming obligations"
+    },
+    {
+      "id": "E.1.1.2",
+      "title": "Rolling PT spending",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/admissions.test.cjs",
+      "dependencies": [
+        "E.1.1",
+        "D.2.2.2"
+      ],
+      "trigger": "30-day history",
+      "consequence": "reduce remaining PT budget"
+    },
+    {
+      "id": "A.1.1.2",
+      "title": "Room cutaway mesh preview",
+      "status": "partial",
+      "source": "src/room-view.js",
+      "test": "tests/browser_v12.py",
+      "dependencies": [
+        "A.1.1.1"
+      ],
+      "trigger": "UI draw",
+      "consequence": "CPU mesh preview; GPU unverified"
+    },
+    {
+      "id": "E.5",
+      "title": "Household economy",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "E.5.1",
+      "title": "Employment",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "B.3.4",
+      "title": "Adult relationships",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "D.2.3",
+      "title": "Training session lifecycle",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "F",
+      "title": "Visual design",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "E.5.1.1",
+      "title": "Attendance and earnings",
+      "status": "implemented",
+      "source": "src/household.js",
+      "test": "tests/v13-household.test.cjs",
+      "dependencies": [
+        "C.1",
+        "B.2"
+      ],
+      "trigger": "5-minute tick / midnight",
+      "consequence": "work, rain, injury -> projected and actual pay"
+    },
+    {
+      "id": "E.5.1.1.1",
+      "title": "Income and living cost ledger",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v13-household.test.cjs",
+      "dependencies": [
+        "E.5.1.1",
+        "E.1"
+      ],
+      "trigger": "midnight",
+      "consequence": "NPC cash, external income and expense"
+    },
+    {
+      "id": "E.5.2",
+      "title": "Dependent costs and savings",
+      "status": "implemented",
+      "source": "src/household.js",
+      "test": "tests/v13-household.test.cjs",
+      "dependencies": [
+        "E.5.1.1.1"
+      ],
+      "trigger": "midnight",
+      "consequence": "living expense, savings transfer, reserve"
+    },
+    {
+      "id": "E.5.2.1",
+      "title": "Projected affordability",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/v13-household.test.cjs",
+      "dependencies": [
+        "E.5.2",
+        "E.1.1"
+      ],
+      "trigger": "budget quote",
+      "consequence": "rent and membership limits"
+    },
+    {
+      "id": "B.3.4.1",
+      "title": "Mutual choice",
+      "status": "implemented",
+      "source": "src/relationships.js",
+      "test": "tests/v14-relationships.test.cjs",
+      "dependencies": [
+        "B.3.1",
+        "C.1"
+      ],
+      "trigger": "hourly, reciprocal affinity",
+      "consequence": "exclusive reciprocal partner"
+    },
+    {
+      "id": "B.3.4.1.1",
+      "title": "Trust and commitment",
+      "status": "implemented",
+      "source": "src/relationships.js",
+      "test": "tests/v14-relationships.test.cjs",
+      "dependencies": [
+        "B.3.4.1"
+      ],
+      "trigger": "co-location / absence",
+      "consequence": "commitment or separation"
+    },
+    {
+      "id": "B.3.4.2",
+      "title": "Partner guest preference",
+      "status": "implemented",
+      "source": "src/guests.js",
+      "test": "tests/guests.test.cjs",
+      "dependencies": [
+        "B.3.4.1",
+        "A.1.2.3"
+      ],
+      "trigger": "guest offer",
+      "consequence": "prioritize partner without bypassing rules"
+    },
+    {
+      "id": "D.2.3.1",
+      "title": "Eligibility and equipment slots",
+      "status": "implemented",
+      "source": "src/training.js",
+      "test": "tests/v15-training.test.cjs",
+      "dependencies": [
+        "D.2.2",
+        "C.1",
+        "E.5.2.1"
+      ],
+      "trigger": "15-minute boundary",
+      "consequence": "one daily session, physical presence, capacity"
+    },
+    {
+      "id": "D.2.3.1.1",
+      "title": "PT payment and concurrent trainer",
+      "status": "implemented",
+      "source": "src/training.js",
+      "test": "tests/v15-training.test.cjs",
+      "dependencies": [
+        "D.2.3.1",
+        "D.2.2.1",
+        "E.1.1.2"
+      ],
+      "trigger": "start session",
+      "consequence": "cash debit and ledger exactly once"
+    },
+    {
+      "id": "D.2.3.2",
+      "title": "Fitness, fatigue and injury",
+      "status": "implemented",
+      "source": "src/training.js",
+      "test": "tests/v15-training.test.cjs",
+      "dependencies": [
+        "D.2.3.1",
+        "B.2.1.2",
+        "E.5.1.1"
+      ],
+      "trigger": "session completion",
+      "consequence": "wear, fitness or injury -> hospital -> income"
+    },
+    {
+      "id": "D.2.3.3",
+      "title": "Equipment expansion",
+      "status": "implemented",
+      "source": "src/training.js",
+      "test": "tests/v15-training.test.cjs",
+      "dependencies": [
+        "D.2.3.1",
+        "E.1"
+      ],
+      "trigger": "gymEquipment",
+      "consequence": "paid capacity expansion"
+    },
+    {
+      "id": "F.1",
+      "title": "Gym mesh preview",
+      "status": "implemented",
+      "source": "src/gym-view.js",
+      "test": "tests/browser_v15.py",
+      "dependencies": [
+        "D.2.3.3"
+      ],
+      "trigger": "UI draw",
+      "consequence": "equipment visuals and active sessions"
+    },
+    {
+      "id": "F.2",
+      "title": "Adaptive HUD and backdrop",
+      "status": "implemented",
+      "source": "src/style.css + src/world.js",
+      "test": "tests/browser_v15.py",
+      "dependencies": [
+        "C.3"
+      ],
+      "trigger": "resize / frame",
+      "consequence": "landscape, portrait, river, park, facade"
+    },
+    {
+      "id": "A.4",
+      "title": "Vertical property expansion",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.4.1",
+      "title": "Construction lifecycle",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "E.6",
+      "title": "District competition",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "F.3",
+      "title": "V18 architectural rendering",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "A.4.1.1",
+      "title": "Paid floor construction",
+      "status": "implemented",
+      "source": "src/property-v16.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "E.1",
+        "A.1"
+      ],
+      "trigger": "floorBuild / legacy serviceExpand",
+      "consequence": "cash debit, 180 demo seconds, reserve next floor"
+    },
+    {
+      "id": "A.4.1.1.1",
+      "title": "Project collision and cap",
+      "status": "implemented",
+      "source": "src/property-v16.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "A.4.1.1"
+      ],
+      "trigger": "construction request",
+      "consequence": "one active project, max 24 rooms"
+    },
+    {
+      "id": "A.4.1.2",
+      "title": "Completion and empty rooms",
+      "status": "implemented",
+      "source": "src/property-v16.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "A.4.1.1",
+        "A.1.2.4"
+      ],
+      "trigger": "tick reaches zero",
+      "consequence": "four unowned rooms, capacity increases"
+    },
+    {
+      "id": "A.4.1.2.1",
+      "title": "Room ownership and listing gate",
+      "status": "implemented",
+      "source": "src/admissions.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "A.4.1.2",
+        "A.1.2.4.1"
+      ],
+      "trigger": "roomBuy / roomList",
+      "consequence": "purchase and working bed required"
+    },
+    {
+      "id": "A.4.1.3",
+      "title": "Local diamond speed up",
+      "status": "implemented",
+      "source": "src/property-v16.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "A.4.1.1",
+        "E.2"
+      ],
+      "trigger": "floorSkip with current quote",
+      "consequence": "atomic local debit + one completion; reject stale/replay"
+    },
+    {
+      "id": "A.4.1.4",
+      "title": "Save migration",
+      "status": "implemented",
+      "source": "src/property-v16.js",
+      "test": "tests/v16-property.test.cjs",
+      "dependencies": [
+        "A.4.1.2"
+      ],
+      "trigger": "migrate V15",
+      "consequence": "retain room state and assign floors"
+    },
+    {
+      "id": "E.6.1",
+      "title": "Rival stall and affordability",
+      "status": "implemented",
+      "source": "src/market-v17.js + src/life.js",
+      "test": "tests/v17-market.test.cjs",
+      "dependencies": [
+        "C.1",
+        "E.1.1.1",
+        "D.1"
+      ],
+      "trigger": "decision / park arrival",
+      "consequence": "price, hunger, quality, distance, available balance"
+    },
+    {
+      "id": "E.6.1.1",
+      "title": "Rival stock and external payment",
+      "status": "implemented",
+      "source": "src/market-v17.js",
+      "test": "tests/v17-market.test.cjs",
+      "dependencies": [
+        "E.6.1",
+        "E.1"
+      ],
+      "trigger": "eligible purchase",
+      "consequence": "NPC budget debit, externalExpense, no player revenue, hunger reduction"
+    },
+    {
+      "id": "E.6.1.1.1",
+      "title": "Cooldown and affordability recheck",
+      "status": "implemented",
+      "source": "src/market-v17.js",
+      "test": "tests/v17-market.test.cjs",
+      "dependencies": [
+        "E.6.1.1"
+      ],
+      "trigger": "purchase attempt",
+      "consequence": "90 game minutes; prevent repeat and stockout"
+    },
+    {
+      "id": "E.6.2",
+      "title": "Price and replenishment",
+      "status": "implemented",
+      "source": "src/market-v17.js",
+      "test": "tools/soak-v17.cjs",
+      "dependencies": [
+        "E.6.1.1",
+        "C.1"
+      ],
+      "trigger": "day rollover",
+      "consequence": "restock 30; bounded daily price adjustment"
+    },
+    {
+      "id": "E.6.3",
+      "title": "Market information panel",
+      "status": "implemented",
+      "source": "src/ui.js",
+      "test": "tests/browser_v18.py",
+      "dependencies": [
+        "E.6.1.1"
+      ],
+      "trigger": "open district-market",
+      "consequence": "sales, stock, price comparison, history"
+    },
+    {
+      "id": "F.3.1",
+      "title": "Floor facade and balconies",
+      "status": "implemented",
+      "source": "src/world.js",
+      "test": "tests/browser_v18.py",
+      "dependencies": [
+        "A.4.1.2",
+        "C.3"
+      ],
+      "trigger": "frame",
+      "consequence": "storeys follow state; Canvas evidence"
+    },
+    {
+      "id": "F.3.1.1",
+      "title": "Interior lighting and window/door",
+      "status": "implemented",
+      "source": "src/room-view.js",
+      "test": "tests/browser_v18.py",
+      "dependencies": [
+        "A.1.1.2"
+      ],
+      "trigger": "room draw",
+      "consequence": "CPU projected mesh shading and contact shadows"
+    },
+    {
+      "id": "F.3.2",
+      "title": "Walking animation and hair",
+      "status": "partial",
+      "source": "src/world.js",
+      "test": "tests/browser_v18.py",
+      "dependencies": [
+        "C.1"
+      ],
+      "trigger": "frame / travel",
+      "consequence": "procedural limb offsets, not skeletal rig"
+    },
+    {
+      "id": "F.3.3",
+      "title": "Original architectural GLB models",
+      "status": "implemented",
+      "source": "tools/generate_assets.py + tools/bake_meshes.py",
+      "test": "evidence/v18-assets.txt",
+      "dependencies": [
+        "F.3.1"
+      ],
+      "trigger": "asset build",
+      "consequence": "38 GLBs readable and baked; native imports pending"
+    },
+    {
+      "id": "F.3.4",
+      "title": "GPU WebGL scene parity",
+      "status": "partial",
+      "source": "src/world.js",
+      "test": "tests/browser_v18.py",
+      "dependencies": [
+        "F.3.1",
+        "C.3"
+      ],
+      "trigger": "frame",
+      "consequence": "road/park/river, geometry, camera; GPU unavailable in runner"
+    },
+    {
+      "id": "V22",
+      "title": "V19–V22 platform and sector",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "V22.1",
+      "title": "Cafe menu",
+      "status": "implemented",
+      "source": "src/sector-v19.js",
+      "test": "tests/v19-sector.test.cjs",
+      "dependencies": [],
+      "trigger": "Menu action / tick",
+      "consequence": "Inventory, NPC budget, ledger and needs"
+    },
+    {
+      "id": "V22.1.1",
+      "title": "Stock/price/activation",
+      "status": "implemented",
+      "source": "src/sector-v19.js",
+      "test": "tests/v19-sector.test.cjs",
+      "dependencies": [
+        "V22.1"
+      ],
+      "trigger": "Owner menu action",
+      "consequence": "Cash and available products"
+    },
+    {
+      "id": "V22.1.2",
+      "title": "NPC sale / cooldown",
+      "status": "implemented",
+      "source": "src/sector-v19.js",
+      "test": "tests/v19-sector.test.cjs",
+      "dependencies": [
+        "V22.1.1"
+      ],
+      "trigger": "NPC at cafe",
+      "consequence": "Budget, hunger, energy, history"
+    },
+    {
+      "id": "V22.2",
+      "title": "Guest account / sandbox cloud",
+      "status": "implemented",
+      "source": "server/store.cjs",
+      "test": "tests/v20-commerce.test.cjs",
+      "dependencies": [],
+      "trigger": "Guest session",
+      "consequence": "Isolated snapshot"
+    },
+    {
+      "id": "V22.2.1",
+      "title": "Revision conflict",
+      "status": "implemented",
+      "source": "server/store.cjs",
+      "test": "tests/v20-commerce.test.cjs",
+      "dependencies": [
+        "V22.2"
+      ],
+      "trigger": "Save request",
+      "consequence": "Reject stale revision"
+    },
+    {
+      "id": "V22.2.2",
+      "title": "Google and Apple identity",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "V22.2"
+      ],
+      "trigger": "Verified provider token",
+      "consequence": "Cross-device identity"
+    },
+    {
+      "id": "V22.2.3",
+      "title": "iCloud private backup",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "V22.2.2"
+      ],
+      "trigger": "Apple entitlement",
+      "consequence": "Optional backup"
+    },
+    {
+      "id": "V22.3",
+      "title": "Sandbox wallet",
+      "status": "implemented",
+      "source": "server/store.cjs",
+      "test": "tests/v20-commerce.test.cjs",
+      "dependencies": [
+        "V22.2"
+      ],
+      "trigger": "Demo purchase/spend",
+      "consequence": "Atomic balance and journal"
+    },
+    {
+      "id": "V22.3.1",
+      "title": "Replay protection",
+      "status": "implemented",
+      "source": "server/store.cjs",
+      "test": "tests/v20-commerce.test.cjs",
+      "dependencies": [
+        "V22.3"
+      ],
+      "trigger": "Idempotency key",
+      "consequence": "No double credit/debit"
+    },
+    {
+      "id": "V22.3.2",
+      "title": "Store billing verification",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "V22.3",
+        "V22.2.2"
+      ],
+      "trigger": "Verified receipt",
+      "consequence": "Authoritative credit"
+    },
+    {
+      "id": "V22.3.3",
+      "title": "Job settlement",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "V22.3.2"
+      ],
+      "trigger": "Server quote",
+      "consequence": "Atomic debit and job completion"
+    },
+    {
+      "id": "V22.4",
+      "title": "Owner sandbox summary",
+      "status": "implemented",
+      "source": "server/index.cjs",
+      "test": "tests/v20-commerce.test.cjs",
+      "dependencies": [
+        "V22.3"
+      ],
+      "trigger": "Admin bearer",
+      "consequence": "Independent access and metrics"
+    },
+    {
+      "id": "V22.5",
+      "title": "Web build",
+      "status": "partial",
+      "source": "deploy/prepare-web.cjs",
+      "test": null,
+      "dependencies": [],
+      "trigger": "Build script",
+      "consequence": "Static web assets"
+    },
+    {
+      "id": "V22.5.1",
+      "title": "Native Android and iOS",
+      "status": "planned",
+      "source": null,
+      "test": null,
+      "dependencies": [
+        "V22.5"
+      ],
+      "trigger": "Native build",
+      "consequence": "Signed package and device QA"
+    },
+    {
+      "id": "V23",
+      "title": "Warung interior and physical service",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "V23.1",
+      "title": "Physical cooking capacity",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "V23.1.1",
+      "title": "Station purchase",
+      "status": "implemented",
+      "source": "src/kitchen-v23.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1"
+      ],
+      "trigger": "kitchenExpand",
+      "consequence": "Debit cash and unlock real burner slot"
+    },
+    {
+      "id": "V23.1.2",
+      "title": "Station occupancy",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.1"
+      ],
+      "trigger": "cook",
+      "consequence": "Reserve one station until ready or cancellation"
+    },
+    {
+      "id": "V23.1.2.1",
+      "title": "Ingredient shortage / repair / closed",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.2"
+      ],
+      "trigger": "cookReason",
+      "consequence": "Block with explicit reason"
+    },
+    {
+      "id": "V23.2",
+      "title": "Customer service lifecycle",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "V23.2.1",
+      "title": "Seat allocation",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.2"
+      ],
+      "trigger": "spawn",
+      "consequence": "Unique seat; includes diners"
+    },
+    {
+      "id": "V23.2.1.1",
+      "title": "Ready plate and settlement",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.2.1"
+      ],
+      "trigger": "serve",
+      "consequence": "Debit NPC, credit warung, move to dining"
+    },
+    {
+      "id": "V23.2.1.1.1",
+      "title": "Dining dwell",
+      "status": "implemented",
+      "source": "src/life.js + src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.2.1.1"
+      ],
+      "trigger": "tick",
+      "consequence": "Keep NPC seated six ticks then release"
+    },
+    {
+      "id": "V23.2.2",
+      "title": "Cancellation and waste",
+      "status": "implemented",
+      "source": "src/kitchen-v23.js + src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.2"
+      ],
+      "trigger": "cancel or timeout",
+      "consequence": "Release seat/station, count waste, reputation"
+    },
+    {
+      "id": "V23.2.3",
+      "title": "Affordable service and staff routing",
+      "status": "implemented",
+      "source": "src/engine.js",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.2.1.1",
+        "V23.1.2.1"
+      ],
+      "trigger": "tick/serveReason",
+      "consequence": "Skip blocked orders, offer credit manually"
+    },
+    {
+      "id": "V23.3",
+      "title": "Interior art and UX",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": null,
+      "consequence": null
+    },
+    {
+      "id": "V23.3.1",
+      "title": "State driven isometric cutaway",
+      "status": "partial",
+      "source": "src/warung-view.js",
+      "test": "tests/browser_v23.py",
+      "dependencies": [
+        "V23.1.2",
+        "V23.2.1.1.1"
+      ],
+      "trigger": "render",
+      "consequence": "Visible physical seats, pots, customer poses and food; CPU projection"
+    },
+    {
+      "id": "V23.3.2",
+      "title": "Order art and recipe detail",
+      "status": "implemented",
+      "source": "src/food-icons.js + src/ui.js",
+      "test": "tests/browser_v23.py",
+      "dependencies": [
+        "V23.2.1"
+      ],
+      "trigger": "render",
+      "consequence": "Illustrations, ingredient availability, cost and buttons"
+    },
+    {
+      "id": "V23.3.3",
+      "title": "Responsive service panel",
+      "status": "implemented",
+      "source": "src/ui.js + src/style.css",
+      "test": "tests/browser_v23.py",
+      "dependencies": [
+        "V23.3.1",
+        "V23.3.2"
+      ],
+      "trigger": "panel open / tick",
+      "consequence": "Landscape and portrait with reasons, queue jump"
+    },
+    {
+      "id": "V23.4",
+      "title": "Save migration",
+      "status": "implemented",
+      "source": "src/kitchen-v23.js + server/store.cjs",
+      "test": "tests/v23-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.2",
+        "V23.2.1"
+      ],
+      "trigger": "migrate",
+      "consequence": "Preserve old active orders; validate slots and portions"
+    },
+    {
+      "id": "V24",
+      "title": "Food catalog",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V24.1",
+      "title": "Menu availability",
+      "status": "implemented",
+      "source": "src/kitchen-v29.js + src/engine.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V23.3.2"
+      ],
+      "trigger": "menuToggle",
+      "consequence": "Active menu gates new orders"
+    },
+    {
+      "id": "V24.1.1",
+      "title": "Ingredient inventory and FIFO",
+      "status": "implemented",
+      "source": "src/engine.js + src/kitchen-v29.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V24.1"
+      ],
+      "trigger": "buy/cook/tick",
+      "consequence": "Cash, stock lots, expiration and recipe work"
+    },
+    {
+      "id": "V24.1.1.1",
+      "title": "New recipe geometry",
+      "status": "implemented",
+      "source": "tools/generate_food_assets.py",
+      "test": "evidence/v29-assets.txt",
+      "dependencies": [
+        "V24.1.1"
+      ],
+      "trigger": "asset generation",
+      "consequence": "6 readable GLB files; not runtime imports"
+    },
+    {
+      "id": "V25",
+      "title": "Individual station",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V25.1",
+      "title": "Physical equipment state",
+      "status": "implemented",
+      "source": "src/kitchen-v29.js + src/engine.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V23.1.2"
+      ],
+      "trigger": "cook/expand",
+      "consequence": "Slots individually wear and gate selection"
+    },
+    {
+      "id": "V25.1.1",
+      "title": "Repair and ledger",
+      "status": "implemented",
+      "source": "src/kitchen-v29.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V25.1"
+      ],
+      "trigger": "stationRepair/tick",
+      "consequence": "Rp35k, 8 ticks, prevents double payment"
+    },
+    {
+      "id": "V26",
+      "title": "Service lifecycle",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V26.1",
+      "title": "Dish allocation",
+      "status": "implemented",
+      "source": "src/engine.js + src/kitchen-v29.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V23.2.1.1.1",
+        "V25.1"
+      ],
+      "trigger": "serve/dining expiry",
+      "consequence": "Clean -> occupied -> dirty"
+    },
+    {
+      "id": "V26.1.1",
+      "title": "Washing and expansion",
+      "status": "implemented",
+      "source": "src/kitchen-v29.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V26.1"
+      ],
+      "trigger": "washDishes/buyDishes/tick",
+      "consequence": "Operating cost, restore clean dishes, bounded capacity"
+    },
+    {
+      "id": "V26.2",
+      "title": "Actionable next service",
+      "status": "implemented",
+      "source": "src/ui.js",
+      "test": "tests/browser_v29.py",
+      "dependencies": [
+        "V26.1",
+        "V25.1"
+      ],
+      "trigger": "render",
+      "consequence": "Next cook or serve and visible blocker"
+    },
+    {
+      "id": "V26.2.1",
+      "title": "Pose and progress",
+      "status": "partial",
+      "source": "src/warung-view.js + src/ui.js",
+      "test": "tests/browser_v29.py",
+      "dependencies": [
+        "V26.2"
+      ],
+      "trigger": "tick/render",
+      "consequence": "Visible staged food and pose; no skeletal animation"
+    },
+    {
+      "id": "V27",
+      "title": "Sector cutaway",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V27.1",
+      "title": "Sector preview",
+      "status": "partial",
+      "source": "src/sector-view-v29.js + src/ui.js",
+      "test": "tests/browser_v29_sectors.py",
+      "dependencies": [
+        "V23.3.1"
+      ],
+      "trigger": "open panel",
+      "consequence": "Cafe, laundry, retail, hospital, kos floor 1 state-driven preview"
+    },
+    {
+      "id": "V28",
+      "title": "Layout",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V28.1",
+      "title": "Warung move editor",
+      "status": "implemented",
+      "source": "src/ui.js + src/kitchen-v29.js",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V26.1"
+      ],
+      "trigger": "fixtureMove",
+      "consequence": "Reject occupied move, retain state and cash"
+    },
+    {
+      "id": "V28.1.1",
+      "title": "Table position projection",
+      "status": "partial",
+      "source": "src/warung-view.js",
+      "test": "tests/browser_v29_sectors.py",
+      "dependencies": [
+        "V28.1"
+      ],
+      "trigger": "draw",
+      "consequence": "Coordinates mapped; not every fixture rendered"
+    },
+    {
+      "id": "V29",
+      "title": "Visual polish",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V29.1",
+      "title": "Camera modes",
+      "status": "implemented",
+      "source": "src/ui.js + src/warung-view.js",
+      "test": "tests/browser_v29.py",
+      "dependencies": [
+        "V26.2.1"
+      ],
+      "trigger": "view button",
+      "consequence": "All/kitchen/dining closeups"
+    },
+    {
+      "id": "V29.2",
+      "title": "Day/night lighting",
+      "status": "partial",
+      "source": "src/warung-view.js + src/sector-view-v29.js",
+      "test": "tests/browser_v29_sectors.py",
+      "dependencies": [
+        "V27.1"
+      ],
+      "trigger": "clock/render",
+      "consequence": "CPU tint and glow, no PBR"
+    },
+    {
+      "id": "V29.3",
+      "title": "Migration and invariants",
+      "status": "implemented",
+      "source": "src/kitchen-v29.js + server/store.cjs",
+      "test": "tests/v29-kitchen.test.cjs",
+      "dependencies": [
+        "V24.1.1",
+        "V25.1",
+        "V26.1"
+      ],
+      "trigger": "migrate/valid",
+      "consequence": "Preserve V23 active orders and check dish conservation"
+    }
+  ]
+}

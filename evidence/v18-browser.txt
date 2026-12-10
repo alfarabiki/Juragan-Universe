@@ -1,0 +1,2 @@
+Renderer: {'renderer': 'Canvas2D fallback', 'frames': 39, 'models': 0}
+PASS: landscape/portrait, construction button, market panel, interior mesh, state invariants; mocked storage.

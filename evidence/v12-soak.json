@@ -1,0 +1,208 @@
+{
+  "scenario": "seeded funding and XP fixture; not organic progression",
+  "worlds": 20,
+  "daysPerWorld": 60,
+  "totalDays": 1200,
+  "results": [
+    {
+      "seed": 1,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 27,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 26,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 29,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 23,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 5,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 26,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 6,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 32,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 7,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 30,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 8,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 26,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 9,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 26,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 10,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 29,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 11,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 25,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 12,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 29,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 13,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 28,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 14,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 31,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 15,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 25,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 16,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 22,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 17,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 32,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 18,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 24,
+      "monthlyRent": 3,
+      "valid": true
+    },
+    {
+      "seed": 19,
+      "days": 60,
+      "accepted": 4,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 24,
+      "monthlyRent": 4,
+      "valid": true
+    },
+    {
+      "seed": 20,
+      "days": 60,
+      "accepted": 5,
+      "occupied": 4,
+      "members": 8,
+      "ptSessions": 30,
+      "monthlyRent": 3,
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS: Chromium 1200x676 + 844x390; onboarding, hiring, auto-serve, procurement, diamond skip, demo purchase, owner integrity, state integrity; no page errors (inline DOM; persistence browser reload not run due navigation policy).

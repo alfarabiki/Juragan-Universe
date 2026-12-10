@@ -1,0 +1,36 @@
+{
+  "version": 29,
+  "source": "tools/generate_food_assets.py",
+  "assets": [
+    {
+      "file": "models/food_goreng.glb",
+      "bytes": 49668,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    },
+    {
+      "file": "models/food_kopi.glb",
+      "bytes": 13220,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    },
+    {
+      "file": "models/food_mie.glb",
+      "bytes": 48348,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    },
+    {
+      "file": "models/food_miegoreng.glb",
+      "bytes": 47052,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    },
+    {
+      "file": "models/food_nasi.glb",
+      "bytes": 48356,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    },
+    {
+      "file": "models/food_telur.glb",
+      "bytes": 48384,
+      "runtime": "future native import; procedural Canvas equivalents now"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+PASS: room purchase, reject empty listing, placement via grid, projected GLB mesh, listing, gym recruitment, monthly tariff, registration panel, invariant; no browser errors. In-memory fixture; no origin-save or GPU claim.
+{'renderer': 'Canvas2D fallback', 'frames': 59, 'models': 0}

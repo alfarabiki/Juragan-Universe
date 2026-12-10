@@ -1,0 +1,11 @@
+{
+  "accounts": 20,
+  "receipts": 1000,
+  "replays": 1500,
+  "spends": 500,
+  "mode": "SANDBOX — no revenue",
+  "credits": 50000,
+  "spent": 2500,
+  "transactions": 1500,
+  "integrity": true
+}

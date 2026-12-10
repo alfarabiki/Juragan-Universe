@@ -1,0 +1,3 @@
+Renderer: {'renderer': 'Canvas2D fallback', 'frames': 34, 'models': 0}
+gym post-action 7 Alat ditambah
+PASS: V15 funded fixture, gym mesh preview, equipment purchase, save serialization to mocked storage, NPC and room panels, landscape/portrait viewport checks, state invariants; no page errors. Actual browser origin blocked.

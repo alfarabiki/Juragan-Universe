@@ -1,0 +1,17 @@
+# Account, cloud save, commerce — production integration specification
+## Identity / consent
+Guest works without email. Optional account linking via Sign in with Google (Google Account, often Gmail) or Sign in with Apple (Apple Account). iCloud/CloudKit is separate from authentication; use optional private cloud backup on Apple only if justified. Recommended authoritative cross-platform storage is developer backend keyed by opaque account ID, not email. Do not request Gmail inbox or contacts. Minimal scopes openid/email/profile only as necessary; Apple may supply relay address. Do not merge accounts on email match; require explicit authenticated proof of both sessions. User chooses save on conflict, never sum diamond balances.
+
+Hierarchy: Account > identity provider > Google/Apple > authorization request (state, nonce, PKCE where applicable) > callback > server-side issuer/audience/signature/expiry/nonce validation > stable provider subject > unique provider identity mapping > guest migration transaction > session rotation/revocation > recovery/deletion. Native credential flow and provider SDK/library to be chosen and pinned, not handwritten token validation. Owner portal separate, least privilege, MFA, immutable audit. Guest currently only local sandbox cookie, no recovery on other device. Production logout/account deletion and consent UI required. Never embed client secrets, keys, admin token, or service-account JSON in game files.
+
+## Save and conflict
+Client snapshot schema version + opaque account + revision + checksum + size limit. Server validates ownership, schema, revision and rejects stale updates (409). Offline play uses local data; when reconnecting user previews server/local date and chooses explicitly. Snapshot cannot update authoritative purchased diamond; game progression anti-tamper must be designed before premium integration. Backup/restore, retention, deletion and migration tests required.
+
+## Premium transactions
+Store SKU -> native billing sheet -> pending/confirmed -> backend verification with Google Play Developer API or Apple signed transaction/App Store Server API -> unique provider transaction -> atomic credit -> consume/acknowledge as required -> reconciliation and notifications -> refunds/reversals -> owner reports. Never grant from client receipt alone. Diamond acceleration must bind to server-known job, quote, revision, expiry and idempotency key; atomic debit + completion; duplicate request returns original result. Free waiting always available. Purchased balance isolated from offline demo. No cashout. Refund handling, child protections, privacy disclosure and app store rules require launch review.
+
+## Acceptance gates (not yet executed for real providers)
+- Google/Apple sign-in, guest migration, linked sign-in on another device, duplicate link prevention, wrong issuer/audience/nonce, expired/revoked token, account deletion, offline conflict and restored snapshot.
+- Pending/canceled/refunded payments, duplicate receipt across accounts, retry after network cut, SKU mismatch, chargeback, concurrent acceleration, job already complete, insufficient balance and reconciliation.
+- iOS private CloudKit entitlement, disabled iCloud, account change, backup conflict, restore; no cross-platform assumption.
+- Owner role separation, MFA, audit trail, signed refund and reconciliation, data minimization and incident response.

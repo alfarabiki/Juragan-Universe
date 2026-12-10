@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/tmp/ju15/juragan-universe-v12/tests/browser_v15.py", line 9, in <module>
+    b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']);page=b.new_page(viewport={'width':1200,'height':676});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));url='https://juragan-test.invalid/play.html';page.route(url,lambda route: route.fulfill(status=200,content_type='text/html',body=(root/'play.html').read_text()));page.goto(url);page.locator('#start').click();page.locator('#pause').click();assert page.evaluate('JSON.parse(localStorage.getItem("juragan-universe-v5")).training.version')==1;page.evaluate('(s)=>localStorage.setItem("juragan-universe-v5", JSON.stringify(s))',state);page.reload();page.locator('#pause').click();page.wait_for_timeout(500);print('Renderer:',page.evaluate('World.diagnostics()'));page.screenshot(path=str(root/'evidence/v15-world-landscape.png'));page.evaluate("openPanel('gymplans')");assert page.locator('#gym-preview').get_attribute('data-equipment')=='6';page.get_by_role('button',name='Tambah · Rp180 rb',exact=True).first.click();assert page.locator('#gym-preview').get_attribute('data-equipment')=='7';assert page.evaluate('JU.valid(window.__ju.getState())');page.screenshot(path=str(root/'evidence/v15-gym-landscape.png'));page.reload();page.locator('#pause').click();assert page.evaluate('window.__ju.getState().training.equipment.cardio')==3;page.evaluate("openPanel('npc-1')");assert 'Keluarga & pekerjaan' in page.locator('#content').inner_text();page.screenshot(path=str(root/'evidence/v15-npc-landscape.png'));page.evaluate("openPanel('room-1')");assert page.locator('#room-preview').get_attribute('data-fixtures')=='2';page.screenshot(path=str(root/'evidence/v15-room-landscape.png'));page.locator('#close').click();page.set_viewport_size({'width':844,'height':390});page.wait_for_timeout(300);page.screenshot(path=str(root/'evidence/v15-mobile-landscape.png'));page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(400);page.screenshot(path=str(root/'evidence/v15-world-portrait.png'));page.evaluate("openPanel('gymplans')");page.wait_for_timeout(100);page.screenshot(path=str(root/'evidence/v15-gym-portrait.png'));assert page.evaluate('document.querySelector("#panel").getBoundingClientRect().right <= innerWidth');assert page.evaluate('document.querySelector("nav").getBoundingClientRect().right <= innerWidth');assert not errors,errors;print('PASS: intro, Intercepted HTTPS test-origin localStorage write and reload, V15 funded fixture, gym 3D mesh preview, equipment purchase, NPC and room panels, landscape/portrait viewport checks, state invariants; no page errors.');b.close()
+                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://juragan-test.invalid/play.html
+Call log:
+  - navigating to "https://juragan-test.invalid/play.html", waiting until "load"
+
