@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-10T08:33:36.568Z",
+  "updated_utc": "2026-12-10T08:40:38.489Z",
   "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
   "baseline_tag": "v29-baseline",
-  "head": "0df3e3e7f97bf1f5ea0dad751bd0e0953bd49f4c",
+  "head": "fbc1dcd",
   "remote": "origin https://github.com/alfarabiki/Juragan-Universe.git (owner-authorized push 2026-12-10)",
   "last_verified_sprint": "V29",
   "current_sprint": "V30",
@@ -180,7 +180,7 @@
     {
       "id": "V35.S1",
       "title": "GPU spike: probe, benchmark existing vs Three.js, Godot availability, ADR",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "dependencies": [],
       "owner": "gpu-rendering",
       "files": [
@@ -189,7 +189,7 @@
         "docs/ADR-0001-runtime.md"
       ],
       "tests": [],
-      "evidence": ""
+      "evidence": "reports/sprints/V35/spike/run-20261210T032540Z; docs/ADR-0001-runtime.md"
     },
     {
       "id": "V31.1",
@@ -441,7 +441,7 @@
     "registry_structural": "PASS",
     "browser_canvas_smoke": "PASS",
     "real_origin_storage": "NOT_RUN",
-    "gpu_native": "BLOCKED",
+    "gpu_native": "PARTIAL: hardware Iris Xe WebGL2 proven on desktop Chrome; Godot BLOCKED; mobile device BLOCKED",
     "rigged_characters": "NOT_RUN",
     "save_migration": "PARTIAL",
     "thirty_sectors": "NOT_RUN",
