@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-10T08:53:07.922Z",
+  "updated_utc": "2026-12-10T08:55:01.013Z",
   "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
   "baseline_tag": "v29-baseline",
-  "head": "ea9a16b",
+  "head": "6c762fa",
   "remote": "origin https://github.com/alfarabiki/Juragan-Universe.git (owner-authorized push 2026-12-10)",
   "last_verified_sprint": "V29",
   "current_sprint": "V30",
@@ -194,7 +194,7 @@
     {
       "id": "V31.1",
       "title": "Art bible, procedural rigged NPC GLBs, preview captures",
-      "status": "IN_PROGRESS",
+      "status": "PASS (assets only; not yet in runtime)",
       "dependencies": [],
       "owner": "asset-3d-builder",
       "files": [
@@ -203,7 +203,7 @@
         "assets/characters/"
       ],
       "tests": [],
-      "evidence": ""
+      "evidence": "reports/sprints/V31/"
     },
     {
       "id": "V37.D1",
