@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "generatedFrom": "src/core-v30.js eventCatalog",
+ "envelope": [
+  "eventId",
+  "type",
+  "schemaVersion",
+  "tick",
+  "day",
+  "minute",
+  "entity",
+  "causationId",
+  "correlationId",
+  "source",
+  "payload"
+ ],
+ "bounds": {
+  "log": 600,
+  "idempotencyKeys": 400
+ },
+ "events": {
+  "command.accepted": {
+   "source": "JU.action",
+   "entity": "player",
+   "payload": [
+    "type",
+    "msg"
+   ],
+   "subscribers": [
+    "ui.toast",
+    "kitchen29.history"
+   ]
+  },
+  "command.rejected": {
+   "source": "JU.action",
+   "entity": "player",
+   "payload": [
+    "type",
+    "msg"
+   ],
+   "subscribers": [
+    "ui.toast"
+   ]
+  },
+  "command.duplicate": {
+   "source": "JU.action",
+   "entity": "player",
+   "payload": [
+    "type",
+    "requestId"
+   ],
+   "subscribers": [
+    "ui.toast"
+   ]
+  },
+  "ledger.posted": {
+   "source": "engine/* ledger",
+   "entity": "business",
+   "payload": [
+    "delta",
+    "desc",
+    "cash"
+   ],
+   "subscribers": [
+    "ui.cash",
+    "finance.report",
+    "valid.cashInvariant"
+   ]
+  },
+  "diamond.posted": {
+   "source": "engine diamondLog",
+   "entity": "player",
+   "payload": [
+    "delta",
+    "desc",
+    "diamond"
+   ],
+   "subscribers": [
+    "ui.diamond",
+    "valid.diamondInvariant"
+   ]
+  },
+  "order.placed": {
+   "source": "engine.spawn",
+   "entity": "npc",
+   "payload": [
+    "order",
+    "recipe",
+    "seat",
+    "price"
+   ],
+   "subscribers": [
+    "warung-view",
+    "ui.service"
+   ]
+  },
+  "order.stage": {
+   "source": "engine.cook/tick",
+   "entity": "npc",
+   "payload": [
+    "order",
+    "from",
+    "to",
+    "station"
+   ],
+   "subscribers": [
+    "warung-view",
+    "ui.service"
+   ]
+  },
+  "order.served": {
+   "source": "engine.serve",
+   "entity": "npc",
+   "payload": [
+    "order",
+    "recipe",
+    "seat"
+   ],
+   "subscribers": [
+    "warung-view",
+    "kitchen29.dishes"
+   ]
+  },
+  "order.closed": {
+   "source": "engine.tick/kitchenCancel",
+   "entity": "npc",
+   "payload": [
+    "order",
+    "stage",
+    "reason"
+   ],
+   "subscribers": [
+    "npc.loyalty",
+    "ui.service"
+   ]
+  },
+  "day.started": {
+   "source": "engine.tick midnight",
+   "entity": "world",
+   "payload": [
+    "day"
+   ],
+   "subscribers": [
+    "rent",
+    "membership",
+    "household",
+    "market"
+   ]
+  }
+ }
+}
