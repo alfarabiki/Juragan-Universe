@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-10T08:40:38.489Z",
+  "updated_utc": "2026-12-10T08:45:37.257Z",
   "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
   "baseline_tag": "v29-baseline",
   "head": "fbc1dcd",
@@ -93,7 +93,7 @@
     {
       "id": "V30.5",
       "title": "Real browser-origin storage reload proof + fresh/migrated save fixtures + captures",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "dependencies": [
         "V30.2"
       ],
@@ -104,7 +104,7 @@
         "tests/fixtures/"
       ],
       "tests": [],
-      "evidence": ""
+      "evidence": "reports/sprints/V30/raw/qa-browser-v30-origin-postmerge.log"
     },
     {
       "id": "V30.7",
@@ -501,6 +501,21 @@
       "desc": "Owner feedback 2026-12-10: design generic; eating and cooking not visible; animation too weak; use Blender pipeline. See docs/OWNER-FEEDBACK.md",
       "sprint": "V31/V32",
       "priority": "P1-owner"
+    },
+    {
+      "id": "OI-30.6",
+      "desc": "V30.5-D1: pre-V12 migrate rewrites lease due dates and room rates (8 todo tests) - owner decision needed",
+      "sprint": "V38"
+    },
+    {
+      "id": "OI-30.7",
+      "desc": "V30.5-D2: rejected save gives no visible notice at intro (backup now kept, D3 fixed)",
+      "sprint": "V45"
+    },
+    {
+      "id": "OI-30.8",
+      "desc": "HUD overlaps: Warung panel covers district card/side buttons at small viewports (7 findings)",
+      "sprint": "V34"
     }
   ]
 }
