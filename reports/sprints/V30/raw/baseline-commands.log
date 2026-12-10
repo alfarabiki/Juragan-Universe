@@ -1,0 +1,13 @@
+2026-12-10T03:04:58Z | npm-test | exit=0 | npm test
+2026-12-10T03:05:01Z | soak-kitchen | exit=0 | npm run soak:kitchen
+2026-12-10T03:05:22Z | soak | exit=0 | npm run soak
+2026-12-10T03:05:27Z | build-web | exit=0 | npm run build:web
+2026-12-10T03:05:28Z | validate-registry | exit=0 | python tools/validate_registry.py
+2026-12-10T03:05:34Z | build-inline | exit=1 | python tools/build_inline.py
+2026-12-10T03:05:35Z | browser-v29 | exit=1 | python tests/browser_v29.py
+2026-12-10T03:05:35Z | browser-v29-sectors | exit=1 | python tests/browser_v29_sectors.py
+2026-12-10T03:05:41Z | build-inline | exit=0 | PYTHONUTF8=1 python tools/build_inline.py
+2026-12-10T03:05:42Z | browser-v29 | exit=1 | PYTHONUTF8=1 python tests/browser_v29.py
+2026-12-10T03:05:45Z | browser-v29-sectors | exit=1 | PYTHONUTF8=1 python tests/browser_v29_sectors.py
+2026-12-10T03:06:34Z | browser_v29 | exit=0 | python tools/run_browser.py tests/browser_v29.py
+2026-12-10T03:06:46Z | browser_v29_sectors | exit=0 | python tools/run_browser.py tests/browser_v29_sectors.py

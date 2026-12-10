@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\Code\Personal\Games\Juragan Universe\tools\build_inline.py", line 6, in <module>
+    s=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\\/script')+'</script>',s)
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\re\__init__.py", line 208, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\Personal\Games\Juragan Universe\tools\build_inline.py", line 6, in <lambda>
+    s=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>'+ (root/m[1]).read_text().replace('</script','<\\/script')+'</script>',s)
+                                                                     ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\pathlib\__init__.py", line 788, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8f in position 4256: character maps to <undefined>

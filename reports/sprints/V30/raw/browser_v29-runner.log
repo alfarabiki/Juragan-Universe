@@ -1,0 +1,3 @@
+[run_browser] browser=C:\Program Files\Google\Chrome\Application\chrome.exe
+Renderer: {'renderer': 'WebGL', 'frames': 8, 'triangles': 6574, 'models': 38}
+PASS: live customers and food, single-stove busy reason, buy second stove, parallel cooking, real timer, serve, responsive bounds, no JS errors; mocked storage and seeded scenario.

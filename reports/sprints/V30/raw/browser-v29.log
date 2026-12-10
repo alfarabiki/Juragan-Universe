@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "D:\Code\Personal\Games\Juragan Universe\tests\browser_v29.py", line 10, in <module>
+    b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']);page=b.new_page(viewport={'width':1200,'height':676});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(html);page.locator('#pause').click();page.evaluate("openPanel('warung')");page.wait_for_timeout(200);print('Renderer:',page.evaluate('World.diagnostics()'));assert page.locator('#warung-preview').get_attribute('data-customers')=='4';assert page.locator('#warung-preview').get_attribute('data-food')=='1';assert page.locator('#warung-preview').get_attribute('data-cooking')=='1';assert 'Semua kompor terpakai' in page.locator('#content').inner_text();page.screenshot(path=str(root/'evidence/v29-warung-landscape.png'));page.get_by_role('button',name='Dapur',exact=True).click();assert page.locator('#warung-preview').get_attribute('data-view')=='kitchen';page.screenshot(path=str(root/'evidence/v29-kitchen-closeup.png'));page.get_by_role('button',name='Meja',exact=True).click();assert page.locator('#warung-preview').get_attribute('data-view')=='dining';page.screenshot(path=str(root/'evidence/v29-dining-closeup.png'));page.get_by_role('button',name='Semua',exact=True).click();assert page.locator('.station').count()==4;assert 'Piring 7 bersih' in page.locator('#content').inner_text();page.get_by_role('button',name='Tambah · Rp180.000',exact=True).click();assert page.locator('#warung-preview').get_attribute('data-stations')=='2';page.get_by_role('button',name='Masak',exact=True).first.click();assert page.locator('#warung-preview').get_attribute('data-cooking')=='2';page.locator('#pause').click();page.wait_for_timeout(4500);page.locator('#pause').click();assert page.get_by_role('button',name='Sajikan',exact=True).count()>=1;page.get_by_role('button',name='Sajikan',exact=True).first.click();assert page.evaluate('JU.valid(window.__ju.getState())');page.locator('#content').evaluate('(el)=>el.scrollTop=0');page.screenshot(path=str(root/'evidence/v29-warung-expanded.png'));page.set_viewport_size({'width':844,'height':390});page.wait_for_timeout(200);assert page.evaluate('document.querySelector("#panel").getBoundingClientRect().right<=innerWidth');page.screenshot(path=str(root/'evidence/v29-warung-mobile-landscape.png'));page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.querySelector("#panel").getBoundingClientRect().right<=innerWidth');page.screenshot(path=str(root/'evidence/v29-warung-portrait.png'));assert not errors,errors;print('PASS: live customers and food, single-stove busy reason, buy second stove, parallel cooking, real timer, serve, responsive bounds, no JS errors; mocked storage and seeded scenario.');b.close()
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\site-packages\playwright\sync_api\_generated.py", line 16515, in launch
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.launch(
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<17 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\site-packages\playwright\_impl\_browser_type.py", line 97, in launch
+    await self._channel.send(
+        "launch", TimeoutSettings.launch_timeout, params
+    )
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\alfar\scoop\apps\python\current\Lib\site-packages\playwright\_impl\_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch: Failed to launch chromium because executable doesn't exist at \usr\bin\chromium
