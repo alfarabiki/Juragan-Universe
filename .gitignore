@@ -11,3 +11,4 @@ deploy/www/
 .claude/worktrees/
 *.sqlite*
 reports/_rerun/
+dist-review/
