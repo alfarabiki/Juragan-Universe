@@ -1,0 +1,1167 @@
+# command: node --test tests/v30-migration.test.cjs
+# cwd: <worktree>
+# start_utc: 2026-12-10T08:39:40+00:00
+# env: PYTHONUTF8=1 CHROMIUM_PATH=<unset>
+✔ V30 [core-v30] migrate v2-engine (src/engine.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (109.7533ms)
+✔ V30 [core-v30] migrate v6-universe (src/universe.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (75.1283ms)
+✔ V30 [core-v30] migrate v7-neighborhood (src/neighborhood.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (84.8317ms)
+✔ V30 [core-v30] migrate v8-life (src/life.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (116.7122ms)
+✔ V30 [core-v30] migrate v12-admissions (src/admissions.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (122.484ms)
+✔ V30 [core-v30] migrate v13-household (src/household.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (103.1617ms)
+✔ V30 [core-v30] migrate v14-relationships (src/relationships.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (91.6938ms)
+✔ V30 [core-v30] migrate v15-training (src/training.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (84.2123ms)
+✔ V30 [core-v30] migrate v16-property (src/property-v16.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (98.5271ms)
+✔ V30 [core-v30] migrate v17-market (src/market-v17.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (86.0223ms)
+✔ V30 [core-v30] migrate v19-sector (src/sector-v19.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (75.0235ms)
+✔ V30 [core-v30] migrate v23-kitchen (src/kitchen-v23.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (73.7857ms)
+✔ V30 [core-v30] migrate v29-kitchen (src/kitchen-v29.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (83.6374ms)
+✔ V30 [core-v30] migrate v30-core (src/core-v30.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (94.4238ms)
+⚠ V30.5-D1 [core-v30] pre-V12 v2-engine: tenant rent and gym membership due dates survive migration (3.2131ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [core-v30] pre-V12 v6-universe: tenant rent and gym membership due dates survive migration (1.4314ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [core-v30] pre-V12 v7-neighborhood: tenant rent and gym membership due dates survive migration (1.46ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [core-v30] pre-V12 v8-life: tenant rent and gym membership due dates survive migration (1.8245ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+✔ V30 [core-v30] fresh save JSON round trip is lossless and valid after reload + 200 ticks (55.6198ms)
+✔ V30 [kitchen-v29] migrate v2-engine (src/engine.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (54.319ms)
+✔ V30 [kitchen-v29] migrate v6-universe (src/universe.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (50.2754ms)
+✔ V30 [kitchen-v29] migrate v7-neighborhood (src/neighborhood.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (45.6077ms)
+✔ V30 [kitchen-v29] migrate v8-life (src/life.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (98.5927ms)
+✔ V30 [kitchen-v29] migrate v12-admissions (src/admissions.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (71.6209ms)
+✔ V30 [kitchen-v29] migrate v13-household (src/household.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (74.5905ms)
+✔ V30 [kitchen-v29] migrate v14-relationships (src/relationships.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (78.1565ms)
+✔ V30 [kitchen-v29] migrate v15-training (src/training.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (90.1929ms)
+✔ V30 [kitchen-v29] migrate v16-property (src/property-v16.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (77.0642ms)
+✔ V30 [kitchen-v29] migrate v17-market (src/market-v17.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (67.2735ms)
+✔ V30 [kitchen-v29] migrate v19-sector (src/sector-v19.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (83.5116ms)
+✔ V30 [kitchen-v29] migrate v23-kitchen (src/kitchen-v23.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (99.268ms)
+✔ V30 [kitchen-v29] migrate v29-kitchen (src/kitchen-v29.js) preserves money, ledger, diamond, leases; no free inventory; stays valid 200 ticks (173.7575ms)
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v2-engine: tenant rent and gym membership due dates survive migration (2.5387ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v6-universe: tenant rent and gym membership due dates survive migration (2.9836ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v7-neighborhood: tenant rent and gym membership due dates survive migration (3.2304ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v8-life: tenant rent and gym membership due dates survive migration (4.0338ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+✔ V30 [kitchen-v29] fresh save JSON round trip is lossless and valid after reload + 200 ticks (74.0101ms)
+✔ V30 fixtures cover every legacy entrypoint the generator lists (0.3625ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 8
+ℹ duration_ms 2776.0621
+
+✖ failing tests:
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [core-v30] pre-V12 v2-engine: tenant rent and gym membership due dates survive migration (3.2131ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+        0
+  ...
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        9,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        10,
+        0,
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        17,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        20,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 40 ],   [ 4, 0, 0 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 40, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 40, 40 ], [ 18, 0, 0 ],
+      [ 19, 0, 40 ],  [ 20, 0, 0 ],
+      [ 21, 40, 0 ],  [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 15 ],   [ 4, 0, 0 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 15, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 15 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 15, 15 ], [ 18, 0, 0 ],
+      [ 19, 0, 15 ],  [ 20, 0, 0 ],
+      [ 21, 15, 0 ],  [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [core-v30] pre-V12 v6-universe: tenant rent and gym membership due dates survive migration (1.4314ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+        0
+  ...
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        9,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        10,
+        0,
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        17,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        20,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 40 ],   [ 4, 0, 0 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 40, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 40, 40 ], [ 18, 0, 0 ],
+      [ 19, 0, 40 ],  [ 20, 0, 0 ],
+      [ 21, 40, 0 ],  [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 15 ],   [ 4, 0, 0 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 15, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 15 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 15, 15 ], [ 18, 0, 0 ],
+      [ 19, 0, 15 ],  [ 20, 0, 0 ],
+      [ 21, 15, 0 ],  [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [core-v30] pre-V12 v7-neighborhood: tenant rent and gym membership due dates survive migration (1.46ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  ...
+        0,
+  +     40
+  -     16
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        15,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        16,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        17,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        18,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        19,
+        0,
+  ...
+        21,
+  +     40,
+  +     40
+  -     15,
+  -     16
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 0 ],
+      [ 3, 0, 40 ],   [ 4, 0, 40 ],
+      [ 5, 40, 0 ],   [ 6, 0, 0 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 40, 0 ],  [ 16, 0, 40 ],
+      [ 17, 0, 40 ],  [ 18, 40, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 40, 40 ], [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 0 ],
+      [ 3, 0, 15 ],   [ 4, 0, 15 ],
+      [ 5, 15, 0 ],   [ 6, 0, 0 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 0, 16 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 15, 0 ],  [ 16, 0, 15 ],
+      [ 17, 0, 15 ],  [ 18, 15, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 15, 16 ], [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [core-v30] pre-V12 v8-life: tenant rent and gym membership due dates survive migration (1.8245ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        9,
+        0,
+        0
+  ...
+        11,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        15,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        16,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        17,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        22,
+        0,
+        0
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 0 ],    [ 4, 0, 40 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 40 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 40, 40 ], [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 40, 0 ],  [ 16, 0, 40 ],
+      [ 17, 0, 40 ],  [ 18, 0, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 40, 40 ], [ 22, 0, 0 ],
+      [ 23, 0, 0 ],   [ 24, 0, 0 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 0 ],    [ 4, 0, 15 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 15 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 15, 15 ], [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 15, 0 ],  [ 16, 0, 15 ],
+      [ 17, 0, 15 ],  [ 18, 0, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 15, 15 ], [ 22, 0, 0 ],
+      [ 23, 0, 0 ],   [ 24, 0, 0 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v2-engine: tenant rent and gym membership due dates survive migration (2.5387ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+        0
+  ...
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        9,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        10,
+        0,
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        17,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        20,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 40 ],   [ 4, 0, 0 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 40, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 40, 40 ], [ 18, 0, 0 ],
+      [ 19, 0, 40 ],  [ 20, 0, 0 ],
+      [ 21, 40, 0 ],  [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 15 ],   [ 4, 0, 0 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 15, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 15 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 15, 15 ], [ 18, 0, 0 ],
+      [ 19, 0, 15 ],  [ 20, 0, 0 ],
+      [ 21, 15, 0 ],  [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v6-universe: tenant rent and gym membership due dates survive migration (2.9836ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+        0
+  ...
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        9,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        10,
+        0,
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        17,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        20,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 40 ],   [ 4, 0, 0 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 40, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 40, 40 ], [ 18, 0, 0 ],
+      [ 19, 0, 40 ],  [ 20, 0, 0 ],
+      [ 21, 40, 0 ],  [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 15 ],   [ 4, 0, 0 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 15, 0 ],   [ 10, 0, 0 ],
+      [ 11, 0, 15 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 0, 0 ],   [ 16, 0, 0 ],
+      [ 17, 15, 15 ], [ 18, 0, 0 ],
+      [ 19, 0, 15 ],  [ 20, 0, 0 ],
+      [ 21, 15, 0 ],  [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v7-neighborhood: tenant rent and gym membership due dates survive migration (3.2304ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        4,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  ...
+        0,
+  +     40
+  -     16
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        15,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        16,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        17,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        18,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        19,
+        0,
+  ...
+        21,
+  +     40,
+  +     40
+  -     15,
+  -     16
+      ],
+      [
+        22,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        23,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ]
+    ]
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 0 ],
+      [ 3, 0, 40 ],   [ 4, 0, 40 ],
+      [ 5, 40, 0 ],   [ 6, 0, 0 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 0, 40 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 40, 0 ],  [ 16, 0, 40 ],
+      [ 17, 0, 40 ],  [ 18, 40, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 40, 40 ], [ 22, 0, 40 ],
+      [ 23, 0, 0 ],   [ 24, 0, 40 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 0 ],
+      [ 3, 0, 15 ],   [ 4, 0, 15 ],
+      [ 5, 15, 0 ],   [ 6, 0, 0 ],
+      [ 7, 0, 0 ],    [ 8, 0, 0 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 0, 16 ],  [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 15, 0 ],  [ 16, 0, 15 ],
+      [ 17, 0, 15 ],  [ 18, 15, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 15, 16 ], [ 22, 0, 15 ],
+      [ 23, 0, 0 ],   [ 24, 0, 15 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v30-migration.test.cjs:45:3
+⚠ V30.5-D1 [kitchen-v29] pre-V12 v8-life: tenant rent and gym membership due dates survive migration (4.0338ms) # V30.5-D1 admissions.migrate rewrites rentDue/memberDue to day+30
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        1,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        3,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        5,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        6,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        7,
+        0,
+        0
+  ...
+        0,
+  +     40
+  -     15
+      ],
+      [
+        9,
+        0,
+        0
+  ...
+        11,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        12,
+        0,
+        0
+  ...
+        15,
+  +     40,
+  -     15,
+        0
+      ],
+      [
+        16,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        17,
+        0,
+  +     40
+  -     15
+      ],
+      [
+        18,
+        0,
+        0
+  ...
+        21,
+  +     40,
+  +     40
+  -     15,
+  -     15
+      ],
+      [
+        22,
+        0,
+        0
+  
+      at TestContext.<anonymous> (d:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-af3cfc62f4c03b5d7\tests\v30-migration.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [ 1, 0, 0 ],    [ 2, 0, 40 ],
+      [ 3, 0, 0 ],    [ 4, 0, 40 ],
+      [ 5, 40, 0 ],   [ 6, 0, 40 ],
+      [ 7, 0, 0 ],    [ 8, 0, 40 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 40, 40 ], [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 40, 0 ],  [ 16, 0, 40 ],
+      [ 17, 0, 40 ],  [ 18, 0, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 40, 40 ], [ 22, 0, 0 ],
+      [ 23, 0, 0 ],   [ 24, 0, 0 ]
+    ],
+    expected: [
+      [ 1, 0, 0 ],    [ 2, 0, 15 ],
+      [ 3, 0, 0 ],    [ 4, 0, 15 ],
+      [ 5, 15, 0 ],   [ 6, 0, 15 ],
+      [ 7, 0, 0 ],    [ 8, 0, 15 ],
+      [ 9, 0, 0 ],    [ 10, 0, 0 ],
+      [ 11, 15, 15 ], [ 12, 0, 0 ],
+      [ 13, 0, 0 ],   [ 14, 0, 0 ],
+      [ 15, 15, 0 ],  [ 16, 0, 15 ],
+      [ 17, 0, 15 ],  [ 18, 0, 0 ],
+      [ 19, 0, 0 ],   [ 20, 0, 0 ],
+      [ 21, 15, 15 ], [ 22, 0, 0 ],
+      [ 23, 0, 0 ],   [ 24, 0, 0 ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+# end_utc: 2026-12-10T08:39:43+00:00 duration_s: 2.9
+# exit_code: 0

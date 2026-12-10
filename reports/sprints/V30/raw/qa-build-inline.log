@@ -1,0 +1,7 @@
+# command: python tools/build_inline.py
+# cwd: <worktree>
+# start_utc: 2026-12-10T03:16:39+00:00
+# env: PYTHONUTF8=1 CHROMIUM_PATH=<unset>
+
+# end_utc: 2026-12-10T03:16:39+00:00 duration_s: 0.4
+# exit_code: 0
