@@ -57,3 +57,11 @@ Floor facade, interior shading, walking motion, map parity work, five new origin
 - Real-origin storage proof, 14 legacy save fixtures, 160 pass / 0 fail / 8 todo.
 - Correction: lead overwrote historical v29 evidence PNGs during re-runs; restored (187b97f) and runner redirected. See reports/sprints/V30/REPORT.md.
 - V35.S1 spike merged: ADR-0001 selects Three.js (pinned 0.187.0) as main runtime; Godot BLOCKED (not installed).
+
+## V34.1 — Independent warung equipment (warung-operations)
+- New runtime entry `src/kitchen-v34.js` over `src/core-v30.js` (index.html + sw.js `ju-v34-static`). Burners = `kitchen29.equipment[]` (now with `id`, `paid`); cookware (panci/wajan) and LPG 3 kg tanks in `s.kitchen34`. Recipes declare `tool` (panci: nasi/kopi/mie; wajan: goreng/telur/miegoreng).
+- Engine hooks (only when `s.kitchen34` exists): cookReason names the binding constraint (kompor -> juru masak -> panci/wajan -> gas -> bahan); cook reserves matching cookware and draws `recipe.work` gas units; global repair job also restores cookware.
+- Commands: `buyEquipment{kind}`, `sellEquipment{id}` (idle only, 50% of paid, starter gear not sold), `gasRefill{id}` (<=25%), `cookwareRepair{id}`; `kitchenExpand` bundle kept. `equipmentReason` is the single source for UI text and rejection. Events `equipment.bought`, `equipment.sold`, `gas.empty` via `core-v30.envelope`.
+- Migration: V29/V30 slot -> burner + serbaguna panci, one full tank, playerSpan=max(2,stations): same capacity, no cash change.
+- `tools/ui_command_map.cjs` now probes the current entry (kitchen-v34) and excludes the `s.bus` audit log from the no-mutation-on-failure check.
+- Evidence: `reports/sprints/V34/raw/` (npm test, soak-v30 identical to baseline, soak-v34 10x30, browser logs incl. two failed browser_v34 runs), captures in `reports/sprints/V34/captures/`. Canvas fallback only; no GPU claim.

@@ -1,0 +1,491 @@
+{
+ "scenario": "organic start, managed staff/policy/maintenance, wok recipes + equipment purchases, LPG refills; kitchen-v34 entrypoint",
+ "worlds": 10,
+ "days": 30,
+ "totalDays": 300,
+ "wallMs": 8142,
+ "distributions": {
+  "served": {
+   "min": 869,
+   "p50": 917,
+   "max": 992,
+   "mean": 918
+  },
+  "missed": {
+   "min": 0,
+   "p50": 14,
+   "max": 19,
+   "mean": 10
+  },
+  "waste": {
+   "min": 0,
+   "p50": 1,
+   "max": 2,
+   "mean": 1
+  },
+  "cash": {
+   "min": 5491800,
+   "p50": 5726400,
+   "max": 6184000,
+   "mean": 5770340
+  },
+  "minCash": {
+   "min": 3003000,
+   "p50": 3100400,
+   "max": 3293000,
+   "mean": 3099840
+  },
+  "gasRefills": {
+   "min": 19,
+   "p50": 21,
+   "max": 23,
+   "mean": 21
+  },
+  "gasSpend": {
+   "min": 418000,
+   "p50": 462000,
+   "max": 506000,
+   "mean": 455400
+  },
+  "tickMsP50": {
+   "min": 0.058,
+   "p50": 0.082,
+   "max": 0.095,
+   "mean": 0
+  }
+ },
+ "results": [
+  {
+   "seed": 1,
+   "days": 30,
+   "served": 992,
+   "missed": 2,
+   "waste": 0,
+   "cash": 6184000,
+   "minCash": 3147400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 23,
+   "gasSpend": 506000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Dapur sedang diservis": 61,
+    "Kompor rusak, servis dulu": 1,
+    "ok": 7
+   },
+   "washed": 989,
+   "eventSeq": 3955,
+   "lastWindowEventTypes": {
+    "order.served": 152,
+    "order.placed": 152,
+    "ledger.posted": 257,
+    "order.stage": 30,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.068,
+   "tickMsMax": 0.207,
+   "valid": true
+  },
+  {
+   "seed": 2,
+   "days": 30,
+   "served": 945,
+   "missed": 0,
+   "waste": 0,
+   "cash": 5866000,
+   "minCash": 3148000,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 21,
+   "gasSpend": 462000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Dapur sedang diservis": 60,
+    "Semua kompor terpakai": 2,
+    "ok": 5
+   },
+   "washed": 942,
+   "eventSeq": 3833,
+   "lastWindowEventTypes": {
+    "ledger.posted": 254,
+    "order.served": 150,
+    "order.placed": 150,
+    "order.stage": 37,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.069,
+   "tickMsMax": 0.208,
+   "valid": true
+  },
+  {
+   "seed": 3,
+   "days": 30,
+   "served": 886,
+   "missed": 14,
+   "waste": 1,
+   "cash": 5491800,
+   "minCash": 3045000,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 19,
+   "gasSpend": 418000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Tidak ada kompor siap pakai": 6,
+    "Dapur sedang diservis": 66,
+    "ok": 3,
+    "Kompor rusak, servis dulu": 16
+   },
+   "washed": 883,
+   "eventSeq": 3574,
+   "lastWindowEventTypes": {
+    "ledger.posted": 252,
+    "order.served": 150,
+    "order.placed": 154,
+    "order.stage": 31,
+    "day.started": 5,
+    "command.accepted": 4,
+    "order.closed": 4
+   },
+   "tickMsP50": 0.061,
+   "tickMsMax": 0.11,
+   "valid": true
+  },
+  {
+   "seed": 4,
+   "days": 30,
+   "served": 869,
+   "missed": 17,
+   "waste": 1,
+   "cash": 5726400,
+   "minCash": 3063400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 20,
+   "gasSpend": 440000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Semua kompor terpakai": 1,
+    "Tidak ada kompor siap pakai": 12,
+    "Dapur sedang diservis": 67,
+    "ok": 7,
+    "Kompor rusak, servis dulu": 8
+   },
+   "washed": 866,
+   "eventSeq": 3544,
+   "lastWindowEventTypes": {
+    "ledger.posted": 256,
+    "order.served": 151,
+    "order.placed": 153,
+    "order.stage": 29,
+    "day.started": 5,
+    "command.accepted": 4,
+    "order.closed": 2
+   },
+   "tickMsP50": 0.058,
+   "tickMsMax": 0.116,
+   "valid": true
+  },
+  {
+   "seed": 5,
+   "days": 30,
+   "served": 917,
+   "missed": 11,
+   "waste": 2,
+   "cash": 5716600,
+   "minCash": 3115400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 21,
+   "gasSpend": 462000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Dapur sedang diservis": 62,
+    "Kompor rusak, servis dulu": 14,
+    "ok": 8
+   },
+   "washed": 914,
+   "eventSeq": 3709,
+   "lastWindowEventTypes": {
+    "ledger.posted": 255,
+    "order.served": 151,
+    "order.placed": 151,
+    "order.stage": 34,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.095,
+   "tickMsMax": 0.112,
+   "valid": true
+  },
+  {
+   "seed": 6,
+   "days": 30,
+   "served": 952,
+   "missed": 5,
+   "waste": 0,
+   "cash": 6065800,
+   "minCash": 3293000,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 22,
+   "gasSpend": 484000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Dapur sedang diservis": 63,
+    "ok": 7,
+    "Kompor rusak, servis dulu": 3
+   },
+   "washed": 949,
+   "eventSeq": 3849,
+   "lastWindowEventTypes": {
+    "ledger.posted": 254,
+    "order.served": 148,
+    "order.placed": 148,
+    "order.stage": 41,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.083,
+   "tickMsMax": 0.095,
+   "valid": true
+  },
+  {
+   "seed": 7,
+   "days": 30,
+   "served": 894,
+   "missed": 16,
+   "waste": 0,
+   "cash": 5568800,
+   "minCash": 3100400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 20,
+   "gasSpend": 440000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Tidak ada kompor siap pakai": 8,
+    "Dapur sedang diservis": 64,
+    "Wajan sedang dipakai": 1,
+    "Kompor rusak, servis dulu": 20,
+    "ok": 4
+   },
+   "washed": 891,
+   "eventSeq": 3632,
+   "lastWindowEventTypes": {
+    "ledger.posted": 262,
+    "order.served": 150,
+    "order.stage": 31,
+    "order.placed": 148,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.087,
+   "tickMsMax": 0.11,
+   "valid": true
+  },
+  {
+   "seed": 8,
+   "days": 30,
+   "served": 881,
+   "missed": 19,
+   "waste": 1,
+   "cash": 5583600,
+   "minCash": 3003000,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 20,
+   "gasSpend": 440000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Tidak ada kompor siap pakai": 8,
+    "Dapur sedang diservis": 70,
+    "Wajan sedang dipakai": 1,
+    "ok": 3,
+    "Kompor rusak, servis dulu": 11
+   },
+   "washed": 878,
+   "eventSeq": 3620,
+   "lastWindowEventTypes": {
+    "order.placed": 154,
+    "ledger.posted": 257,
+    "order.served": 148,
+    "order.stage": 27,
+    "day.started": 5,
+    "command.accepted": 4,
+    "order.closed": 5
+   },
+   "tickMsP50": 0.079,
+   "tickMsMax": 0.091,
+   "valid": true
+  },
+  {
+   "seed": 9,
+   "days": 30,
+   "served": 949,
+   "missed": 1,
+   "waste": 0,
+   "cash": 5904800,
+   "minCash": 3077400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 21,
+   "gasSpend": 462000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Dapur sedang diservis": 63,
+    "Semua kompor terpakai": 1,
+    "Wajan sedang dipakai": 2,
+    "ok": 3
+   },
+   "washed": 946,
+   "eventSeq": 3816,
+   "lastWindowEventTypes": {
+    "ledger.posted": 253,
+    "order.served": 151,
+    "order.placed": 151,
+    "order.stage": 36,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.085,
+   "tickMsMax": 0.096,
+   "valid": true
+  },
+  {
+   "seed": 10,
+   "days": 30,
+   "served": 897,
+   "missed": 17,
+   "waste": 1,
+   "cash": 5595600,
+   "minCash": 3005400,
+   "stations": 4,
+   "cookware": "panci,wajan,panci,wajan,panci",
+   "gasTanks": 2,
+   "gasRefills": 20,
+   "gasSpend": 440000,
+   "equipmentBought": [
+    "0:wajan:ok",
+    "2:burner:ok",
+    "2:panci:ok",
+    "2:gas:ok",
+    "5:burner:ok",
+    "5:wajan:ok",
+    "10:burner:ok",
+    "10:panci:ok"
+   ],
+   "waitingReasonSamples": {
+    "Tidak ada kompor siap pakai": 12,
+    "Dapur sedang diservis": 63,
+    "ok": 6,
+    "Kompor rusak, servis dulu": 14
+   },
+   "washed": 894,
+   "eventSeq": 3628,
+   "lastWindowEventTypes": {
+    "order.served": 149,
+    "ledger.posted": 253,
+    "order.placed": 149,
+    "order.stage": 40,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.082,
+   "tickMsMax": 0.107,
+   "valid": true
+  }
+ ]
+}

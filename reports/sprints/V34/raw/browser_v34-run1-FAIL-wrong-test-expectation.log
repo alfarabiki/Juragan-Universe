@@ -1,0 +1,13 @@
+[run_browser] browser=C:\Program Files\Google\Chrome\Application\chrome.exe
+cookware per burner ['wajan', 'panci', 'none', '-'] gas 57
+Traceback (most recent call last):
+  File "D:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-a49f3879c8330baac\tools\run_browser.py", line 44, in <module>
+    runpy.run_path(sys.argv[0], run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/browser_v34.py", line 18, in <module>
+    assert tools[:3]==['wajan','panci','panci'],tools;assert cv.get_attribute('data-cooking')=='2'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['wajan', 'panci', 'none', '-']

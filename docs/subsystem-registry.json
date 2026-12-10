@@ -1835,6 +1835,184 @@
       ],
       "trigger": "migrate/valid",
       "consequence": "Preserve V23 active orders and check dish conservation"
+    },
+    {
+      "id": "V34",
+      "title": "Construction, independent equipment & layout",
+      "status": "group",
+      "source": null,
+      "test": null,
+      "dependencies": [],
+      "trigger": "",
+      "consequence": ""
+    },
+    {
+      "id": "V34.1",
+      "title": "Independent warung equipment and resource-limited capacity",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34",
+      "source": "src/kitchen-v34.js + src/engine.js + src/core-v30.js",
+      "test": "tests/v34-equipment.test.cjs",
+      "dependencies": [
+        "V24.1"
+      ],
+      "purpose": "Burner, panci, wajan and LPG tank as separately owned, purchasable units; cooking capacity is the min of physical resources",
+      "state": "s.kitchen34{version,seq,playerSpan,cookware[],gas[]}; kitchen29.equipment[] = burners",
+      "command": "buyEquipment/sellEquipment/gasRefill/cookwareRepair/kitchenExpand/cook",
+      "preconditions": "equipmentReason / engine cookReason",
+      "mutation": "cash+ledger, equipment arrays, orders[].cookware, gas fuel",
+      "event": "equipment.bought, equipment.sold, gas.empty, ledger.posted",
+      "subscribers": [
+        "ui.warung",
+        "warung-view"
+      ],
+      "timer": "cookware repair 8 ticks; staff autoBuy gas swap at <=25%",
+      "ui": "src/ui.js warung panel; src/warung-view.js",
+      "failure": "action fails iff reason non-empty, zero side effect",
+      "persistence": "save JSON",
+      "evidence": "reports/sprints/V34/raw/npm-test.log",
+      "trigger": "command/tick",
+      "consequence": "Capacity = min(free burners, matching cookware, cook hands, gas)"
+    },
+    {
+      "id": "V34.1.1",
+      "title": "Capacity binding reasons",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34.1",
+      "dependencies": [
+        "V34.1"
+      ],
+      "trigger": "cook",
+      "consequence": "reserve burner+cookware, draw gas",
+      "timer": "none",
+      "persistence": "save JSON (s.kitchen34, kitchen29.equipment[].id/paid, orders[].cookware)",
+      "evidence": "reports/sprints/V34/raw/npm-test.log",
+      "source": "src/engine.js",
+      "test": "tests/v34-equipment.test.cjs",
+      "purpose": "Name the binding constraint",
+      "state": "orders, kitchen34, staff stamina",
+      "command": "cook",
+      "preconditions": "burner free, cook hands, matching cookware, gas>=recipe.work",
+      "mutation": "reserve burner+cookware, draw gas",
+      "event": "order.stage",
+      "subscribers": [
+        "ui.service"
+      ],
+      "ui": "order card / next-service reason",
+      "failure": "Semua kompor terpakai | Tidak ada juru masak | Panci/Wajan sedang dipakai | Belum punya … | Gas habis/tidak cukup"
+    },
+    {
+      "id": "V34.1.2",
+      "title": "LPG consumption and refill",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34.1",
+      "dependencies": [
+        "V34.1"
+      ],
+      "trigger": "gasRefill",
+      "consequence": "cash -22000, fuel=200",
+      "timer": "none",
+      "persistence": "save JSON (s.kitchen34, kitchen29.equipment[].id/paid, orders[].cookware)",
+      "evidence": "reports/sprints/V34/raw/npm-test.log",
+      "source": "src/kitchen-v34.js + src/engine.js",
+      "test": "tests/v34-equipment.test.cjs",
+      "purpose": "Finite fuel per work unit",
+      "state": "kitchen34.gas[]",
+      "command": "gasRefill",
+      "preconditions": "tank <=25%, cash",
+      "mutation": "cash -22000, fuel=200",
+      "event": "gas.empty, ledger.posted",
+      "subscribers": [
+        "ui.warung"
+      ],
+      "ui": "Tabung LPG rows",
+      "failure": "Masih berisi — tukar saat ≤25% | Uang belum cukup"
+    },
+    {
+      "id": "V34.1.3",
+      "title": "Buy/sell equipment",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34.1",
+      "dependencies": [
+        "V34.1"
+      ],
+      "trigger": "buyEquipment/sellEquipment",
+      "consequence": "cash/ledger once; station index remap on burner sale",
+      "timer": "none",
+      "persistence": "save JSON (s.kitchen34, kitchen29.equipment[].id/paid, orders[].cookware)",
+      "evidence": "reports/sprints/V34/raw/npm-test.log",
+      "source": "src/kitchen-v34.js",
+      "test": "tests/v34-equipment.test.cjs",
+      "purpose": "Immediate purchase, 50% resale when idle",
+      "state": "kitchen34, kitchen29.equipment, kitchen.stations",
+      "command": "buyEquipment/sellEquipment",
+      "preconditions": "max count, cash, idle, not starter, keep 1 burner/1 tank",
+      "mutation": "cash/ledger once; station index remap on burner sale",
+      "event": "equipment.bought, equipment.sold",
+      "subscribers": [
+        "ui.warung",
+        "warung-view"
+      ],
+      "ui": "Beli peralatan rows; Jual buttons",
+      "failure": "… sudah maksimal (n) | Sedang dipakai | Peralatan bawaan tidak dijual"
+    },
+    {
+      "id": "V34.1.4",
+      "title": "Legacy save migration",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34.1",
+      "dependencies": [
+        "V34.1"
+      ],
+      "trigger": "migrate",
+      "consequence": "slot -> burner + serbaguna panci; 1 full tank; playerSpan=max(2,stations)",
+      "timer": "none",
+      "persistence": "save JSON (s.kitchen34, kitchen29.equipment[].id/paid, orders[].cookware)",
+      "evidence": "reports/sprints/V34/raw/npm-test.log",
+      "source": "src/kitchen-v34.js",
+      "test": "tests/v34-equipment.test.cjs",
+      "purpose": "V29/V30 saves keep capacity, nothing gifted or lost",
+      "state": "kitchen34 created once",
+      "command": "migrate",
+      "preconditions": "no s.kitchen34",
+      "mutation": "slot -> burner + serbaguna panci; 1 full tank; playerSpan=max(2,stations)",
+      "event": "none",
+      "subscribers": [
+        "valid"
+      ],
+      "ui": "Panci serbaguna label",
+      "failure": "n/a"
+    },
+    {
+      "id": "V34.1.5",
+      "title": "Equipment UI and stove scene",
+      "status": "implemented",
+      "schema": 2,
+      "parent": "V34.1",
+      "dependencies": [
+        "V34.1"
+      ],
+      "trigger": "render",
+      "consequence": "none",
+      "timer": "none",
+      "persistence": "save JSON (s.kitchen34, kitchen29.equipment[].id/paid, orders[].cookware)",
+      "evidence": "reports/sprints/V34/raw/browser_v34.log + reports/sprints/V34/captures/v34-equipment-panel-390x844.png",
+      "source": "src/ui.js + src/warung-view.js",
+      "test": "tests/browser_v34.py",
+      "purpose": "Show each burner/cookware/tank state, prices, reasons",
+      "state": "read-only",
+      "command": "render",
+      "preconditions": "none",
+      "mutation": "none",
+      "event": "none",
+      "subscribers": [],
+      "ui": "warung panel + canvas data-cookware/data-gas",
+      "failure": "reason text instead of button"
     }
   ]
 }

@@ -1,0 +1,20 @@
+V34.1 warung-operations — commands and exit codes (Windows 11, node v24.14.1, Python 3.14.6, local Chrome via tools/run_browser.py)
+baseline (main 4b497d7, before changes):
+  npm test                                   exit 0  130/130   baseline-npm-test.log
+  node tools/soak-v30.cjs 10 30              exit 0            baseline-soak-v30.json
+after changes:
+  npm test                                   exit 0  148/148   npm-test.log
+  node tools/soak-v30.cjs 10 30              exit 0  results identical to baseline (excluding tick timings)  soak-v30-after.json
+  node tools/soak-v34.cjs 10 30              exit 0            soak-v34.json (stderr: soak-v34.stderr.log)
+  node tools/soak-v29.cjs                    exit 0            soak-v29.json
+  node tools/ui_command_map.cjs              exit 0            ui_command_map.log
+  python tools/validate_registry.py          exit 0            validate_registry.log
+  PYTHONUTF8=1 python tools/build_inline.py  exit 0
+  npm run build:web                          exit 0            build-web.log
+  RUN_BROWSER_OUT=reports/sprints/V34/captures/rerun
+  python tools/run_browser.py tests/browser_v29.py          exit 0  browser_v29.log
+  python tools/run_browser.py tests/browser_v29_sectors.py  exit 0  browser_v29_sectors.log
+  python tools/run_browser.py tests/browser_v34.py          run1 exit 1 (test expected panci on idle 3rd burner; engine correctly had none) browser_v34-run1-FAIL-wrong-test-expectation.log
+                                                            run2 exit 1 (inner_text returns CSS-uppercased heading)                       browser_v34-run2-FAIL-inner_text-uppercased-heading.log
+                                                            run3 exit 0  browser_v34.log
+evidence/ untouched (git status clean for evidence/).

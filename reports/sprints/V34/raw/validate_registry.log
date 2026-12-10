@@ -1,0 +1,3 @@
+PASS: 162 nodes; 176 dependency references; source/test paths exist. Structural only.
+PASS: 6 schema-2 leaf nodes carry full contract fields (parent/purpose/state/command/preconditions/mutation/event/subscribers/timer/ui/failure/persistence/evidence).
+exit 0

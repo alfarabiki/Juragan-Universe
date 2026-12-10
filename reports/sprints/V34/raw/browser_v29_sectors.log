@@ -1,0 +1,7 @@
+[run_browser] browser=C:\Program Files\Google\Chrome\Application\chrome.exe
+PASS sector cafe people 1 equipment visual count 2
+PASS sector laundry people 1 equipment visual count 3
+PASS sector retail people 0 equipment visual count 9
+PASS sector hospital people 0 equipment visual count 4
+PASS sector kos people 0 equipment visual count 4
+PASS placement editor, night mode, state integrity

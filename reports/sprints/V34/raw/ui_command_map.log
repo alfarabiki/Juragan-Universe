@@ -1,0 +1,14 @@
+emitted=74 uiLocal=20 engineDispatched=54 handledStatic=54
+deadButtons: -
+unreachable: -
+throwing: -
+badShape: -
+acceptsInvalidParams: -
+mutatesMoneyOnFailure: -
+mutatesStateOnFailure: -
+adversarialThrows: -
+adversarialAccepted: -
+adversarialMutatesMoney: -
+adversarialPollutesGlobal: -
+deadPanels: -
+wrote docs\UI-COMMAND-MAP.json
