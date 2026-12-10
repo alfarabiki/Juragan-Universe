@@ -1,0 +1,1491 @@
+{
+  "version": 31,
+  "generator": "tools/make_props_blender.py",
+  "blender": "5.3.1",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "license": "original, authored in-repo with Blender primitives, CC0",
+  "status": "stylized low-poly authored props; NOT final production art",
+  "heroScale": "cookware/tableware ~1.2-1.4x real size for readability at default camera",
+  "palette": {
+    "cream": "#EEE9DF",
+    "white": "#F4F0E6",
+    "sage": "#788E78",
+    "wood": "#A48365",
+    "woodDeep": "#7B604A",
+    "blue": "#647C90",
+    "gold": "#D9B36C",
+    "charcoal": "#303A36",
+    "metal": "#A9B7B2",
+    "diamond": "#86B9D6",
+    "lpg": "#7E9A6C",
+    "rice": "#F3EEE1",
+    "nasigoreng": "#C4874A",
+    "mie": "#D6A85C",
+    "egg": "#FAF1D9",
+    "yolk": "#E0A93E",
+    "omelette": "#E2BE5E",
+    "cucumber": "#8DAA7A",
+    "kerupuk": "#EAD7A4",
+    "sambal": "#A94E36",
+    "coffee": "#4E3426",
+    "tempe": "#B98E55",
+    "broth": "#C99A5C",
+    "scallion": "#7FA066",
+    "flame": "#E89A48",
+    "flameCore": "#F2D08A",
+    "steam": "#F7F3EA",
+    "water": "#86B9D6",
+    "stain": "#B8946A"
+  },
+  "props": [
+    {
+      "file": "kompor.glb",
+      "bytes": 17684,
+      "sha256": "556aa18fb2c5c378767efa4e0e210e857a8dd2761ae2b4a5454d146df83eb02d",
+      "triangles": 300,
+      "bbox": {
+        "min": [
+          -0.23,
+          0.0,
+          -0.19
+        ],
+        "max": [
+          0.23,
+          0.12,
+          0.22
+        ]
+      },
+      "dims": [
+        0.46,
+        0.12,
+        0.41
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "gold",
+          "srgb": "#D9B36C",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        }
+      ],
+      "id": "kompor",
+      "category": "kitchen.station",
+      "note": "single gas burner; wok sits at y=0.12",
+      "engineRefs": [
+        "station.burner"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 300
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.46,
+          0.12,
+          0.41
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "api_kompor.glb",
+      "bytes": 10484,
+      "sha256": "475cb4cf4bd777fe8b1e516ce59b7f0689393862d4520e8c6ccde28b41c0fa2f",
+      "triangles": 128,
+      "bbox": {
+        "min": [
+          -0.3027,
+          -0.0017,
+          -0.2891
+        ],
+        "max": [
+          0.3027,
+          0.1451,
+          0.2891
+        ]
+      },
+      "dims": [
+        0.6054,
+        0.1468,
+        0.5782
+      ],
+      "materials": [
+        {
+          "name": "flame",
+          "srgb": "#E89A48",
+          "emissive": true
+        },
+        {
+          "name": "flameCore",
+          "srgb": "#F2D08A",
+          "emissive": true
+        }
+      ],
+      "id": "api_kompor",
+      "category": "kitchen.fx",
+      "note": "flame ring; show only when burner is lit; runtime flickers scale",
+      "engineRefs": [
+        "station.burner.state=menyala"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 128
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.6054,
+          0.1468,
+          0.5782
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "tabung_lpg.glb",
+      "bytes": 19904,
+      "sha256": "25802611168012ecde772877514a617e8a6c891cb6838491f28ddc67da45506d",
+      "triangles": 324,
+      "bbox": {
+        "min": [
+          -0.156,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          0.156,
+          0.46,
+          0.16
+        ]
+      },
+      "dims": [
+        0.312,
+        0.46,
+        0.32
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "lpg",
+          "srgb": "#7E9A6C",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        }
+      ],
+      "id": "tabung_lpg",
+      "category": "kitchen.fuel",
+      "note": "generic 3 kg LPG cylinder, no brand marks",
+      "engineRefs": [
+        "station.fuel"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 324
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.312,
+          0.46,
+          0.32
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "wajan.glb",
+      "bytes": 29252,
+      "sha256": "adf93f0a8055f3408ac001cec6738d81fee8c0e9c952a4ddd64ad0686f83d72e",
+      "triangles": 476,
+      "bbox": {
+        "min": [
+          -0.303,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          0.46,
+          0.1417,
+          0.24
+        ]
+      },
+      "dims": [
+        0.763,
+        0.1417,
+        0.48
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "wajan",
+      "category": "kitchen.cookware",
+      "note": "wok, handle toward +X",
+      "engineRefs": [
+        "equipment.wok"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 476
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.763,
+          0.1417,
+          0.48
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "wajan_isi.glb",
+      "bytes": 51040,
+      "sha256": "732eee19aa933f559d9359860a58440f13906764460406ad401e74c5e314a2f7",
+      "triangles": 796,
+      "bbox": {
+        "min": [
+          -0.303,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          0.46,
+          0.1417,
+          0.24
+        ]
+      },
+      "dims": [
+        0.763,
+        0.1417,
+        0.48
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "egg",
+          "srgb": "#FAF1D9",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "nasigoreng",
+          "srgb": "#C4874A",
+          "emissive": false
+        },
+        {
+          "name": "scallion",
+          "srgb": "#7FA066",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "wajan_isi",
+      "category": "kitchen.cookware",
+      "note": "wok with nasi goreng being stir-fried (food state: dimasak)",
+      "engineRefs": [
+        "equipment.wok",
+        "food.goreng.state=cooking"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 796
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.763,
+          0.1417,
+          0.48
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "panci.glb",
+      "bytes": 15152,
+      "sha256": "70baddc047b0ca689860cf987e073d6d3978927f45eb6bca4b488287cd470f59",
+      "triangles": 276,
+      "bbox": {
+        "min": [
+          -0.205,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          0.205,
+          0.2675,
+          0.16
+        ]
+      },
+      "dims": [
+        0.41,
+        0.2675,
+        0.32
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        }
+      ],
+      "id": "panci",
+      "category": "kitchen.cookware",
+      "note": "stock pot with lid",
+      "engineRefs": [
+        "equipment.pot"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 276
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.41,
+          0.2675,
+          0.32
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "sutil.glb",
+      "bytes": 2980,
+      "sha256": "148ba37c9c4f9fe7b0132bc770a0ae2b23b00db1d7f6f159c145d800cead64f0",
+      "triangles": 24,
+      "bbox": {
+        "min": [
+          -0.035,
+          -0.18,
+          -0.01
+        ],
+        "max": [
+          0.035,
+          0.1,
+          0.01
+        ]
+      },
+      "dims": [
+        0.07,
+        0.28,
+        0.02
+      ],
+      "materials": [
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "sutil",
+      "category": "kitchen.tool",
+      "note": "spatula; origin at grip for hand attachment",
+      "engineRefs": [
+        "equipment.spatula"
+      ],
+      "pivot": "grip at origin (hand attachment point), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 24
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.07,
+          0.28,
+          0.02
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "meja_masak.glb",
+      "bytes": 12912,
+      "sha256": "e960ad6d01bfa1de00c745d949fdb7de6dcbe8a1c536d494f42dbcb49b8034dd",
+      "triangles": 180,
+      "bbox": {
+        "min": [
+          -0.6,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          0.6,
+          0.724,
+          0.3
+        ]
+      },
+      "dims": [
+        1.2,
+        0.724,
+        0.6
+      ],
+      "materials": [
+        {
+          "name": "charcoal",
+          "srgb": "#303A36",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "wood",
+          "srgb": "#A48365",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "meja_masak",
+      "category": "kitchen.furniture",
+      "note": "cooking counter, top at 0.72 m",
+      "engineRefs": [
+        "station.counter"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 180
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          1.2,
+          0.724,
+          0.6
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "bak_cuci.glb",
+      "bytes": 27904,
+      "sha256": "191b1b88efec628a829a92a8b0157ca8c95258fdd995fd5aa01e7684bf20d7c5",
+      "triangles": 464,
+      "bbox": {
+        "min": [
+          -0.3,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          0.3,
+          0.7511,
+          0.24
+        ]
+      },
+      "dims": [
+        0.6,
+        0.7511,
+        0.48
+      ],
+      "materials": [
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "water",
+          "srgb": "#86B9D6",
+          "emissive": false
+        },
+        {
+          "name": "wood",
+          "srgb": "#A48365",
+          "emissive": false
+        }
+      ],
+      "id": "bak_cuci",
+      "category": "kitchen.furniture",
+      "note": "wash stand with basin and water",
+      "engineRefs": [
+        "station.wash"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 464
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.6,
+          0.7511,
+          0.48
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "uap.glb",
+      "bytes": 12676,
+      "sha256": "559239b2c328f9c47a464fe5dd885854d497da45d6182fd55116f66e142d61fb",
+      "triangles": 192,
+      "bbox": {
+        "min": [
+          -0.0504,
+          0.0,
+          -0.048
+        ],
+        "max": [
+          0.068,
+          0.232,
+          0.0476
+        ]
+      },
+      "dims": [
+        0.1184,
+        0.232,
+        0.0956
+      ],
+      "materials": [
+        {
+          "name": "steam",
+          "srgb": "#F7F3EA",
+          "emissive": true
+        }
+      ],
+      "id": "uap",
+      "category": "kitchen.fx",
+      "note": "steam puffs above cooking food; runtime rises/scales",
+      "engineRefs": [
+        "food.state=cooking"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 192
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.1184,
+          0.232,
+          0.0956
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring.glb",
+      "bytes": 15004,
+      "sha256": "cffe3c87e2f97111969e2e8faa1eef0531bb53f93e785cbc4b01e5761cae30a7",
+      "triangles": 272,
+      "bbox": {
+        "min": [
+          -0.1538,
+          0.0,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.0352,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.0352,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        }
+      ],
+      "id": "piring",
+      "category": "dining.tableware",
+      "note": "clean empty plate (stack unit)",
+      "engineRefs": [
+        "inventory.plate.clean"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 272
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.0352,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring_kotor.glb",
+      "bytes": 24184,
+      "sha256": "c8a008533a8c013dcc841a2bf571ddaf30cd8c2ae39bd5ad4cf75ce465063ba7",
+      "triangles": 416,
+      "bbox": {
+        "min": [
+          -0.1538,
+          0.0,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.0352,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.0352,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        },
+        {
+          "name": "stain",
+          "srgb": "#B8946A",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        }
+      ],
+      "id": "piring_kotor",
+      "category": "dining.tableware",
+      "note": "used plate after eating",
+      "engineRefs": [
+        "inventory.plate.dirty"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 416
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.0352,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring_nasi.glb",
+      "bytes": 48336,
+      "sha256": "b87b27e7c9783b695716105ea4c601c992edfba5882f6347d2629b6a55b1d554",
+      "triangles": 820,
+      "bbox": {
+        "min": [
+          -0.1538,
+          0.0,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.0821,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.0821,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "cucumber",
+          "srgb": "#8DAA7A",
+          "emissive": false
+        },
+        {
+          "name": "rice",
+          "srgb": "#F3EEE1",
+          "emissive": false
+        },
+        {
+          "name": "sambal",
+          "srgb": "#A94E36",
+          "emissive": false
+        },
+        {
+          "name": "tempe",
+          "srgb": "#B98E55",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        }
+      ],
+      "id": "piring_nasi",
+      "category": "dining.food",
+      "note": "nasi putih + tempe",
+      "engineRefs": [
+        "menu.nasi"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 820
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.0821,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring_nasi_goreng.glb",
+      "bytes": 39048,
+      "sha256": "689528c83aafbf8c3073e34710f4a4112c7e9877b019fe75bdc4f3fb78d2bc94",
+      "triangles": 624,
+      "bbox": {
+        "min": [
+          -0.1538,
+          -0.0025,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.0887,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.0912,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "cucumber",
+          "srgb": "#8DAA7A",
+          "emissive": false
+        },
+        {
+          "name": "egg",
+          "srgb": "#FAF1D9",
+          "emissive": false
+        },
+        {
+          "name": "kerupuk",
+          "srgb": "#EAD7A4",
+          "emissive": false
+        },
+        {
+          "name": "nasigoreng",
+          "srgb": "#C4874A",
+          "emissive": false
+        },
+        {
+          "name": "sambal",
+          "srgb": "#A94E36",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        },
+        {
+          "name": "yolk",
+          "srgb": "#E0A93E",
+          "emissive": false
+        }
+      ],
+      "id": "piring_nasi_goreng",
+      "category": "dining.food",
+      "note": "nasi goreng + telur ceplok + kerupuk",
+      "engineRefs": [
+        "menu.goreng"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 624
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.0912,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring_nasi_telur.glb",
+      "bytes": 34944,
+      "sha256": "097ed2b564fb8fcfe28940fdb1d8b8ebb1b5dc8cfc62cef8b32d898b9bb42844",
+      "triangles": 568,
+      "bbox": {
+        "min": [
+          -0.1538,
+          0.0,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.0839,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.0839,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "cucumber",
+          "srgb": "#8DAA7A",
+          "emissive": false
+        },
+        {
+          "name": "kerupuk",
+          "srgb": "#EAD7A4",
+          "emissive": false
+        },
+        {
+          "name": "omelette",
+          "srgb": "#E2BE5E",
+          "emissive": false
+        },
+        {
+          "name": "rice",
+          "srgb": "#F3EEE1",
+          "emissive": false
+        },
+        {
+          "name": "sambal",
+          "srgb": "#A94E36",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        }
+      ],
+      "id": "piring_nasi_telur",
+      "category": "dining.food",
+      "note": "nasi + telur dadar",
+      "engineRefs": [
+        "menu.telur"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 568
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.0839,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "piring_mie_goreng.glb",
+      "bytes": 54740,
+      "sha256": "a0c09e472957b1b77e6e8ea3da594a72864158518798e7f4fa4874b80d129e2c",
+      "triangles": 924,
+      "bbox": {
+        "min": [
+          -0.1538,
+          0.0,
+          -0.1538
+        ],
+        "max": [
+          0.1538,
+          0.092,
+          0.1538
+        ]
+      },
+      "dims": [
+        0.3076,
+        0.092,
+        0.3076
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "cucumber",
+          "srgb": "#8DAA7A",
+          "emissive": false
+        },
+        {
+          "name": "egg",
+          "srgb": "#FAF1D9",
+          "emissive": false
+        },
+        {
+          "name": "mie",
+          "srgb": "#D6A85C",
+          "emissive": false
+        },
+        {
+          "name": "sambal",
+          "srgb": "#A94E36",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        },
+        {
+          "name": "yolk",
+          "srgb": "#E0A93E",
+          "emissive": false
+        }
+      ],
+      "id": "piring_mie_goreng",
+      "category": "dining.food",
+      "note": "mie goreng + telur",
+      "engineRefs": [
+        "menu.miegoreng"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 924
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.3076,
+          0.092,
+          0.3076
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "mangkok_mie.glb",
+      "bytes": 48724,
+      "sha256": "15a4d8fd25bc8ded3e20b92c28238c87eee68584b5bfa400e794b8f7f06901e6",
+      "triangles": 820,
+      "bbox": {
+        "min": [
+          -0.11,
+          0.0,
+          -0.11
+        ],
+        "max": [
+          0.11,
+          0.0905,
+          0.11
+        ]
+      },
+      "dims": [
+        0.22,
+        0.0905,
+        0.22
+      ],
+      "materials": [
+        {
+          "name": "broth",
+          "srgb": "#C99A5C",
+          "emissive": false
+        },
+        {
+          "name": "egg",
+          "srgb": "#FAF1D9",
+          "emissive": false
+        },
+        {
+          "name": "mie",
+          "srgb": "#D6A85C",
+          "emissive": false
+        },
+        {
+          "name": "scallion",
+          "srgb": "#7FA066",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        },
+        {
+          "name": "yolk",
+          "srgb": "#E0A93E",
+          "emissive": false
+        }
+      ],
+      "id": "mangkok_mie",
+      "category": "dining.food",
+      "note": "mie kuah in bowl",
+      "engineRefs": [
+        "menu.mie"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 820
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.22,
+          0.0905,
+          0.22
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "gelas_kopi.glb",
+      "bytes": 13180,
+      "sha256": "7de9dc3fdc49ec232f287ef49ff8951567a2c6e73a35520e901db6dc01d99f4f",
+      "triangles": 236,
+      "bbox": {
+        "min": [
+          -0.0682,
+          0.0,
+          -0.07
+        ],
+        "max": [
+          0.087,
+          0.108,
+          0.07
+        ]
+      },
+      "dims": [
+        0.1552,
+        0.108,
+        0.14
+      ],
+      "materials": [
+        {
+          "name": "coffee",
+          "srgb": "#4E3426",
+          "emissive": false
+        },
+        {
+          "name": "white",
+          "srgb": "#F4F0E6",
+          "emissive": false
+        }
+      ],
+      "id": "gelas_kopi",
+      "category": "dining.food",
+      "note": "kopi in glass on saucer",
+      "engineRefs": [
+        "menu.kopi"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 236
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.1552,
+          0.108,
+          0.14
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "sendok.glb",
+      "bytes": 4740,
+      "sha256": "d3789c87b3285d027798bc45b579b40475933268029861abaf6f0bac5f5d5638",
+      "triangles": 60,
+      "bbox": {
+        "min": [
+          -0.02,
+          -0.001,
+          -0.1
+        ],
+        "max": [
+          0.02,
+          0.009,
+          0.078
+        ]
+      },
+      "dims": [
+        0.04,
+        0.01,
+        0.178
+      ],
+      "materials": [
+        {
+          "name": "metal",
+          "srgb": "#A9B7B2",
+          "emissive": false
+        }
+      ],
+      "id": "sendok",
+      "category": "dining.tool",
+      "note": "spoon; origin near grip for hand attachment",
+      "engineRefs": [
+        "equipment.cutlery"
+      ],
+      "pivot": "grip at origin (hand attachment point), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 60
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.04,
+          0.01,
+          0.178
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "nampan.glb",
+      "bytes": 10272,
+      "sha256": "cf9dd7fa81e8798060f3b5d8cac883f673ea11cce0a4eb44154197806c248dfd",
+      "triangles": 156,
+      "bbox": {
+        "min": [
+          -0.211,
+          0.0,
+          -0.151
+        ],
+        "max": [
+          0.211,
+          0.025,
+          0.151
+        ]
+      },
+      "dims": [
+        0.422,
+        0.025,
+        0.302
+      ],
+      "materials": [
+        {
+          "name": "wood",
+          "srgb": "#A48365",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "nampan",
+      "category": "dining.tool",
+      "note": "serving tray carried by waiter",
+      "engineRefs": [
+        "equipment.tray"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 156
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.422,
+          0.025,
+          0.302
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "meja.glb",
+      "bytes": 12928,
+      "sha256": "e3561052e1785ecda7256b46d699304eb6c45beff6bceb200be809a9b93353a0",
+      "triangles": 192,
+      "bbox": {
+        "min": [
+          -0.6,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          0.6,
+          0.754,
+          0.3
+        ]
+      },
+      "dims": [
+        1.2,
+        0.754,
+        0.6
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        },
+        {
+          "name": "wood",
+          "srgb": "#A48365",
+          "emissive": false
+        },
+        {
+          "name": "woodDeep",
+          "srgb": "#7B604A",
+          "emissive": false
+        }
+      ],
+      "id": "meja",
+      "category": "dining.furniture",
+      "note": "warung table 1.2x0.6, top 0.75 m",
+      "engineRefs": [
+        "seat.table"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 192
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          1.2,
+          0.754,
+          0.6
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    },
+    {
+      "file": "kursi_plastik.glb",
+      "bytes": 14620,
+      "sha256": "2109c815a8326cb36fdb3c244525d716e4209083efb600a48b9a2e3b869037ec",
+      "triangles": 268,
+      "bbox": {
+        "min": [
+          -0.172,
+          -0.0018,
+          -0.172
+        ],
+        "max": [
+          0.172,
+          0.42,
+          0.172
+        ]
+      },
+      "dims": [
+        0.344,
+        0.4218,
+        0.344
+      ],
+      "materials": [
+        {
+          "name": "blue",
+          "srgb": "#647C90",
+          "emissive": false
+        }
+      ],
+      "id": "kursi_plastik",
+      "category": "dining.furniture",
+      "note": "plastic stool, seat 0.42 m (matches sit clip hip height)",
+      "engineRefs": [
+        "seat.stool"
+      ],
+      "pivot": "base centre at origin (minY=0), +Y up, front +Z, 1 unit = 1 m",
+      "uv": "none exported (untextured flat material colour)",
+      "lod": [
+        {
+          "level": 0,
+          "triangles": 268
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "size": [
+          0.344,
+          0.4218,
+          0.344
+        ]
+      },
+      "license": "original, authored by tools/make_props_blender.py in Blender, CC0"
+    }
+  ]
+}

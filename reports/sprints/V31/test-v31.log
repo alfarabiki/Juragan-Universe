@@ -1,0 +1,46 @@
+✔ V31 manifest: >=8 identities, every role has both sexes, license provenance (2.9954ms)
+✔ V31 character npc_budi: valid skinned GLB matching manifest (8.6584ms)
+✔ V31 character npc_siti: valid skinned GLB matching manifest (6.0044ms)
+✔ V31 character npc_rizky: valid skinned GLB matching manifest (4.4608ms)
+✔ V31 character npc_dewi: valid skinned GLB matching manifest (5.1238ms)
+✔ V31 character npc_andi: valid skinned GLB matching manifest (5.2828ms)
+✔ V31 character npc_rina: valid skinned GLB matching manifest (2.9204ms)
+✔ V31 character npc_agus: valid skinned GLB matching manifest (2.8201ms)
+✔ V31 character npc_lina: valid skinned GLB matching manifest (3.0142ms)
+✔ V31 character npc_eko: valid skinned GLB matching manifest (2.9113ms)
+✔ V31 character npc_wulan: valid skinned GLB matching manifest (3.7995ms)
+✔ V31 character npc_hadi: valid skinned GLB matching manifest (3.0521ms)
+✔ V31 character npc_maya: valid skinned GLB matching manifest (2.7204ms)
+✔ V31 identities pairwise distinct (at least 2 of wardrobe / hair / colour set differ) (0.4328ms)
+✔ V31 generator is deterministic: regeneration is byte-identical (184.0059ms)
+✔ V31 props: manifest/license and required kitchen + dining set present (0.4787ms)
+✔ V31 prop kompor: valid GLB matching manifest (1.4318ms)
+✔ V31 prop api_kompor: valid GLB matching manifest (0.7ms)
+✔ V31 prop tabung_lpg: valid GLB matching manifest (0.7581ms)
+✔ V31 prop wajan: valid GLB matching manifest (0.6881ms)
+✔ V31 prop wajan_isi: valid GLB matching manifest (0.8717ms)
+✔ V31 prop panci: valid GLB matching manifest (0.3961ms)
+✔ V31 prop sutil: valid GLB matching manifest (0.2238ms)
+✔ V31 prop meja_masak: valid GLB matching manifest (0.3193ms)
+✔ V31 prop bak_cuci: valid GLB matching manifest (1.3528ms)
+✔ V31 prop uap: valid GLB matching manifest (0.5755ms)
+✔ V31 prop piring: valid GLB matching manifest (0.66ms)
+✔ V31 prop piring_kotor: valid GLB matching manifest (0.6367ms)
+✔ V31 prop piring_nasi: valid GLB matching manifest (0.7869ms)
+✔ V31 prop piring_nasi_goreng: valid GLB matching manifest (0.6621ms)
+✔ V31 prop piring_nasi_telur: valid GLB matching manifest (0.6445ms)
+✔ V31 prop piring_mie_goreng: valid GLB matching manifest (1.1944ms)
+✔ V31 prop mangkok_mie: valid GLB matching manifest (0.7823ms)
+✔ V31 prop gelas_kopi: valid GLB matching manifest (0.3341ms)
+✔ V31 prop sendok: valid GLB matching manifest (0.1966ms)
+✔ V31 prop nampan: valid GLB matching manifest (0.2728ms)
+✔ V31 prop meja: valid GLB matching manifest (0.291ms)
+✔ V31 prop kursi_plastik: valid GLB matching manifest (0.3145ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 344.7823

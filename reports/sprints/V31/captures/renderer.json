@@ -1,0 +1,731 @@
+{
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "swiftshader_fallback_used": false,
+  "unmasked_renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "unmasked_vendor": "Google Inc. (Intel)",
+  "renderer": "WebKit WebGL",
+  "gl_version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+  "attempts": [
+    {
+      "args": [],
+      "results": [
+        {
+          "shot": "lineup-idle",
+          "query": "clip=idle&t=0.75&ppm=100&spacing=0.95",
+          "viewport": [
+            1280,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\lineup-idle.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "idle",
+            "ppm": 100,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [
+            "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "lineup-walk",
+          "query": "clip=walk&t=0.25&ppm=100&spacing=0.95",
+          "viewport": [
+            1280,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\lineup-walk.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "walk",
+            "ppm": 100,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "lineup-front",
+          "query": "clip=idle&t=0&ppm=100&spacing=0.95&yaw=0&pitch=12",
+          "viewport": [
+            1280,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\lineup-front.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "idle",
+            "ppm": 100,
+            "yaw": 0,
+            "pitch": 12,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "lineup-sit",
+          "query": "clip=sit&t=0.5&ppm=100&spacing=0.95",
+          "viewport": [
+            1280,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\lineup-sit.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "sit",
+            "ppm": 100,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "lineup-mixed",
+          "query": "clip=mixed&t=0.4&ppm=100&spacing=0.95",
+          "viewport": [
+            1280,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\lineup-mixed.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "mixed",
+            "ppm": 100,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "closeup-gamezoom",
+          "query": "clip=mixed&t=0.4&ppm=34&layout=grid&cols=4&labels=0&cy=0.2",
+          "viewport": [
+            844,
+            390
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\closeup-gamezoom.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "mixed",
+            "ppm": 34,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "closeup-gamezoom-portrait",
+          "query": "clip=mixed&t=0.4&ppm=34&layout=grid&cols=3&labels=0&cy=0.2",
+          "viewport": [
+            390,
+            844
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\closeup-gamezoom-portrait.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "lineup",
+            "characters": 12,
+            "props": 0,
+            "clip": "mixed",
+            "ppm": 34,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 8802
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "props-catalog-large",
+          "query": "scene=props&cats=furniture,cookware&t=0.2&ppm=150&cy=0.35",
+          "viewport": [
+            1280,
+            720
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\props-catalog-large.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "props",
+            "characters": 0,
+            "props": 12,
+            "clip": "idle",
+            "ppm": 150,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 3620
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "props-catalog-food",
+          "query": "scene=props&cats=food&t=0.2&ppm=420&cy=0.05",
+          "viewport": [
+            1280,
+            420
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\props-catalog-food.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "props",
+            "characters": 0,
+            "props": 10,
+            "clip": "idle",
+            "ppm": 420,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 4896
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-interiorzoom",
+          "query": "scene=warung&t=0.5&ppm=64&labels=0&cy=0.6&tx=0.2&tz=-0.4",
+          "viewport": [
+            844,
+            390
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-interiorzoom.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 64,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-gamezoom",
+          "query": "scene=warung&t=0.5&ppm=34&labels=0&cy=0.5&tx=0.2&tz=-0.4",
+          "viewport": [
+            844,
+            390
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-gamezoom.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 34,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-gamezoom-portrait",
+          "query": "scene=warung&t=0.5&ppm=34&labels=0&cy=0.5&tx=0.2&tz=-0.4",
+          "viewport": [
+            390,
+            844
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-gamezoom-portrait.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 34,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-mid",
+          "query": "scene=warung&t=0.5&ppm=90&cy=0.6&tx=0.1&tz=-0.4",
+          "viewport": [
+            1280,
+            720
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-mid.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 90,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-cook-close",
+          "query": "scene=warung&t=0.3&ppm=260&labels=0&cy=1.0&tx=-1.45&tz=-1.35",
+          "viewport": [
+            900,
+            600
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-cook-close.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 260,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "warung-eat-close",
+          "query": "scene=warung&t=0.8&ppm=260&labels=0&cy=0.85&tx=0.45&tz=-0.15",
+          "viewport": [
+            900,
+            600
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\warung-eat-close.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 260,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/cook-t0.00",
+          "query": "scene=warung&t=0.0&ppm=200&labels=0&cy=1.0&tx=-1.45&tz=-1.35",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\cook-t0.00.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/cook-t0.30",
+          "query": "scene=warung&t=0.3&ppm=200&labels=0&cy=1.0&tx=-1.45&tz=-1.35",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\cook-t0.30.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/cook-t0.60",
+          "query": "scene=warung&t=0.6&ppm=200&labels=0&cy=1.0&tx=-1.45&tz=-1.35",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\cook-t0.60.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/cook-t0.90",
+          "query": "scene=warung&t=0.9&ppm=200&labels=0&cy=1.0&tx=-1.45&tz=-1.35",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\cook-t0.90.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/eat-t0.00",
+          "query": "scene=warung&t=0.0&ppm=200&labels=0&cy=0.85&tx=0.3&tz=-0.3",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\eat-t0.00.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/eat-t0.40",
+          "query": "scene=warung&t=0.4&ppm=200&labels=0&cy=0.85&tx=0.3&tz=-0.3",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\eat-t0.40.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/eat-t0.80",
+          "query": "scene=warung&t=0.8&ppm=200&labels=0&cy=0.85&tx=0.3&tz=-0.3",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\eat-t0.80.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        },
+        {
+          "shot": "frames/eat-t1.20",
+          "query": "scene=warung&t=1.2&ppm=200&labels=0&cy=0.85&tx=0.3&tz=-0.3",
+          "viewport": [
+            480,
+            400
+          ],
+          "ok": true,
+          "file": "reports\\sprints\\V31\\captures\\frames\\eat-t1.20.png",
+          "gl": {
+            "webgl": true,
+            "vendor": "WebKit",
+            "renderer": "WebKit WebGL",
+            "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+            "unmaskedVendor": "Google Inc. (Intel)",
+            "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          },
+          "info": {
+            "scene": "warung",
+            "characters": 10,
+            "props": 32,
+            "clip": "idle",
+            "ppm": 200,
+            "yaw": 45,
+            "pitch": 30,
+            "triangles": 17962
+          },
+          "errors": [],
+          "console": [],
+          "mode": "default-flags (no swiftshader)"
+        }
+      ]
+    }
+  ],
+  "note": "Standalone preview renderer (tools/preview_characters.html, CPU skinning + WebGL1). NOT the game runtime."
+}
