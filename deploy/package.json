@@ -1,1 +1,1 @@
-{"name":"juragan-native-wrapper","private":true,"scripts":{"prepare:web":"node prepare-web.cjs","sync:android":"npx cap sync android","open:android":"npx cap open android"}}
+{"name":"juragan-native-wrapper","private":true,"scripts":{"prepare:web":"node prepare-web.cjs","sync:android":"npx --no-install cap sync android","open:android":"npx --no-install cap open android"}}

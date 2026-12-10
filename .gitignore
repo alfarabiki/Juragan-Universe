@@ -9,3 +9,4 @@ __pycache__/
 reports/_tmp/
 deploy/www/
 .claude/worktrees/
+*.sqlite*
