@@ -10,3 +10,4 @@ reports/_tmp/
 deploy/www/
 .claude/worktrees/
 *.sqlite*
+reports/_rerun/
