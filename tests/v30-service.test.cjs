@@ -105,3 +105,7 @@ test('V30 seeded fuzz: random service actions keep ledger, plates, seats and rea
   }
   a(totals.cook>0&&totals.serve>0&&totals.cancel>0,JSON.stringify(totals));
 });
+
+test('V30.9 broke owner can still hand-wash plates: no cash minted, hygiene penalty instead of lockup',()=>{let J=require('../src/core-v30'),s=J.create('Adi',42),d=s.kitchen29.dishes
+ d.clean-=3;d.dirty+=3;s.ledger.push({t:s.t,delta:-s.cash,desc:'test drain'});s.cash=0;let clean0=s.clean
+ let r=J.action(s,{type:'washDishes'});a(r.ok,r.msg);a.equal(s.cash,0);a.equal(d.dirty,0);a.equal(s.clean,Math.max(0,clean0-3));a(J.valid(s))})

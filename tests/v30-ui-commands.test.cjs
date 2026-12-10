@@ -8,4 +8,4 @@ test('V30.4 failed commands never change cash, ledger, diamond or any other stat
 test('V30.4 every UI panel link renders',()=>{a.deepEqual(S.deadPanels,[]);});
 test('V30.4 kos capacity button is labelled with the floor cost it actually charges',()=>{let ui=require('fs').readFileSync(require('path').join(__dirname,'../src/ui.js'),'utf8');a.match(ui,/a==='kos'\?btn\('Bangun lantai · '\+money\(JU\.FLOOR_COST\),\{type:'floorBuild'\}\)/);});
 // Engine robustness with prototype-key params ('constructor'). Not reachable from UI (UI only emits catalog keys); engine fix owned outside V30.4.
-test('V30.4 engine rejects prototype-key params without throwing or polluting globals',{todo:'engine: job/fixtureSell throw, cafeMenuToggle writes Object.enabled'},()=>{a.deepEqual(S.adversarialThrows,[]);a.deepEqual(S.adversarialAccepted,[]);a.deepEqual(S.adversarialPollutesGlobal,[]);a.deepEqual(S.adversarialMutatesMoney,[]);});
+test('V30.4 engine rejects prototype-key params without throwing or polluting globals',()=>{a.deepEqual(S.adversarialThrows,[]);a.deepEqual(S.adversarialAccepted,[]);a.deepEqual(S.adversarialPollutesGlobal,[]);a.deepEqual(S.adversarialMutatesMoney,[]);});

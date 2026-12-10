@@ -1,0 +1,280 @@
+{
+ "scenario": "organic start, managed staff/policy/maintenance, new recipes enabled; core-v30 entrypoint",
+ "worlds": 10,
+ "days": 30,
+ "totalDays": 300,
+ "wallMs": 52988,
+ "distributions": {
+  "served": {
+   "min": 874,
+   "p50": 928,
+   "max": 987,
+   "mean": 923
+  },
+  "missed": {
+   "min": 2,
+   "p50": 16,
+   "max": 28,
+   "mean": 14
+  },
+  "waste": {
+   "min": 0,
+   "p50": 1,
+   "max": 2,
+   "mean": 1
+  },
+  "cash": {
+   "min": 5920200,
+   "p50": 6138600,
+   "max": 6774400,
+   "mean": 6236060
+  },
+  "minCash": {
+   "min": 3245000,
+   "p50": 3317000,
+   "max": 3439000,
+   "mean": 3317460
+  },
+  "tickMsP50": {
+   "min": 0.151,
+   "p50": 0.263,
+   "max": 1.04,
+   "mean": 0
+  }
+ },
+ "results": [
+  {
+   "seed": 1,
+   "days": 30,
+   "served": 987,
+   "missed": 6,
+   "waste": 0,
+   "cash": 6612600,
+   "minCash": 3358000,
+   "stations": 4,
+   "washed": 984,
+   "eventSeq": 3891,
+   "lastWindowEventTypes": {
+    "order.served": 155,
+    "ledger.posted": 252,
+    "order.placed": 155,
+    "order.stage": 29,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.629,
+   "tickMsMax": 3.93,
+   "valid": true
+  },
+  {
+   "seed": 2,
+   "days": 30,
+   "served": 938,
+   "missed": 10,
+   "waste": 1,
+   "cash": 6389000,
+   "minCash": 3317000,
+   "stations": 4,
+   "washed": 935,
+   "eventSeq": 3734,
+   "lastWindowEventTypes": {
+    "order.placed": 153,
+    "ledger.posted": 252,
+    "order.served": 152,
+    "order.stage": 34,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.76,
+   "tickMsMax": 3.489,
+   "valid": true
+  },
+  {
+   "seed": 3,
+   "days": 30,
+   "served": 922,
+   "missed": 16,
+   "waste": 2,
+   "cash": 5920200,
+   "minCash": 3287000,
+   "stations": 4,
+   "washed": 919,
+   "eventSeq": 3693,
+   "lastWindowEventTypes": {
+    "ledger.posted": 251,
+    "order.served": 153,
+    "order.placed": 153,
+    "order.stage": 34,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.604,
+   "tickMsMax": 2.744,
+   "valid": true
+  },
+  {
+   "seed": 4,
+   "days": 30,
+   "served": 874,
+   "missed": 18,
+   "waste": 0,
+   "cash": 6026000,
+   "minCash": 3305400,
+   "stations": 4,
+   "washed": 871,
+   "eventSeq": 3533,
+   "lastWindowEventTypes": {
+    "order.stage": 36,
+    "order.served": 150,
+    "ledger.posted": 257,
+    "order.placed": 148,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 1.04,
+   "tickMsMax": 3.41,
+   "valid": true
+  },
+  {
+   "seed": 5,
+   "days": 30,
+   "served": 890,
+   "missed": 28,
+   "waste": 2,
+   "cash": 6060200,
+   "minCash": 3357400,
+   "stations": 4,
+   "washed": 887,
+   "eventSeq": 3617,
+   "lastWindowEventTypes": {
+    "order.served": 144,
+    "ledger.posted": 243,
+    "order.placed": 155,
+    "order.stage": 38,
+    "day.started": 5,
+    "command.accepted": 4,
+    "order.closed": 11
+   },
+   "tickMsP50": 0.166,
+   "tickMsMax": 0.356,
+   "valid": true
+  },
+  {
+   "seed": 6,
+   "days": 30,
+   "served": 969,
+   "missed": 5,
+   "waste": 0,
+   "cash": 6774400,
+   "minCash": 3439000,
+   "stations": 4,
+   "washed": 966,
+   "eventSeq": 3884,
+   "lastWindowEventTypes": {
+    "order.placed": 151,
+    "ledger.posted": 249,
+    "order.served": 150,
+    "order.stage": 41,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.167,
+   "tickMsMax": 0.351,
+   "valid": true
+  },
+  {
+   "seed": 7,
+   "days": 30,
+   "served": 928,
+   "missed": 13,
+   "waste": 1,
+   "cash": 6088800,
+   "minCash": 3329400,
+   "stations": 4,
+   "washed": 925,
+   "eventSeq": 3695,
+   "lastWindowEventTypes": {
+    "order.placed": 151,
+    "ledger.posted": 253,
+    "order.served": 150,
+    "order.stage": 37,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.151,
+   "tickMsMax": 0.211,
+   "valid": true
+  },
+  {
+   "seed": 8,
+   "days": 30,
+   "served": 890,
+   "missed": 20,
+   "waste": 0,
+   "cash": 6007800,
+   "minCash": 3245000,
+   "stations": 4,
+   "washed": 887,
+   "eventSeq": 3574,
+   "lastWindowEventTypes": {
+    "order.served": 152,
+    "ledger.posted": 253,
+    "order.placed": 156,
+    "order.stage": 26,
+    "day.started": 5,
+    "command.accepted": 4,
+    "order.closed": 4
+   },
+   "tickMsP50": 0.185,
+   "tickMsMax": 0.448,
+   "valid": true
+  },
+  {
+   "seed": 9,
+   "days": 30,
+   "served": 938,
+   "missed": 2,
+   "waste": 0,
+   "cash": 6343000,
+   "minCash": 3289000,
+   "stations": 4,
+   "washed": 935,
+   "eventSeq": 3733,
+   "lastWindowEventTypes": {
+    "ledger.posted": 255,
+    "order.placed": 151,
+    "order.served": 150,
+    "order.stage": 35,
+    "day.started": 5,
+    "command.accepted": 4
+   },
+   "tickMsP50": 0.206,
+   "tickMsMax": 0.446,
+   "valid": true
+  },
+  {
+   "seed": 10,
+   "days": 30,
+   "served": 898,
+   "missed": 20,
+   "waste": 2,
+   "cash": 6138600,
+   "minCash": 3247400,
+   "stations": 4,
+   "washed": 898,
+   "eventSeq": 3605,
+   "lastWindowEventTypes": {
+    "ledger.posted": 251,
+    "order.placed": 156,
+    "order.stage": 32,
+    "order.closed": 5,
+    "order.served": 148,
+    "day.started": 5,
+    "command.accepted": 3
+   },
+   "tickMsP50": 0.263,
+   "tickMsMax": 0.554,
+   "valid": true
+  }
+ ]
+}

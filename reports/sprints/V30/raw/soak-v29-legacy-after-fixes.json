@@ -1,0 +1,76 @@
+{
+  "scenario": "organic starting cash, automated staff, scheduled equipment expansion & maintenance; new recipes enabled unless legacy",
+  "mode": "legacy",
+  "worlds": 4,
+  "totalDays": 60,
+  "results": [
+    {
+      "seed": 1,
+      "days": 15,
+      "stations": 4,
+      "served": 476,
+      "waste": 0,
+      "missed": 4,
+      "cash": 4021800,
+      "washed": 473,
+      "stationUses": [
+        342,
+        131,
+        4,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "seed": 2,
+      "days": 15,
+      "stations": 4,
+      "served": 462,
+      "waste": 0,
+      "missed": 5,
+      "cash": 3825800,
+      "washed": 459,
+      "stationUses": [
+        338,
+        120,
+        4,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "seed": 3,
+      "days": 15,
+      "stations": 4,
+      "served": 426,
+      "waste": 0,
+      "missed": 4,
+      "cash": 3765800,
+      "washed": 423,
+      "stationUses": [
+        338,
+        85,
+        4,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "seed": 4,
+      "days": 15,
+      "stations": 4,
+      "served": 431,
+      "waste": 2,
+      "missed": 10,
+      "cash": 3783800,
+      "washed": 428,
+      "stationUses": [
+        337,
+        94,
+        3,
+        0
+      ],
+      "valid": true
+    }
+  ]
+}
