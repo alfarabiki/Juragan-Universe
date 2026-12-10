@@ -1,0 +1,11 @@
+PROBE headless-default               class=hardware renderer='ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)' err=
+BENCH headless-default             desktop-1200x676  A-v29-play           fps=59.52 p50=16.7 p95=16.8 p99=16.8 cpu_p95=14.9 tris=6574 err=[]
+BENCH headless-default             desktop-1200x676  B-three-g1           fps=60.02 p50=16.7 p95=16.9 p99=17.0 cpu_p95=7 tris=35912 err=[]
+BENCH headless-default             desktop-1200x676  B-three-g1-noshadow  fps=60.02 p50=16.7 p95=16.8 p99=16.9 cpu_p95=2.3 tris=17956 err=[]
+BENCH headless-default             desktop-1200x676  B-three-g3           fps=60.02 p50=16.7 p95=16.8 p99=16.9 cpu_p95=12.8 tris=54540 err=[]
+BENCH headless-default             portrait-390x844  A-v29-play           fps=57.56 p50=16.7 p95=16.8 p99=33.3 cpu_p95=19.3 tris=6574 err=[]
+BENCH headless-default             portrait-390x844  B-three-g1           fps=60.02 p50=16.7 p95=16.8 p99=16.8 cpu_p95=6.9 tris=35268 err=[]
+BENCH headless-default             portrait-390x844  B-three-g1-noshadow  fps=60.02 p50=16.7 p95=16.8 p99=16.9 cpu_p95=4.1 tris=17312 err=[]
+BENCH headless-default             portrait-390x844  B-three-g3           fps=40.66 p50=16.8 p95=49.9 p99=50.0 cpu_p95=48.6 tris=64044 err=[]
+PARITY {"config": "headless-default", "ticks": 10, "node": {"day": 1, "minute": 1130, "valid": true, "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"}, "browser_no_render": {"day": 1, "minute": 1130, "valid": true, "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"}, "render_only_check": {"before": "603dfdc9a4c4509191a6d27c043ee75b916b2df1dfd1c91248396b4e83387f4b", "after": "603dfdc9a4c4509191a6d27c043ee75b916b2df1dfd1c91248396b4e83387f4b", "frames": 60}, "browser_render_grid1": {"day": 1, "minute": 1130, "valid": true, "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"}, "verdict": "PASS"}
+OUT reports/sprints/V35/spike/run-20261210T032438Z
