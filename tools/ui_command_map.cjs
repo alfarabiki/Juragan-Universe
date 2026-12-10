@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // V30.4 UI command map: static extraction of UI-emitted vs engine-handled action types,
-// plus dynamic probes against src/kitchen-v29.js. `node tools/ui_command_map.cjs` writes docs/UI-COMMAND-MAP.json.
+// plus dynamic probes against the current runtime entry (V34: src/kitchen-v34.js over core-v30; was kitchen-v29 in V30.4). `node tools/ui_command_map.cjs` writes docs/UI-COMMAND-MAP.json.
 'use strict'
 const fs=require('fs'),path=require('path')
 const root=path.resolve(__dirname,'..')
 const read=f=>fs.readFileSync(path.join(root,f),'utf8')
 const srcFiles=fs.readdirSync(path.join(root,'src')).filter(f=>f.endsWith('.js')).sort().map(f=>'src/'+f)
 const scanned=[...srcFiles,'index.html','owner.html']
+const ENTRY='src/kitchen-v34.js'
 const add=(map,k,f)=>{(map[k]??=new Set()).add(f)}
 
 // Emitters: files that dispatch through JU.action or render data-act buttons.
@@ -69,6 +70,8 @@ function extractSmallTargets(){
 
 const JUNK={id:-1,room:-1,slot:-1,item:'zz',recipe:'zz',key:'zz',kind:'zz',sector:'zz',supplier:'zz',job:'zz',sku:'zz',receipt:'zz',choice:'zz',qty:-1,price:-1,cost:-1,value:'zz',x:-1,y:-1,credit:'zz'}
 const ADVERSARIAL=Object.fromEntries(Object.entries(JUNK).map(([k,v])=>[k,typeof v==='string'?'constructor':1e308]))
+// s.bus is the V30 audit log: a rejected command appends command.rejected by design, so it is excluded from the no-mutation check.
+const gameState=s=>{const {bus,...rest}=s;return JSON.stringify(rest)}
 const money=s=>JSON.stringify([s.cash,s.initialCash,s.ledger,s.diamond,s.initialDiamond,s.diamondLog,s.receipts])
 
 function fixtures(J){
@@ -82,7 +85,7 @@ function fixtures(J){
 }
 
 function probe(J,base,a){
-  const s=structuredClone(base),before=JSON.stringify(s),m0=money(s),globals=new Set(Object.getOwnPropertyNames(Object))
+  const s=structuredClone(base),before=gameState(s),m0=money(s),globals=new Set(Object.getOwnPropertyNames(Object))
   let r,out
   try{r=J.action(s,a);out={ok:r&&r.ok,msg:r&&r.msg}}catch(e){out={threw:String(e&&e.message||e)}}
   // Prototype-key params can write onto the global Object constructor; record and undo so probes stay independent.
@@ -90,12 +93,12 @@ function probe(J,base,a){
   if(leaked.length){out.pollutesGlobal=leaked.map(k=>'Object.'+k);for(const k of leaked)delete Object[k]}
   if(out.threw)return out
   if(!(r&&typeof r.ok==='boolean'&&typeof r.msg==='string'&&r.msg))out.badShape=true
-  if(r&&r.ok===false){out.mutatesMoney=money(s)!==m0;out.mutatesState=JSON.stringify(s)!==before}
+  if(r&&r.ok===false){out.mutatesMoney=money(s)!==m0;out.mutatesState=gameState(s)!==before}
   return out
 }
 
 function build(){
-  const J=require(path.join(root,'src/kitchen-v29.js'))
+  const J=require(path.join(root,ENTRY))
   const {emitted,paramful,emitters}=extractEmitted(),local=extractUiLocal(),handled=extractHandled(),fx=fixtures(J)
   const unknownMsg=J.action(structuredClone(fx.fresh),{type:'__ju_unknown_probe__'}).msg
   const types=[...new Set([...Object.keys(emitted),...Object.keys(handled)])].sort()
@@ -138,7 +141,7 @@ function build(){
   }
   const panels=extractPanels()
   summary.deadPanels=panels.filter(p=>!p.renders).map(p=>p.panel)
-  return {schema:1,task:'V30.4',entry:'src/kitchen-v29.js',fixtures:'fresh=create(Adi,42); open=fresh with all sectors+cafe open, xp 120, room 1 owned, +Rp5jt initial cash',probeParams:{junk:JUNK,adversarial:ADVERSARIAL},summary,commands,panels,smallTouchTargets:extractSmallTargets()}
+  return {schema:1,task:'V30.4',entry:ENTRY,fixtures:'fresh=create(Adi,42); open=fresh with all sectors+cafe open, xp 120, room 1 owned, +Rp5jt initial cash',probeParams:{junk:JUNK,adversarial:ADVERSARIAL},summary,commands,panels,smallTouchTargets:extractSmallTargets()}
 }
 
 module.exports={build}

@@ -1,0 +1,3 @@
+[run_browser] browser=C:\Program Files\Google\Chrome\Application\chrome.exe
+cookware per burner ['wajan', 'panci', 'none', '-'] gas 57
+PASS: separate wok/pot per burner from state, gas tanks, equipment rows with engine reasons, buy panci charged once, 1200x676 + 390x844 bounds, no JS errors; mocked storage, seeded fixture.

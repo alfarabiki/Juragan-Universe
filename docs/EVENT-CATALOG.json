@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedFrom": "src/core-v30.js eventCatalog",
+ "generatedFrom": "src/core-v30.js eventCatalog (V34 adds equipment.bought/equipment.sold/gas.empty emitted by src/kitchen-v34.js)",
  "envelope": [
   "eventId",
   "type",
@@ -145,6 +145,46 @@
     "membership",
     "household",
     "market"
+   ]
+  },
+  "equipment.bought": {
+   "source": "kitchen-v34 buyEquipment/kitchenExpand",
+   "entity": "business",
+   "payload": [
+    "id",
+    "kind",
+    "price"
+   ],
+   "subscribers": [
+    "ui.warung",
+    "warung-view",
+    "valid.equipment"
+   ]
+  },
+  "equipment.sold": {
+   "source": "kitchen-v34 sellEquipment",
+   "entity": "business",
+   "payload": [
+    "id",
+    "kind",
+    "refund"
+   ],
+   "subscribers": [
+    "ui.warung",
+    "warung-view",
+    "valid.equipment"
+   ]
+  },
+  "gas.empty": {
+   "source": "kitchen-v34 cook/tick",
+   "entity": "business",
+   "payload": [
+    "id",
+    "fuelLeft"
+   ],
+   "subscribers": [
+    "ui.warung",
+    "warung-view"
    ]
   }
  }

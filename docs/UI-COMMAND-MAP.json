@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "task": "V30.4",
- "entry": "src/kitchen-v29.js",
+ "entry": "src/kitchen-v34.js",
  "fixtures": "fresh=create(Adi,42); open=fresh with all sectors+cafe open, xp 120, room 1 owned, +Rp5jt initial cash",
  "probeParams": {
   "junk": {
@@ -53,10 +53,10 @@
   "emitters": [
    "src/ui.js"
   ],
-  "emittedCount": 70,
+  "emittedCount": 74,
   "uiLocalCount": 20,
-  "engineDispatchedCount": 50,
-  "handledStaticCount": 50,
+  "engineDispatchedCount": 54,
+  "handledStaticCount": 54,
   "unknownActionMsg": "Aksi tidak dikenal",
   "deadButtons": [],
   "unreachable": [],
@@ -65,17 +65,10 @@
   "acceptsInvalidParams": [],
   "mutatesMoneyOnFailure": [],
   "mutatesStateOnFailure": [],
-  "adversarialThrows": [
-   "fixtureSell",
-   "job"
-  ],
-  "adversarialAccepted": [
-   "cafeMenuToggle"
-  ],
+  "adversarialThrows": [],
+  "adversarialAccepted": [],
   "adversarialMutatesMoney": [],
-  "adversarialPollutesGlobal": [
-   "cafeMenuToggle"
-  ],
+  "adversarialPollutesGlobal": [],
   "deadPanels": []
  },
  "commands": [
@@ -269,6 +262,73 @@
    }
   },
   {
+   "type": "buyEquipment",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v34.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Peralatan tidak dikenal"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Peralatan tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
    "type": "cafeBuild",
    "emittedIn": [
     "src/ui.js"
@@ -395,7 +455,7 @@
      },
      "adversarial": {
       "ok": false,
-      "msg": "Harga tidak valid",
+      "msg": "Menu belum tersedia",
       "mutatesMoney": false,
       "mutatesState": false
      }
@@ -471,7 +531,7 @@
      },
      "adversarial": {
       "ok": false,
-      "msg": "Stok atau kas tidak cukup",
+      "msg": "Menu belum tersedia",
       "mutatesMoney": false,
       "mutatesState": false
      }
@@ -499,9 +559,9 @@
    "mutatesOnFailure": false,
    "mutatesStateOnFailure": false,
    "adversarialThrows": false,
-   "adversarialAccepted": true,
+   "adversarialAccepted": false,
    "adversarialMutatesMoney": false,
-   "adversarialPollutesGlobal": true,
+   "adversarialPollutesGlobal": false,
    "probes": {
     "fresh": {
      "missing": {
@@ -537,11 +597,10 @@
       "mutatesState": false
      },
      "adversarial": {
-      "ok": true,
-      "msg": "Menu diperbarui",
-      "pollutesGlobal": [
-       "Object.enabled"
-      ]
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
      }
     }
    }
@@ -977,6 +1036,73 @@
    }
   },
   {
+   "type": "cookwareRepair",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v34.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Peralatan tidak ditemukan"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
    "type": "exportSave",
    "emittedIn": [
     "src/ui.js"
@@ -1149,7 +1275,7 @@
    "acceptsInvalidParams": false,
    "mutatesOnFailure": false,
    "mutatesStateOnFailure": false,
-   "adversarialThrows": true,
+   "adversarialThrows": false,
    "adversarialAccepted": false,
    "adversarialMutatesMoney": false,
    "adversarialPollutesGlobal": false,
@@ -1168,7 +1294,10 @@
       "mutatesState": false
      },
      "adversarial": {
-      "threw": "list?.find is not a function"
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
      }
     },
     "open": {
@@ -1185,7 +1314,10 @@
       "mutatesState": false
      },
      "adversarial": {
-      "threw": "list?.find is not a function"
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
      }
     }
    }
@@ -1335,6 +1467,73 @@
    "handledIn": [],
    "uiLocal": true,
    "paramless": true
+  },
+  {
+   "type": "gasRefill",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v34.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Tabung tidak ditemukan"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tabung tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
   },
   {
    "type": "gymConfig",
@@ -1564,7 +1763,7 @@
    "acceptsInvalidParams": false,
    "mutatesOnFailure": false,
    "mutatesStateOnFailure": false,
-   "adversarialThrows": true,
+   "adversarialThrows": false,
    "adversarialAccepted": false,
    "adversarialMutatesMoney": false,
    "adversarialPollutesGlobal": false,
@@ -1583,7 +1782,10 @@
       "mutatesState": false
      },
      "adversarial": {
-      "threw": "Uang belum cukup"
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
      }
     },
     "open": {
@@ -1600,7 +1802,10 @@
       "mutatesState": false
      },
      "adversarial": {
-      "threw": "Uang belum cukup"
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
      }
     }
    }
@@ -1680,7 +1885,8 @@
    ],
    "handledIn": [
     "src/kitchen-v23.js",
-    "src/kitchen-v29.js"
+    "src/kitchen-v29.js",
+    "src/kitchen-v34.js"
    ],
    "uiLocal": false,
    "paramless": true,
@@ -2915,19 +3121,18 @@
    }
   },
   {
-   "type": "serve",
+   "type": "sellEquipment",
    "emittedIn": [
     "src/ui.js"
    ],
    "handledIn": [
-    "src/engine.js",
-    "src/kitchen-v29.js"
+    "src/kitchen-v34.js"
    ],
    "uiLocal": false,
    "paramless": false,
    "invalidParamResult": {
     "ok": false,
-    "msg": "Masakan belum siap"
+    "msg": "Peralatan tidak ditemukan"
    },
    "engineHandles": true,
    "throws": false,
@@ -2943,19 +3148,19 @@
     "fresh": {
      "missing": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
       "mutatesMoney": false,
       "mutatesState": false
      },
      "junk": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
       "mutatesMoney": false,
       "mutatesState": false
      },
      "adversarial": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
       "mutatesMoney": false,
       "mutatesState": false
      }
@@ -2963,19 +3168,87 @@
     "open": {
      "missing": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
       "mutatesMoney": false,
       "mutatesState": false
      },
      "junk": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
       "mutatesMoney": false,
       "mutatesState": false
      },
      "adversarial": {
       "ok": false,
-      "msg": "Masakan belum siap",
+      "msg": "Peralatan tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "serve",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Pesanan tidak tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
       "mutatesMoney": false,
       "mutatesState": false
      }
