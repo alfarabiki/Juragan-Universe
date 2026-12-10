@@ -1,500 +1,506 @@
 {
- "version": 1,
- "updated_utc": "2026-12-10T03:26:14+00:00",
- "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
- "baseline_tag": "v29-baseline",
- "head": "0df3e3e7f97bf1f5ea0dad751bd0e0953bd49f4c",
- "remote": "origin https://github.com/alfarabiki/Juragan-Universe.git (owner-authorized push 2026-12-10)",
- "last_verified_sprint": "V29",
- "current_sprint": "V30",
- "environment": {
-  "os": "Windows 11 Pro 10.0.26300",
-  "node": "v24.14.1",
-  "python": "3.14.6",
-  "playwright": "1.61.0",
-  "browser": "local Google Chrome via tools/run_browser.py",
-  "notes": "Python tools need PYTHONUTF8=1 or tools/run_browser.py (cp1252 default)"
- },
- "tasks": [
-  {
-   "id": "V30.1",
-   "title": "Reproduce V29 baseline (node, soaks, registry, build, browser)",
-   "status": "PASS",
-   "dependencies": [],
-   "owner": "lead",
-   "files": [
-    "reports/sprints/V30/raw/"
-   ],
-   "tests": [
-    "npm test",
-    "npm run soak:kitchen",
-    "npm run soak",
-    "npm run build:web",
-    "python tools/validate_registry.py",
-    "python tools/run_browser.py tests/browser_v29.py",
-    "python tools/run_browser.py tests/browser_v29_sectors.py"
-   ],
-   "evidence": "reports/sprints/V30/raw/baseline-commands.log"
+  "version": 1,
+  "updated_utc": "2026-12-10T08:33:36.568Z",
+  "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
+  "baseline_tag": "v29-baseline",
+  "head": "0df3e3e7f97bf1f5ea0dad751bd0e0953bd49f4c",
+  "remote": "origin https://github.com/alfarabiki/Juragan-Universe.git (owner-authorized push 2026-12-10)",
+  "last_verified_sprint": "V29",
+  "current_sprint": "V30",
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300",
+    "node": "v24.14.1",
+    "python": "3.14.6",
+    "playwright": "1.61.0",
+    "browser": "local Google Chrome via tools/run_browser.py",
+    "notes": "Python tools need PYTHONUTF8=1 or tools/run_browser.py (cp1252 default)"
   },
-  {
-   "id": "V30.2",
-   "title": "Host portability: UTF-8/LF build_inline, browser runner for hardcoded /usr/bin/chromium",
-   "status": "PASS",
-   "dependencies": [
-    "V30.1"
-   ],
-   "owner": "lead",
-   "files": [
-    "tools/build_inline.py",
-    "tools/run_browser.py"
-   ],
-   "tests": [
-    "python tools/build_inline.py (byte-identical play.html)"
-   ],
-   "evidence": "reports/sprints/V30/raw/"
+  "tasks": [
+    {
+      "id": "V30.1",
+      "title": "Reproduce V29 baseline (node, soaks, registry, build, browser)",
+      "status": "PASS",
+      "dependencies": [],
+      "owner": "lead",
+      "files": [
+        "reports/sprints/V30/raw/"
+      ],
+      "tests": [
+        "npm test",
+        "npm run soak:kitchen",
+        "npm run soak",
+        "npm run build:web",
+        "python tools/validate_registry.py",
+        "python tools/run_browser.py tests/browser_v29.py",
+        "python tools/run_browser.py tests/browser_v29_sectors.py"
+      ],
+      "evidence": "reports/sprints/V30/raw/baseline-commands.log"
+    },
+    {
+      "id": "V30.2",
+      "title": "Host portability: UTF-8/LF build_inline, browser runner for hardcoded /usr/bin/chromium",
+      "status": "PASS",
+      "dependencies": [
+        "V30.1"
+      ],
+      "owner": "lead",
+      "files": [
+        "tools/build_inline.py",
+        "tools/run_browser.py"
+      ],
+      "tests": [
+        "python tools/build_inline.py (byte-identical play.html)"
+      ],
+      "evidence": "reports/sprints/V30/raw/"
+    },
+    {
+      "id": "V30.3",
+      "title": "Service lifecycle defects: disabled service, dirty plates, unpaid orders, cancel/retry; no double serve/pay",
+      "status": "PASS",
+      "dependencies": [
+        "V30.1"
+      ],
+      "owner": "warung-operations",
+      "files": [
+        "src/engine.js",
+        "src/kitchen-v29.js",
+        "tests/v30-service.test.cjs"
+      ],
+      "tests": [
+        "tests/v30-service.test.cjs (10 + V30.9)"
+      ],
+      "evidence": "reports/sprints/V30/raw/warung-agent-soak-v29-4x15*.json"
+    },
+    {
+      "id": "V30.4",
+      "title": "UI command map + blocked-reason audit + stale UI",
+      "status": "PASS",
+      "dependencies": [
+        "V30.1"
+      ],
+      "owner": "ui-ux-builder",
+      "files": [
+        "src/ui.js",
+        "tools/ui_command_map.cjs",
+        "docs/UI-COMMAND-MAP.json",
+        "tests/v30-ui-commands.test.cjs"
+      ],
+      "tests": [
+        "tests/v30-ui-commands.test.cjs"
+      ],
+      "evidence": "docs/UI-COMMAND-MAP.json + reports/sprints/V30/raw/ui-agent/"
+    },
+    {
+      "id": "V30.5",
+      "title": "Real browser-origin storage reload proof + fresh/migrated save fixtures + captures",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "V30.2"
+      ],
+      "owner": "qa-simulation",
+      "files": [
+        "tests/browser_v30_origin.py",
+        "tests/v30-migration.test.cjs",
+        "tests/fixtures/"
+      ],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V30.7",
+      "title": "Event envelope + causation/correlation + command idempotency (src/core-v30.js)",
+      "status": "PASS",
+      "dependencies": [
+        "V30.1"
+      ],
+      "owner": "lead/architecture-engine",
+      "files": [
+        "src/core-v30.js",
+        "docs/EVENT-CATALOG.json",
+        "tests/v30-events.test.cjs"
+      ],
+      "tests": [
+        "tests/v30-events.test.cjs"
+      ],
+      "evidence": "reports/sprints/V30/raw/soak-v30-10x30.json"
+    },
+    {
+      "id": "V30.8",
+      "title": "soak-v30 10 seeds x 30 days with always-on invariants",
+      "status": "PASS",
+      "dependencies": [
+        "V30.7"
+      ],
+      "owner": "lead",
+      "files": [
+        "tools/soak-v30.cjs"
+      ],
+      "tests": [
+        "node tools/soak-v30.cjs 10 30"
+      ],
+      "evidence": "reports/sprints/V30/raw/soak-v30-10x30-after-fixes.json"
+    },
+    {
+      "id": "V30.9",
+      "title": "Prototype-key guards, broke hand-wash; rejected life capacity change (needs V32 queue)",
+      "status": "PASS",
+      "dependencies": [
+        "V30.3",
+        "V30.4"
+      ],
+      "owner": "lead",
+      "files": [
+        "src/engine.js",
+        "src/universe.js",
+        "src/sector-v19.js",
+        "src/kitchen-v29.js"
+      ],
+      "tests": [
+        "tests/v30-ui-commands.test.cjs",
+        "tests/v30-service.test.cjs"
+      ],
+      "evidence": "reports/sprints/V30/raw/soak-v30-10x30-REJECTED-life-capacity-change.json"
+    },
+    {
+      "id": "V45.S0",
+      "title": "Security threat model, findings, SBOM; early fixes F-03/F-05/F-09/F-14",
+      "status": "PASS",
+      "dependencies": [],
+      "owner": "security-supply-chain",
+      "files": [
+        "docs/security/",
+        "server/index.cjs",
+        "tests/v30-server-hardening.test.cjs"
+      ],
+      "tests": [
+        "tests/v30-server-hardening.test.cjs"
+      ],
+      "evidence": "reports/sprints/V45/probes/"
+    },
+    {
+      "id": "V35.S1",
+      "title": "GPU spike: probe, benchmark existing vs Three.js, Godot availability, ADR",
+      "status": "IN_PROGRESS",
+      "dependencies": [],
+      "owner": "gpu-rendering",
+      "files": [
+        "vendor/three/",
+        "prototypes/gpu-spike/",
+        "docs/ADR-0001-runtime.md"
+      ],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V31.1",
+      "title": "Art bible, procedural rigged NPC GLBs, preview captures",
+      "status": "IN_PROGRESS",
+      "dependencies": [],
+      "owner": "asset-3d-builder",
+      "files": [
+        "docs/ART-BIBLE.md",
+        "tools/make_characters.cjs",
+        "assets/characters/"
+      ],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V37.D1",
+      "title": "Life-event design + data contracts + storm validator",
+      "status": "IN_PROGRESS",
+      "dependencies": [],
+      "owner": "game-design-research",
+      "files": [
+        "docs/DESIGN-V37-LIFE-EVENTS.md",
+        "data/",
+        "tools/validate_events.cjs"
+      ],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V30.6",
+      "title": "Integration, full regression, independent QA, report, commit",
+      "status": "NOT_RUN",
+      "dependencies": [
+        "V30.3",
+        "V30.4",
+        "V30.5"
+      ],
+      "owner": "lead",
+      "files": [
+        "reports/sprints/V30/REPORT.md"
+      ],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V31",
+      "title": "Art bible & character production",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V32",
+      "title": "Animation & service choreography",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V33",
+      "title": "Deep interior all baseline sectors",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V34",
+      "title": "Construction, independent equipment & layout",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V35",
+      "title": "GPU engine decision and vertical slice",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V36",
+      "title": "World navigation, traffic & environment",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V37",
+      "title": "Origin, NPC life & daily event engine",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V38",
+      "title": "Household economy & housing",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V39",
+      "title": "Gym, cafe, health and food depth",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V40",
+      "title": "Laundry, retail, procurement & competition",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V41",
+      "title": "Expansion A: food and property",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V42",
+      "title": "Expansion B: lifestyle and retail",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V43",
+      "title": "Expansion C: services, industry and tech",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V44",
+      "title": "Organization, multi-business & progression",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V45",
+      "title": "Account & persistence production",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V46",
+      "title": "Diamond commerce & job authority",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V47",
+      "title": "Owner console & operations",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V48",
+      "title": "Mobile build & optimization",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V49",
+      "title": "Integrated regression & release hardening",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    },
+    {
+      "id": "V50",
+      "title": "Final release candidate & external review",
+      "status": "NOT_RUN",
+      "dependencies": [],
+      "owner": "",
+      "files": [],
+      "tests": [],
+      "evidence": ""
+    }
+  ],
+  "gates": {
+    "baseline_regression": "PASS",
+    "registry_structural": "PASS",
+    "browser_canvas_smoke": "PASS",
+    "real_origin_storage": "NOT_RUN",
+    "gpu_native": "BLOCKED",
+    "rigged_characters": "NOT_RUN",
+    "save_migration": "PARTIAL",
+    "thirty_sectors": "NOT_RUN",
+    "commerce_server_authority": "NOT_RUN",
+    "store_billing_sandbox": "BLOCKED",
+    "owner_console_rbac_mfa": "NOT_RUN",
+    "android_build": "NOT_RUN",
+    "physical_devices": "BLOCKED",
+    "release": "NO-GO"
   },
-  {
-   "id": "V30.3",
-   "title": "Service lifecycle defects: disabled service, dirty plates, unpaid orders, cancel/retry; no double serve/pay",
-   "status": "PASS",
-   "dependencies": [
-    "V30.1"
-   ],
-   "owner": "warung-operations",
-   "files": [
-    "src/engine.js",
-    "src/kitchen-v29.js",
-    "tests/v30-service.test.cjs"
-   ],
-   "tests": [
-    "tests/v30-service.test.cjs (10 + V30.9)"
-   ],
-   "evidence": "reports/sprints/V30/raw/warung-agent-soak-v29-4x15*.json"
-  },
-  {
-   "id": "V30.4",
-   "title": "UI command map + blocked-reason audit + stale UI",
-   "status": "PASS",
-   "dependencies": [
-    "V30.1"
-   ],
-   "owner": "ui-ux-builder",
-   "files": [
-    "src/ui.js",
-    "tools/ui_command_map.cjs",
-    "docs/UI-COMMAND-MAP.json",
-    "tests/v30-ui-commands.test.cjs"
-   ],
-   "tests": [
-    "tests/v30-ui-commands.test.cjs"
-   ],
-   "evidence": "docs/UI-COMMAND-MAP.json + reports/sprints/V30/raw/ui-agent/"
-  },
-  {
-   "id": "V30.5",
-   "title": "Real browser-origin storage reload proof + fresh/migrated save fixtures + captures",
-   "status": "IN_PROGRESS",
-   "dependencies": [
-    "V30.2"
-   ],
-   "owner": "qa-simulation",
-   "files": [
-    "tests/browser_v30_origin.py",
-    "tests/v30-migration.test.cjs",
-    "tests/fixtures/"
-   ],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V30.7",
-   "title": "Event envelope + causation/correlation + command idempotency (src/core-v30.js)",
-   "status": "PASS",
-   "dependencies": [
-    "V30.1"
-   ],
-   "owner": "lead/architecture-engine",
-   "files": [
-    "src/core-v30.js",
-    "docs/EVENT-CATALOG.json",
-    "tests/v30-events.test.cjs"
-   ],
-   "tests": [
-    "tests/v30-events.test.cjs"
-   ],
-   "evidence": "reports/sprints/V30/raw/soak-v30-10x30.json"
-  },
-  {
-   "id": "V30.8",
-   "title": "soak-v30 10 seeds x 30 days with always-on invariants",
-   "status": "PASS",
-   "dependencies": [
-    "V30.7"
-   ],
-   "owner": "lead",
-   "files": [
-    "tools/soak-v30.cjs"
-   ],
-   "tests": [
-    "node tools/soak-v30.cjs 10 30"
-   ],
-   "evidence": "reports/sprints/V30/raw/soak-v30-10x30-after-fixes.json"
-  },
-  {
-   "id": "V30.9",
-   "title": "Prototype-key guards, broke hand-wash; rejected life capacity change (needs V32 queue)",
-   "status": "PASS",
-   "dependencies": [
-    "V30.3",
-    "V30.4"
-   ],
-   "owner": "lead",
-   "files": [
-    "src/engine.js",
-    "src/universe.js",
-    "src/sector-v19.js",
-    "src/kitchen-v29.js"
-   ],
-   "tests": [
-    "tests/v30-ui-commands.test.cjs",
-    "tests/v30-service.test.cjs"
-   ],
-   "evidence": "reports/sprints/V30/raw/soak-v30-10x30-REJECTED-life-capacity-change.json"
-  },
-  {
-   "id": "V45.S0",
-   "title": "Security threat model, findings, SBOM; early fixes F-03/F-05/F-09/F-14",
-   "status": "PASS",
-   "dependencies": [],
-   "owner": "security-supply-chain",
-   "files": [
-    "docs/security/",
-    "server/index.cjs",
-    "tests/v30-server-hardening.test.cjs"
-   ],
-   "tests": [
-    "tests/v30-server-hardening.test.cjs"
-   ],
-   "evidence": "reports/sprints/V45/probes/"
-  },
-  {
-   "id": "V35.S1",
-   "title": "GPU spike: probe, benchmark existing vs Three.js, Godot availability, ADR",
-   "status": "IN_PROGRESS",
-   "dependencies": [],
-   "owner": "gpu-rendering",
-   "files": [
-    "vendor/three/",
-    "prototypes/gpu-spike/",
-    "docs/ADR-0001-runtime.md"
-   ],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V31.1",
-   "title": "Art bible, procedural rigged NPC GLBs, preview captures",
-   "status": "IN_PROGRESS",
-   "dependencies": [],
-   "owner": "asset-3d-builder",
-   "files": [
-    "docs/ART-BIBLE.md",
-    "tools/make_characters.cjs",
-    "assets/characters/"
-   ],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V37.D1",
-   "title": "Life-event design + data contracts + storm validator",
-   "status": "IN_PROGRESS",
-   "dependencies": [],
-   "owner": "game-design-research",
-   "files": [
-    "docs/DESIGN-V37-LIFE-EVENTS.md",
-    "data/",
-    "tools/validate_events.cjs"
-   ],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V30.6",
-   "title": "Integration, full regression, independent QA, report, commit",
-   "status": "NOT_RUN",
-   "dependencies": [
-    "V30.3",
-    "V30.4",
-    "V30.5"
-   ],
-   "owner": "lead",
-   "files": [
-    "reports/sprints/V30/REPORT.md"
-   ],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V31",
-   "title": "Art bible & character production",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V32",
-   "title": "Animation & service choreography",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V33",
-   "title": "Deep interior all baseline sectors",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V34",
-   "title": "Construction, independent equipment & layout",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V35",
-   "title": "GPU engine decision and vertical slice",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V36",
-   "title": "World navigation, traffic & environment",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V37",
-   "title": "Origin, NPC life & daily event engine",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V38",
-   "title": "Household economy & housing",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V39",
-   "title": "Gym, cafe, health and food depth",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V40",
-   "title": "Laundry, retail, procurement & competition",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V41",
-   "title": "Expansion A: food and property",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V42",
-   "title": "Expansion B: lifestyle and retail",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V43",
-   "title": "Expansion C: services, industry and tech",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V44",
-   "title": "Organization, multi-business & progression",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V45",
-   "title": "Account & persistence production",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V46",
-   "title": "Diamond commerce & job authority",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V47",
-   "title": "Owner console & operations",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V48",
-   "title": "Mobile build & optimization",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V49",
-   "title": "Integrated regression & release hardening",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  },
-  {
-   "id": "V50",
-   "title": "Final release candidate & external review",
-   "status": "NOT_RUN",
-   "dependencies": [],
-   "owner": "",
-   "files": [],
-   "tests": [],
-   "evidence": ""
-  }
- ],
- "gates": {
-  "baseline_regression": "PASS",
-  "registry_structural": "PASS",
-  "browser_canvas_smoke": "PASS",
-  "real_origin_storage": "NOT_RUN",
-  "gpu_native": "BLOCKED",
-  "rigged_characters": "NOT_RUN",
-  "save_migration": "PARTIAL",
-  "thirty_sectors": "NOT_RUN",
-  "commerce_server_authority": "NOT_RUN",
-  "store_billing_sandbox": "BLOCKED",
-  "owner_console_rbac_mfa": "NOT_RUN",
-  "android_build": "NOT_RUN",
-  "physical_devices": "BLOCKED",
-  "release": "NO-GO"
- },
- "blockers": [
-  {
-   "id": "B1",
-   "gate": "physical_devices",
-   "need": "Owner Android low/mid/high devices with USB debugging"
-  },
-  {
-   "id": "B2",
-   "gate": "store_billing_sandbox",
-   "need": "Owner Google Play Console + license testers + service account"
-  },
-  {
-   "id": "B3",
-   "gate": "gpu_native",
-   "need": "Hardware-GPU browser/device run; SwiftShader is not GPU evidence"
-  }
- ],
- "next_command": "Read reports/STATE.json; resume first task with status IN_PROGRESS/NOT_RUN whose dependencies PASS.",
- "open_issues": [
-  {
-   "id": "OI-30.1",
-   "desc": "Customers may walk to a full warung (life.js choose counts orders only). Naive fix increases timeouts; needs seat reservation + outside queue",
-   "sprint": "V32"
-  },
-  {
-   "id": "OI-30.2",
-   "desc": "Staff may cook for customer who later cannot pay -> waste (counted, not per-ingredient)",
-   "sprint": "V39"
-  },
-  {
-   "id": "OI-30.3",
-   "desc": "Engine reason functions missing for hire/ptHire/gymEquipment/roomList/policy/collect; UI explains only after tap",
-   "sprint": "V34"
-  },
-  {
-   "id": "OI-30.4",
-   "desc": "Touch targets < 44px in several controls (see UI-COMMAND-MAP audit)",
-   "sprint": "V44/V48"
-  },
-  {
-   "id": "OI-30.5",
-   "desc": "Client-authored diamonds (F-01) and client job acceleration (F-02)",
-   "sprint": "V46"
-  }
- ]
+  "blockers": [
+    {
+      "id": "B1",
+      "gate": "physical_devices",
+      "need": "Owner Android low/mid/high devices with USB debugging"
+    },
+    {
+      "id": "B2",
+      "gate": "store_billing_sandbox",
+      "need": "Owner Google Play Console + license testers + service account"
+    },
+    {
+      "id": "B3",
+      "gate": "gpu_native",
+      "need": "Hardware-GPU browser/device run; SwiftShader is not GPU evidence"
+    }
+  ],
+  "next_command": "Read reports/STATE.json; resume first task with status IN_PROGRESS/NOT_RUN whose dependencies PASS.",
+  "open_issues": [
+    {
+      "id": "OI-30.1",
+      "desc": "Customers may walk to a full warung (life.js choose counts orders only). Naive fix increases timeouts; needs seat reservation + outside queue",
+      "sprint": "V32"
+    },
+    {
+      "id": "OI-30.2",
+      "desc": "Staff may cook for customer who later cannot pay -> waste (counted, not per-ingredient)",
+      "sprint": "V39"
+    },
+    {
+      "id": "OI-30.3",
+      "desc": "Engine reason functions missing for hire/ptHire/gymEquipment/roomList/policy/collect; UI explains only after tap",
+      "sprint": "V34"
+    },
+    {
+      "id": "OI-30.4",
+      "desc": "Touch targets < 44px in several controls (see UI-COMMAND-MAP audit)",
+      "sprint": "V44/V48"
+    },
+    {
+      "id": "OI-30.5",
+      "desc": "Client-authored diamonds (F-01) and client job acceleration (F-02)",
+      "sprint": "V46"
+    },
+    {
+      "id": "OI-FB1",
+      "desc": "Owner feedback 2026-12-10: design generic; eating and cooking not visible; animation too weak; use Blender pipeline. See docs/OWNER-FEEDBACK.md",
+      "sprint": "V31/V32",
+      "priority": "P1-owner"
+    }
+  ]
 }
