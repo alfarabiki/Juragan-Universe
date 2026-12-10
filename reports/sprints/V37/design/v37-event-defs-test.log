@@ -1,0 +1,14 @@
+✔ V37 data files validate with no schema errors (29.0381ms)
+✔ V37 validator rejects unsafe or malformed definitions (93.0523ms)
+✔ V37 DSL evaluates without eval and missing fields never match (1.4914ms)
+✔ V37 calendar is fixed, deterministic and holiday-shifting (2.9033ms)
+✔ V37 storm simulation stays under caps, is reproducible and conserves transfers (11730.496ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12146.4407
+EXIT=0

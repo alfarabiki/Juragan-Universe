@@ -1,0 +1,5109 @@
+{
+ "schemaVersion": 1,
+ "contract": "V37.D1",
+ "grammar": {
+  "node": "{all:[node..]} | {any:[node..]} | {not:node} | {field:<allowlisted>, <op>:value}",
+  "ops": {
+   "int": [
+    "eq",
+    "ne",
+    "lt",
+    "lte",
+    "gt",
+    "gte",
+    "in"
+   ],
+   "enum": [
+    "eq",
+    "ne",
+    "in"
+   ],
+   "bool": [
+    "eq",
+    "ne"
+   ],
+   "tags": [
+    "has"
+   ]
+  },
+  "limits": {
+   "maxDepth": 4,
+   "maxNodes": 24
+  },
+  "missingField": "false (never satisfies)",
+  "allowlistSource": "tools/validate_events.cjs FIELDS/EFFECTS (single source of truth; runtime must import, not extend from data)",
+  "window": "minutes:[start,end] (multiples of 5) checked at start + k*every (default 60); optional months, daysOfMonth(1..30), weekdays(0=Senin), dates:[[m,d]], holiday:{id,offset:[a,b]} days from occurrence start",
+  "scheduling": "stochastic: per check u=hash(seed,fnv(id),entityId,absMinute) < probability; scheduled: deterministic, probability 1, exempt from category/total/npc caps, bounded by oncePer + globalCapPerDay. implementedBy existing:* = envelope wrapper of existing hook; counted against caps but never suppressed (cannot double-fire)."
+ },
+ "envelope": {
+  "fields": [
+   "eventId",
+   "type",
+   "schemaVersion",
+   "tick",
+   "day",
+   "minute",
+   "entity",
+   "causationId",
+   "correlationId",
+   "source",
+   "payload"
+  ],
+  "eventId": "<defId>@<scope>:<entityId>@d<day>m<minute> (deterministic => requestId idempotency key)",
+  "causation": "chain events (clinic, recovered, mudik.return, power.restored) carry causationId of the triggering event and correlationId of the chain root"
+ },
+ "limits": {
+  "totalPerDay": 14,
+  "perNpcPerDay": 2,
+  "perRoomPerDay": 2,
+  "categoryCapsPerDay": {
+   "season": 2,
+   "utility": 1,
+   "market": 2,
+   "holiday": 3,
+   "campus": 3,
+   "community": 2,
+   "household": 6,
+   "social": 4,
+   "romance": 2,
+   "guest": 3,
+   "pet": 3,
+   "noise": 4,
+   "health": 3,
+   "work": 3
+  }
+ },
+ "groups": [
+  {
+   "id": "EV",
+   "parent": null,
+   "title_id": "Peristiwa kehidupan"
+  },
+  {
+   "id": "EV.SEASON",
+   "parent": "EV",
+   "title_id": "Musim"
+  },
+  {
+   "id": "EV.SEASON.RAIN",
+   "parent": "EV.SEASON",
+   "title_id": "Musim hujan"
+  },
+  {
+   "id": "EV.SEASON.DRY",
+   "parent": "EV.SEASON",
+   "title_id": "Musim kemarau"
+  },
+  {
+   "id": "EV.SEASON.TRANSITION",
+   "parent": "EV.SEASON",
+   "title_id": "Pancaroba"
+  },
+  {
+   "id": "EV.UTILITY",
+   "parent": "EV",
+   "title_id": "Utilitas"
+  },
+  {
+   "id": "EV.MARKET",
+   "parent": "EV",
+   "title_id": "Pasar & harga"
+  },
+  {
+   "id": "EV.HOLIDAY",
+   "parent": "EV",
+   "title_id": "Hari besar"
+  },
+  {
+   "id": "EV.HOLIDAY.RAMADAN",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Ramadan"
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Idul Fitri"
+  },
+  {
+   "id": "EV.HOLIDAY.IDULADHA",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Idul Adha"
+  },
+  {
+   "id": "EV.HOLIDAY.MERDEKA",
+   "parent": "EV.HOLIDAY",
+   "title_id": "17 Agustus"
+  },
+  {
+   "id": "EV.HOLIDAY.NATAL",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Natal"
+  },
+  {
+   "id": "EV.HOLIDAY.TAHUNBARU",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Tahun Baru"
+  },
+  {
+   "id": "EV.HOLIDAY.IMLEK",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Imlek"
+  },
+  {
+   "id": "EV.HOLIDAY.NYEPI",
+   "parent": "EV.HOLIDAY",
+   "title_id": "Nyepi"
+  },
+  {
+   "id": "EV.CAMPUS",
+   "parent": "EV",
+   "title_id": "Kalender kampus"
+  },
+  {
+   "id": "EV.COMMUNITY",
+   "parent": "EV",
+   "title_id": "Kegiatan warga"
+  },
+  {
+   "id": "EV.HOUSEHOLD",
+   "parent": "EV",
+   "title_id": "Rumah tangga"
+  },
+  {
+   "id": "EV.SOCIAL",
+   "parent": "EV",
+   "title_id": "Pertemanan"
+  },
+  {
+   "id": "EV.SOCIAL.ROMANCE",
+   "parent": "EV.SOCIAL",
+   "title_id": "Hubungan"
+  },
+  {
+   "id": "EV.KOS",
+   "parent": "EV",
+   "title_id": "Kehidupan kos"
+  },
+  {
+   "id": "EV.KOS.GUEST",
+   "parent": "EV.KOS",
+   "title_id": "Tamu"
+  },
+  {
+   "id": "EV.KOS.PET",
+   "parent": "EV.KOS",
+   "title_id": "Hewan peliharaan"
+  },
+  {
+   "id": "EV.KOS.NOISE",
+   "parent": "EV.KOS",
+   "title_id": "Kebisingan & tidur"
+  },
+  {
+   "id": "EV.HEALTH",
+   "parent": "EV",
+   "title_id": "Kesehatan"
+  },
+  {
+   "id": "EV.HEALTH.INJURY",
+   "parent": "EV.HEALTH",
+   "title_id": "Cedera"
+  },
+  {
+   "id": "EV.HEALTH.CLINIC",
+   "parent": "EV.HEALTH",
+   "title_id": "Klinik"
+  },
+  {
+   "id": "EV.HEALTH.RECOVERY",
+   "parent": "EV.HEALTH",
+   "title_id": "Pemulihan"
+  },
+  {
+   "id": "EV.UTILITY.POWER",
+   "parent": "EV.UTILITY",
+   "title_id": "Listrik"
+  },
+  {
+   "id": "EV.MARKET.PRICE",
+   "parent": "EV.MARKET",
+   "title_id": "Harga bahan"
+  },
+  {
+   "id": "EV.HOUSEHOLD.PAYDAY",
+   "parent": "EV.HOUSEHOLD",
+   "title_id": "Gajian"
+  },
+  {
+   "id": "EV.HOUSEHOLD.ALLOWANCE",
+   "parent": "EV.HOUSEHOLD",
+   "title_id": "Kiriman"
+  },
+  {
+   "id": "EV.KOS.SLEEP",
+   "parent": "EV.KOS",
+   "title_id": "Tidur"
+  },
+  {
+   "id": "EV.WORK",
+   "parent": "EV",
+   "title_id": "Pekerjaan"
+  }
+ ],
+ "events": [
+  {
+   "id": "EV.SEASON.RAIN.ONSET",
+   "parent": "EV.SEASON.RAIN",
+   "category": "season",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Musim hujan tiba",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      11,
+      1
+     ]
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "story.inbox",
+     "text_id": "Musim hujan mulai. Siapkan atap kamar dan payung pelanggan."
+    }
+   ],
+   "emits": [
+    "calendar.season.changed"
+   ],
+   "subscribers": [
+    "ui.inbox",
+    "world-view.weatherPalette"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "ui_icon_season_rain"
+   ],
+   "failureStates": [
+    "Calendar epoch missing -> no onset, weather falls back to legacy 0.25"
+   ],
+   "tests": [
+    "fires exactly once per in-game year on 1 November",
+    "migrated save without s.calendar gets epoch and fires on next 1 November only"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.RAIN.FLOOD",
+   "parent": "EV.SEASON.RAIN",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Banjir di jalan kampung",
+   "implementedBy": "v37",
+   "window": {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "minutes": [
+     840,
+     1200
+    ],
+    "every": 120
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "world.season",
+      "eq": "hujan"
+     }
+    ]
+   },
+   "targets": {
+    "kind": "room",
+    "where": {
+     "all": [
+      {
+       "field": "room.floor",
+       "eq": 1
+      },
+      {
+       "not": {
+        "field": "room.openIncidentKinds",
+        "has": "flood"
+       }
+      }
+     ]
+    },
+    "max": 8
+   },
+   "probability": 0.04,
+   "cooldown": {
+    "entity": "world",
+    "days": 10
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 0.7,
+     "minutes": 360
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "laundry",
+     "factor": 1.3,
+     "minutes": 1440
+    },
+    {
+     "op": "room.clean.add",
+     "amount": [
+      -20,
+      -10
+     ]
+    },
+    {
+     "op": "room.incident.open",
+     "kind": "flood"
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Air menggenang di jalan; kamar lantai bawah perlu dibersihkan."
+    }
+   ],
+   "emits": [
+    "life.flood.started"
+   ],
+   "subscribers": [
+    "life.choose (travel cost)",
+    "kitchen-v29.spawn (demand)",
+    "neighborhood.incident",
+    "ui.inbox",
+    "world-view.floodDecal"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "fx_flood_puddle",
+    "decal_wet_road",
+    "ui_icon_flood"
+   ],
+   "failureStates": [
+    "Upper-floor rooms unaffected",
+    "No kos open -> only demand effect",
+    "Incident dedup prevents double flood case per room/day"
+   ],
+   "tests": [
+    "only fires in hujan months with weather Hujan",
+    "max 1 per 10 days",
+    "room.clean never < 0",
+    "laundry demand modifier expires after 1440 min"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.RAIN.ROOF_LEAK",
+   "parent": "EV.SEASON.RAIN",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Atap kamar bocor",
+   "implementedBy": "existing:src/neighborhood.js#minute:incident(rain)",
+   "window": {
+    "minutes": [
+     960,
+     960
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "room.condition",
+      "lt": 85
+     },
+     {
+      "field": "world.kosOpen",
+      "eq": true
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "rain"
+      }
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.condition.add",
+     "amount": -12
+    },
+    {
+     "op": "room.incident.open",
+     "kind": "rain"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve",
+    "admissions.daily (comfort)",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "fx_roof_drip"
+   ],
+   "failureStates": [
+    "Existing dedup: open case or <1440 min since last"
+   ],
+   "tests": [
+    "V37 wrapper only adds envelope; legacy neighborhood test unchanged"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.RAIN.STUCK_COMMUTE",
+   "parent": "EV.SEASON.RAIN",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Terjebak hujan di jalan",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     420,
+     540
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "npc.role",
+      "in": [
+       "Pekerja",
+       "Pengemudi",
+       "Mahasiswa"
+      ]
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.04,
+   "cooldown": {
+    "entity": "npc",
+    "days": 5
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.energy.add",
+     "amount": [
+      -10,
+      -5
+     ]
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -4
+    }
+   ],
+   "emits": [
+    "life.commute.delayed"
+   ],
+   "subscribers": [
+    "household.beforeTick (worked minutes)",
+    "ui.toast"
+   ],
+   "uiSurface": "none",
+   "assets": [
+    "anim_npc_umbrella"
+   ],
+   "failureStates": [
+    "Away/injured NPC excluded"
+   ],
+   "tests": [
+    "no effect in Cerah",
+    "energy clamp 0..100"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.DRY.HEAT",
+   "parent": "EV.SEASON.DRY",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Kamar terlalu panas",
+   "implementedBy": "existing:src/neighborhood.js#minute:incident(heat)",
+   "window": {
+    "minutes": [
+     780,
+     780
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.weather",
+      "eq": "Cerah"
+     },
+     {
+      "field": "room.hasCooling",
+      "eq": false
+     },
+     {
+      "field": "world.kosOpen",
+      "eq": true
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "heat"
+      }
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "heat"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "fx_heat_shimmer"
+   ],
+   "failureStates": [
+    "Fan/AC with condition>=20 prevents",
+    "Power outage should disable cooling (new)"
+   ],
+   "tests": [
+    "wrapper parity with legacy heat incident"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.DRY.WATER_SHORTAGE",
+   "parent": "EV.SEASON.DRY",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Air sumur menipis",
+   "implementedBy": "v37",
+   "window": {
+    "months": [
+     7,
+     8,
+     9
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.season",
+      "eq": "kemarau"
+     },
+     {
+      "field": "world.weather",
+      "eq": "Cerah"
+     }
+    ]
+   },
+   "probability": 0.05,
+   "cooldown": {
+    "entity": "world",
+    "days": 14
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "world.water.outage",
+     "minutes": [
+      240,
+      600
+     ]
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "laundry",
+     "factor": 0.6,
+     "minutes": 600
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Air menipis; laundry dan kebersihan kamar terganggu."
+    }
+   ],
+   "emits": [
+    "utility.water.out"
+   ],
+   "subscribers": [
+    "sector-v19.laundry (capacity)",
+    "neighborhood.minute (clean decay)",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "ui_icon_water_off"
+   ],
+   "failureStates": [
+    "Laundry jobs in progress pause, not cancelled",
+    "Never refunds/charges player automatically"
+   ],
+   "tests": [
+    "water flag expires",
+    "laundry job not completed twice when water resumes"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SEASON.TRANSITION.FLU",
+   "parent": "EV.SEASON.TRANSITION",
+   "category": "season",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Flu pancaroba",
+   "implementedBy": "v37",
+   "window": {
+    "months": [
+     3,
+     4,
+     10,
+     11
+    ],
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.health",
+      "lt": 95
+     },
+     {
+      "field": "npc.sleep",
+      "lt": 60
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.01,
+   "cooldown": {
+    "entity": "npc",
+    "days": 30
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.injury.set",
+     "kind": "flu",
+     "severity": "ringan"
+    },
+    {
+     "op": "npc.energy.add",
+     "amount": -15
+    },
+    {
+     "op": "npc.schedule.override",
+     "archetype": "istirahat",
+     "days": 2
+    }
+   ],
+   "emits": [
+    "health.illness.created"
+   ],
+   "subscribers": [
+    "life.choose (clinic)",
+    "household.beforeTick (income x0.35)",
+    "training.admit (blocked)"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "anim_npc_sick_idle",
+    "ui_icon_flu"
+   ],
+   "failureStates": [
+    "Already injured -> no-op",
+    "No cure without clinic visit (existing hospital flow)"
+   ],
+   "tests": [
+    "flu routes NPC to clinic via existing injury chain",
+    "income loss recorded while recovering",
+    "cooldown 30 days per NPC"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.UTILITY.POWER.OUTAGE",
+   "parent": "EV.UTILITY.POWER",
+   "category": "utility",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Listrik padam",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     720,
+     1260
+    ],
+    "every": 180
+   },
+   "preconditions": {
+    "any": [
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "world.season",
+      "eq": "kemarau"
+     }
+    ]
+   },
+   "probability": 0.025,
+   "cooldown": {
+    "entity": "world",
+    "days": 4
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "world.power.outage",
+     "minutes": [
+      60,
+      240
+     ]
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Listrik padam. Kompor gas tetap bisa dipakai; kipas, AC dan kulkas mati."
+    }
+   ],
+   "emits": [
+    "utility.power.out",
+    "utility.power.restored"
+   ],
+   "subscribers": [
+    "kitchen-v29.stationFree (electric stations)",
+    "neighborhood.metrics (fan/ac comfort 0)",
+    "sector-v19.cafe (espresso)",
+    "world-view.night lighting"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "fx_lights_off",
+    "ui_icon_power_off",
+    "sfx_power_down"
+   ],
+   "failureStates": [
+    "Outage cannot overlap itself (cooldown 4d)",
+    "Room electricity bill excludes outage minutes",
+    "Orders already cooking on gas continue"
+   ],
+   "tests": [
+    "power flag set/cleared at exact minute",
+    "no bill charged during outage",
+    "restored event has causationId = outage eventId"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.MARKET.PRICE.CHILI_SPIKE",
+   "parent": "EV.MARKET.PRICE",
+   "category": "market",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Harga cabai naik",
+   "implementedBy": "v37",
+   "window": {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "minutes": [
+     300,
+     300
+    ]
+   },
+   "preconditions": {
+    "any": [
+     {
+      "field": "world.season",
+      "eq": "hujan"
+     },
+     {
+      "field": "world.holidays",
+      "has": "ramadan"
+     }
+    ]
+   },
+   "probability": 0.06,
+   "cooldown": {
+    "entity": "world",
+    "days": 21
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "world.price.mul",
+     "item": "all",
+     "factor": 1.1,
+     "days": 10
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Harga cabai di pasar naik; ongkos sambal ikut naik."
+    }
+   ],
+   "emits": [
+    "market.price.changed"
+   ],
+   "subscribers": [
+    "engine.marketFactor",
+    "market-v17.rival",
+    "ui.inbox"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "ui_icon_chili_up"
+   ],
+   "failureStates": [
+    "Modifier multiplies, never compounds with itself (cooldown > duration)"
+   ],
+   "tests": [
+    "buy price x1.1 for 10 days then back",
+    "item=all until V39 adds cabai ingredient"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V39 recipe ingredients (dedicated cabai item)"
+   ]
+  },
+  {
+   "id": "EV.MARKET.PRICE.EGG_LEBARAN",
+   "parent": "EV.MARKET.PRICE",
+   "category": "market",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Harga telur naik jelang Lebaran",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      -14,
+      -8
+     ]
+    },
+    "minutes": [
+     300,
+     300
+    ]
+   },
+   "preconditions": null,
+   "probability": 0.3,
+   "cooldown": {
+    "entity": "world",
+    "days": 30
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "world.price.mul",
+     "item": "telur",
+     "factor": 1.15,
+     "days": 14
+    }
+   ],
+   "emits": [
+    "market.price.changed"
+   ],
+   "subscribers": [
+    "engine.marketFactor",
+    "ui.toast"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "ui_icon_egg_up"
+   ],
+   "failureStates": [
+    "At most once per Lebaran occurrence"
+   ],
+   "tests": [
+    "oncePer occurrence across 365 days",
+    "expires before Lebaran+7"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.MARKET.PASAR_MALAM",
+   "parent": "EV.MARKET",
+   "category": "market",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Pasar malam di lapangan",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     5
+    ],
+    "minutes": [
+     1020,
+     1020
+    ]
+   },
+   "preconditions": {
+    "field": "world.weather",
+    "eq": "Cerah"
+   },
+   "probability": 0.5,
+   "cooldown": {
+    "entity": "world",
+    "days": 6
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "park",
+     "factor": 1.6,
+     "minutes": 240
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 0.85,
+     "minutes": 240
+    }
+   ],
+   "emits": [
+    "market.night_market.opened"
+   ],
+   "subscribers": [
+    "life.choose (park score)",
+    "kitchen-v29.spawn",
+    "world-view.stalls"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "mdl_stall_pasar_malam",
+    "fx_string_lights"
+   ],
+   "failureStates": [
+    "Cancelled by rain (precondition)"
+   ],
+   "tests": [
+    "Sabtu only",
+    "park demand modifier bounded 2.0"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.RAMADAN.START",
+   "parent": "EV.HOLIDAY.RAMADAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Awal Ramadan",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "ramadan",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "minutes": [
+     0,
+     0
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.observes",
+       "has": "lebaran"
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "npc.schedule.override",
+     "archetype": "puasa",
+     "days": 30
+    },
+    {
+     "op": "world.decor.set",
+     "theme": "ramadan",
+     "days": 30
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Ramadan dimulai. Pelanggan yang berpuasa datang saat sahur dan berbuka."
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "life.choose (schedule bias)",
+    "kitchen-v29.spawn",
+    "world-view.decor",
+    "ui.inbox"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "decor_ketupat_string",
+    "decor_lantern"
+   ],
+   "failureStates": [
+    "Non-observing NPCs keep normal schedule",
+    "Injured NPC keeps clinic routing priority"
+   ],
+   "tests": [
+    "one start per lunar occurrence",
+    "start day shifts ~6 days earlier each in-game year",
+    "override expires after 30 days"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.RAMADAN.SAHUR",
+   "parent": "EV.HOLIDAY.RAMADAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Ramai sahur",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "ramadan",
+     "offset": [
+      0,
+      29
+     ]
+    },
+    "minutes": [
+     150,
+     150
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 1
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "day",
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 1.4,
+     "minutes": 120
+    }
+   ],
+   "emits": [
+    "market.demand.shifted"
+   ],
+   "subscribers": [
+    "kitchen-v29.spawn"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Warung closed at 02:30 -> modifier wasted, no revenue minted"
+   ],
+   "tests": [
+    "modifier only raises spawn chance; orders still require seat/stock/payment"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.RAMADAN.TAKJIL",
+   "parent": "EV.HOLIDAY.RAMADAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Berburu takjil",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "ramadan",
+     "offset": [
+      0,
+      29
+     ]
+    },
+    "minutes": [
+     990,
+     990
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 1
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "day",
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 1.5,
+     "minutes": 120
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 1.2,
+     "minutes": 120
+    }
+   ],
+   "emits": [
+    "market.demand.shifted"
+   ],
+   "subscribers": [
+    "kitchen-v29.spawn",
+    "neighborhood.cafe",
+    "market-v17.rival (takjil stall)"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "mdl_takjil_table",
+    "food_kolak",
+    "food_es_buah"
+   ],
+   "failureStates": [
+    "Stock-out -> customers leave (existing patience)"
+   ],
+   "tests": [
+    "takjil demand bounded 2.0"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.RAMADAN.BUKBER",
+   "parent": "EV.HOLIDAY.RAMADAN",
+   "category": "holiday",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Buka bersama",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "ramadan",
+     "offset": [
+      1,
+      28
+     ]
+    },
+    "minutes": [
+     960,
+     960
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.observes",
+      "has": "lebaran"
+     },
+     {
+      "field": "npc.spendable",
+      "gte": 25000
+     },
+     {
+      "field": "npc.socialInterest",
+      "gte": 45
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.03,
+   "cooldown": {
+    "entity": "npc",
+    "days": 7
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.invite.place",
+     "place": "warung",
+     "target": "friend"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 4
+    }
+   ],
+   "emits": [
+    "social.invitation.created"
+   ],
+   "subscribers": [
+    "life.choose (invitation)",
+    "ui.inbox"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Invitation is a plan; friend may be away/injured/broke",
+    "Payment only on actual order"
+   ],
+   "tests": [
+    "no money moves from the event itself",
+    "friend absent -> invitation expires"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN.THR",
+   "parent": "EV.HOLIDAY.LEBARAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "THR cair",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      -10,
+      -10
+     ]
+    },
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.role",
+     "eq": "Pekerja"
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "npc.budget.addIncomeDays",
+     "days": 30,
+     "source": "externalIncome"
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "THR pegawai cair. Belanja warga meningkat menjelang Lebaran."
+    }
+   ],
+   "emits": [
+    "household.bonus.paid"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "engine.externalIncome",
+    "admissions.budget"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "ui_icon_thr"
+   ],
+   "failureStates": [
+    "Paid via household income channel only; never to player cash",
+    "Idempotent per occurrence (eventId)"
+   ],
+   "tests": [
+    "externalIncome increases by sum(income*30) exactly once",
+    "player cash unchanged",
+    "save/load on THR day does not pay twice"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN.THR_DRIVER",
+   "parent": "EV.HOLIDAY.LEBARAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Bonus hari raya pengemudi",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      -7,
+      -7
+     ]
+    },
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.role",
+     "eq": "Pengemudi"
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "npc.budget.addIncomeDays",
+     "days": [
+      3,
+      6
+     ],
+     "source": "externalIncome"
+    }
+   ],
+   "emits": [
+    "household.bonus.paid"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "engine.externalIncome"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Seeded 3..6 days per NPC, bounded"
+   ],
+   "tests": [
+    "amount within income*[3,6]"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN.MUDIK",
+   "parent": "EV.HOLIDAY.LEBARAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Mudik Lebaran",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      -4,
+      -4
+     ]
+    },
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.rantau",
+       "eq": true
+      },
+      {
+       "field": "npc.observes",
+       "has": "lebaran"
+      },
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "npc.away.set",
+     "days": [
+      7,
+      10
+     ],
+     "reason": "mudik"
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Banyak warga rantau pulang kampung. Kawasan lebih sepi selama sepekan."
+    }
+   ],
+   "emits": [
+    "life.mudik.depart",
+    "life.mudik.return"
+   ],
+   "subscribers": [
+    "life.minute (no travel while away)",
+    "admissions.daily (lease still due, paid on return or from budget)",
+    "guests.minute (cancel visits)",
+    "kitchen-v29.spawn"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "mdl_bus_mudik",
+    "anim_npc_luggage"
+   ],
+   "failureStates": [
+    "Pending orders/dining finish before leaving (no departure while dining, V23 rule)",
+    "Injured NPC stays (clinic first)",
+    "Lease not terminated by absence"
+   ],
+   "tests": [
+    "away NPC has no location in places, cannot order",
+    "return event causationId = depart eventId",
+    "rent due during mudik handled once"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN.DAY",
+   "parent": "EV.HOLIDAY.LEBARAN",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Hari Raya Idul Fitri",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "world.decor.set",
+     "theme": "lebaran",
+     "days": 7
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 0.6,
+     "minutes": 2880
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Selamat Idul Fitri. Mohon maaf lahir dan batin."
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "world-view.decor",
+    "kitchen-v29.spawn",
+    "ui.inbox"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "decor_ketupat",
+    "decor_lebaran_banner"
+   ],
+   "failureStates": [
+    "Player may still open; demand lower, nothing forced closed"
+   ],
+   "tests": [
+    "decor render-only, ledger unchanged"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.LEBARAN.OPEN_HOUSE",
+   "parent": "EV.HOLIDAY.LEBARAN",
+   "category": "holiday",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Silaturahmi Lebaran",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "lebaran",
+     "offset": [
+      0,
+      3
+     ]
+    },
+    "minutes": [
+     600,
+     900
+    ],
+    "every": 150
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.observes",
+      "has": "lebaran"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.05,
+   "cooldown": {
+    "entity": "npc",
+    "days": 30
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.connection.add",
+     "amount": [
+      3,
+      6
+     ],
+     "target": "friend"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 6
+    }
+   ],
+   "emits": [
+    "social.connection.changed"
+   ],
+   "subscribers": [
+    "life.social",
+    "relationships.social"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Away NPC excluded"
+   ],
+   "tests": [
+    "connection reciprocal and clamped 0..100"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.IDULADHA.QURBAN",
+   "parent": "EV.HOLIDAY.IDULADHA",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Pembagian daging kurban",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "iduladha",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "minutes": [
+     600,
+     600
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.away",
+     "eq": false
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "npc.hunger.add",
+     "amount": -20
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 3
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 0.8,
+     "minutes": 1440
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "kitchen-v29.spawn",
+    "life.choose"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "decor_kurban_tent"
+   ],
+   "failureStates": [
+    "No meat inventory created for the player"
+   ],
+   "tests": [
+    "hunger clamp",
+    "no stock added to warung"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.MERDEKA.DECOR",
+   "parent": "EV.HOLIDAY.MERDEKA",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Hiasan merah putih",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      8,
+      1
+     ]
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "world.decor.set",
+     "theme": "merdeka",
+     "days": 20
+    }
+   ],
+   "emits": [
+    "world.decor.changed"
+   ],
+   "subscribers": [
+    "world-view.decor"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "decor_bendera",
+    "decor_umbul_umbul",
+    "decor_gapura"
+   ],
+   "failureStates": [
+    "Render-only"
+   ],
+   "tests": [
+    "decor active 1..20 Agustus"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.MERDEKA.LOMBA",
+   "parent": "EV.HOLIDAY.MERDEKA",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Lomba 17 Agustus",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      8,
+      17
+     ]
+    ],
+    "minutes": [
+     480,
+     480
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      },
+      {
+       "field": "npc.energy",
+       "gte": 40
+      }
+     ]
+    },
+    "max": 12
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "npc.mood.add",
+     "amount": 6
+    },
+    {
+     "op": "npc.energy.add",
+     "amount": -8
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "park",
+     "factor": 2,
+     "minutes": 480
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 1.2,
+     "minutes": 480
+    }
+   ],
+   "emits": [
+    "community.lomba.started"
+   ],
+   "subscribers": [
+    "life.choose (park)",
+    "kitchen-v29.spawn",
+    "world-view.lomba props"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "mdl_panjat_pinang",
+    "prop_karung",
+    "prop_kerupuk_line"
+   ],
+   "failureStates": [
+    "Max 12 participants"
+   ],
+   "tests": [
+    "participants unique, not away/injured"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.MERDEKA.LOMBA_SPRAIN",
+   "parent": "EV.HOLIDAY.MERDEKA",
+   "category": "health",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Keseleo saat lomba",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      8,
+      17
+     ]
+    ],
+    "minutes": [
+     540,
+     900
+    ],
+    "every": 120
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.place",
+      "eq": "park"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.01,
+   "cooldown": {
+    "entity": "npc",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.injury.set",
+     "kind": "keseleo",
+     "severity": "ringan"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -5
+    }
+   ],
+   "emits": [
+    "health.injury.created"
+   ],
+   "subscribers": [
+    "life.choose (clinic)",
+    "household.beforeTick (income loss)"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "anim_npc_limp"
+   ],
+   "failureStates": [
+    "Already injured -> no-op"
+   ],
+   "tests": [
+    "injury -> clinic -> recovery chain completes with causation ids"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.NATAL.DAY",
+   "parent": "EV.HOLIDAY.NATAL",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Hari Natal",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      12,
+      25
+     ]
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.observes",
+       "has": "natal"
+      },
+      {
+       "field": "npc.rantau",
+       "eq": true
+      },
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "world.decor.set",
+     "theme": "natal",
+     "days": 3
+    },
+    {
+     "op": "npc.away.set",
+     "days": [
+      3,
+      5
+     ],
+     "reason": "mudik"
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Selamat Natal bagi yang merayakan."
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started",
+    "life.mudik.depart"
+   ],
+   "subscribers": [
+    "world-view.decor",
+    "life.minute"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "decor_christmas_star"
+   ],
+   "failureStates": [
+    "Lease unaffected by absence"
+   ],
+   "tests": [
+    "only observing rantau NPCs leave"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.TAHUNBARU.EVE",
+   "parent": "EV.HOLIDAY.TAHUNBARU",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Malam tahun baru",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      12,
+      30
+     ]
+    ],
+    "minutes": [
+     1380,
+     1380
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.tenant",
+       "eq": true
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "npc.sleep.add",
+     "amount": -10
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 1.5,
+     "minutes": 120
+    },
+    {
+     "op": "world.decor.set",
+     "theme": "tahunbaru",
+     "days": 2
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "neighborhood.minute (sleep)",
+    "neighborhood.cafe",
+    "world-view.fireworks"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "fx_fireworks",
+    "sfx_fireworks_far"
+   ],
+   "failureStates": [
+    "30-day months: last day of year is 30 Desember"
+   ],
+   "tests": [
+    "fires on day 360 of each year"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.IMLEK.DAY",
+   "parent": "EV.HOLIDAY.IMLEK",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Tahun Baru Imlek",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "imlek",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "minutes": [
+     480,
+     480
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.observes",
+       "has": "imlek"
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "world.decor.set",
+     "theme": "imlek",
+     "days": 3
+    },
+    {
+     "op": "npc.budget.add",
+     "amount": [
+      50000,
+      150000
+     ],
+     "source": "externalIncome"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 5
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "world-view.decor",
+    "household.settlement"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "decor_lampion_red"
+   ],
+   "failureStates": [
+    "Angpao is family transfer from outside the simulation (externalIncome), bounded 150k"
+   ],
+   "tests": [
+    "angpao bounded and recorded once per NPC per occurrence"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOLIDAY.NYEPI.DAY",
+   "parent": "EV.HOLIDAY.NYEPI",
+   "category": "holiday",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Hari Raya Nyepi",
+   "implementedBy": "v37",
+   "window": {
+    "holiday": {
+     "id": "nyepi",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": {
+    "field": "world.district",
+    "eq": "Bali"
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "occurrence",
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 0,
+     "minutes": 1440
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 0,
+     "minutes": 1440
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Hari Nyepi: kawasan hening, usaha tutup sehari."
+    }
+   ],
+   "emits": [
+    "calendar.holiday.started"
+   ],
+   "subscribers": [
+    "kitchen-v29.spawn",
+    "neighborhood.cafe"
+   ],
+   "uiSurface": "toast",
+   "assets": [],
+   "failureStates": [
+    "OPTIONAL: no Bali district exists yet -> never fires (expected in storm report)"
+   ],
+   "tests": [
+    "never fires outside Bali district"
+   ],
+   "optional": true
+  },
+  {
+   "id": "EV.CAMPUS.UTS",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Pekan UTS",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      4,
+      1
+     ],
+     [
+      10,
+      16
+     ]
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.role",
+       "eq": "Mahasiswa"
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 100
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.schedule.override",
+     "archetype": "belajar",
+     "days": 10
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 1.3,
+     "minutes": 14400
+    }
+   ],
+   "emits": [
+    "campus.phase.changed"
+   ],
+   "subscribers": [
+    "life.choose",
+    "neighborhood.cafe"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "prop_books_stack"
+   ],
+   "failureStates": [
+    "Non-students unaffected"
+   ],
+   "tests": [
+    "override expires after 10 days"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.UAS",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Pekan UAS",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      1,
+      1
+     ],
+     [
+      6,
+      11
+     ]
+    ],
+    "minutes": [
+     360,
+     360
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.role",
+       "eq": "Mahasiswa"
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 100
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.schedule.override",
+     "archetype": "belajar",
+     "days": 14
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 1.3,
+     "minutes": 20160
+    }
+   ],
+   "emits": [
+    "campus.phase.changed"
+   ],
+   "subscribers": [
+    "life.choose",
+    "neighborhood.cafe"
+   ],
+   "uiSurface": "toast",
+   "assets": [],
+   "failureStates": [
+    "Tahun Baru and UAS share 1 Januari; both are scheduled, caps not affected"
+   ],
+   "tests": [
+    "co-fires with tahunbaru without cap starvation"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.LATE_STUDY_NOISE",
+   "parent": "EV.CAMPUS",
+   "category": "noise",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Belajar larut malam",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1380,
+     1380
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.campusPhase",
+      "in": [
+       "uts",
+       "uas"
+      ]
+     },
+     {
+      "field": "npc.role",
+      "eq": "Mahasiswa"
+     },
+     {
+      "field": "room.rulesQuiet",
+      "eq": true
+     },
+     {
+      "field": "room.tenantPresent",
+      "eq": true
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "noise"
+      }
+     }
+    ]
+   },
+   "probability": 0.05,
+   "cooldown": {
+    "entity": "room",
+    "days": 3
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "noise"
+    },
+    {
+     "op": "npc.sleep.add",
+     "amount": -6,
+     "target": "neighbour"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "fx_desk_lamp_glow"
+   ],
+   "failureStates": [
+    "No neighbour -> incident skipped (existing rule)",
+    "Shares dedup with legacy stream noise (same kind) -> one case per room/day"
+   ],
+   "tests": [
+    "legacy noise + study noise same night -> single incident"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.WISUDA",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Wisuda kampus",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      2,
+      3
+     ],
+     [
+      8,
+      22
+     ]
+    ],
+    "minutes": [
+     480,
+     480
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.role",
+       "eq": "Mahasiswa"
+      },
+      {
+       "field": "npc.age",
+       "gte": 22
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 4
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 100
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.mood.add",
+     "amount": 10
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "warung",
+     "factor": 1.3,
+     "minutes": 1440
+    },
+    {
+     "op": "world.demand.mul",
+     "sector": "cafe",
+     "factor": 1.4,
+     "minutes": 1440
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Hari wisuda: keluarga wisudawan datang; warung dan kafe ramai."
+    }
+   ],
+   "emits": [
+    "campus.graduation"
+   ],
+   "subscribers": [
+    "kitchen-v29.spawn",
+    "neighborhood.cafe"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "prop_toga",
+    "decor_wisuda_banner"
+   ],
+   "failureStates": [
+    "Visiting families are abstract demand, NOT spawned NPCs (no duplicate NPC rule)"
+   ],
+   "tests": [
+    "no new NPC entities created"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.LIBUR_SEMESTER",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Libur semester",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      1,
+      15
+     ],
+     [
+      6,
+      26
+     ]
+    ],
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.role",
+       "eq": "Mahasiswa"
+      },
+      {
+       "field": "npc.rantau",
+       "eq": true
+      },
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 100
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.away.set",
+     "days": [
+      10,
+      21
+     ],
+     "reason": "libur_semester"
+    }
+   ],
+   "emits": [
+    "life.mudik.depart"
+   ],
+   "subscribers": [
+    "life.minute",
+    "admissions.daily",
+    "kitchen-v29.spawn"
+   ],
+   "uiSurface": "inbox",
+   "assets": [],
+   "failureStates": [
+    "Rent still due; tenant pays from budget, may move out on own budget rule"
+   ],
+   "tests": [
+    "away bounded 21 days",
+    "lease kept"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.MABA",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Mahasiswa baru datang",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      8,
+      25
+     ]
+    ],
+    "minutes": [
+     480,
+     480
+    ]
+   },
+   "preconditions": null,
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "world.demand.mul",
+     "sector": "kos",
+     "factor": 1.5,
+     "minutes": 14400
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Mahasiswa baru mencari kos. Pastikan kamar layak dan terdaftar."
+    }
+   ],
+   "emits": [
+    "campus.new_intake"
+   ],
+   "subscribers": [
+    "admissions.applications (candidate rate)"
+   ],
+   "uiSurface": "toast",
+   "assets": [],
+   "failureStates": [
+    "Raises applicant search rate only; affordability rules still apply, no instant occupancy"
+   ],
+   "tests": [
+    "applications still pass quote() eligibility"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.CAMPUS.PARENT_VISIT",
+   "parent": "EV.CAMPUS",
+   "category": "campus",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Orang tua menjenguk",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     5,
+     6
+    ],
+    "minutes": [
+     600,
+     780
+    ],
+    "every": 180
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.role",
+      "eq": "Mahasiswa"
+     },
+     {
+      "field": "npc.tenant",
+      "eq": true
+     },
+     {
+      "field": "npc.rantau",
+      "eq": false
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.02,
+   "cooldown": {
+    "entity": "npc",
+    "days": 30
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.mood.add",
+     "amount": 8
+    },
+    {
+     "op": "npc.budget.add",
+     "amount": [
+      50000,
+      150000
+     ],
+     "source": "externalIncome"
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Orang tua menjenguk anak kos dan menitipkan uang saku."
+    }
+   ],
+   "emits": [
+    "household.visit.family"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [],
+   "failureStates": [
+    "Parents are abstract household, not NPC entities",
+    "Room guest rule not required (daytime abstract visit)"
+   ],
+   "tests": [
+    "no NPC count change",
+    "money bounded and recorded as externalIncome"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.COMMUNITY.ARISAN",
+   "parent": "EV.COMMUNITY",
+   "category": "community",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Arisan bulanan",
+   "implementedBy": "v37",
+   "window": {
+    "daysOfMonth": [
+     5
+    ],
+    "minutes": [
+     960,
+     960
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.arisanMember",
+       "eq": true
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      },
+      {
+       "field": "npc.spendable",
+       "gte": 50000
+      }
+     ]
+    },
+    "max": 12
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 25
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.arisan.rotate",
+     "contribution": 50000
+    }
+   ],
+   "emits": [
+    "community.arisan.drawn"
+   ],
+   "subscribers": [
+    "household.settlement (internal transfer)",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "prop_arisan_jar"
+   ],
+   "failureStates": [
+    "Members unable to pay are skipped this month (never negative)",
+    "Fewer than 2 members -> no draw",
+    "Sum of transfers must be 0"
+   ],
+   "tests": [
+    "conservation: sum of budget deltas == 0",
+    "winner rotation deterministic, each member wins once per cycle"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.COMMUNITY.KERJA_BAKTI",
+   "parent": "EV.COMMUNITY",
+   "category": "community",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Kerja bakti warga",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     6
+    ],
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "field": "world.weather",
+    "eq": "Cerah"
+   },
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      },
+      {
+       "field": "npc.energy",
+       "gte": 40
+      }
+     ]
+    },
+    "max": 10
+   },
+   "probability": 0.35,
+   "cooldown": {
+    "entity": "world",
+    "days": 20
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.energy.add",
+     "amount": -10
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 3
+    },
+    {
+     "op": "npc.connection.add",
+     "amount": 3,
+     "target": "neighbour"
+    }
+   ],
+   "emits": [
+    "community.kerja_bakti"
+   ],
+   "subscribers": [
+    "life.social"
+   ],
+   "uiSurface": "world_marker",
+   "assets": [
+    "prop_broom",
+    "prop_wheelbarrow"
+   ],
+   "failureStates": [
+    "Rain cancels"
+   ],
+   "tests": [
+    "Minggu only",
+    "max 10 participants"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.COMMUNITY.HAJATAN",
+   "parent": "EV.COMMUNITY",
+   "category": "community",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Hajatan tetangga",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     5,
+     6
+    ],
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.spendable",
+       "gte": 100000
+      },
+      {
+       "field": "npc.injured",
+       "eq": false
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 6
+   },
+   "probability": 0.08,
+   "cooldown": {
+    "entity": "world",
+    "days": 14
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.budget.add",
+     "amount": [
+      -75000,
+      -30000
+     ],
+     "source": "externalExpense"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 4
+    },
+    {
+     "op": "npc.connection.add",
+     "amount": 2,
+     "target": "friend"
+    }
+   ],
+   "emits": [
+    "community.hajatan"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "admissions.budget"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "decor_tenda_hajatan"
+   ],
+   "failureStates": [
+    "Only NPCs with spendable >= 100k attend (budget never negative)"
+   ],
+   "tests": [
+    "externalExpense increases by amount paid",
+    "budget never < 0"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOUSEHOLD.PAYDAY.MONTHLY",
+   "parent": "EV.HOUSEHOLD.PAYDAY",
+   "category": "household",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Gajian tanggal 25",
+   "implementedBy": "v37",
+   "window": {
+    "daysOfMonth": [
+     25
+    ],
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.paySchedule",
+     "eq": "bulanan25"
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 25
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.payday.release",
+     "schedule": "bulanan25"
+    }
+   ],
+   "emits": [
+    "household.payday"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "admissions.budget",
+    "kitchen-v29.spawn (spending)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Accrued wage comes only from worked attendance (no minting)",
+    "Migration: daily pay continues until first 25th after migration"
+   ],
+   "tests": [
+    "sum released == sum accrued",
+    "no double release on reload"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V38 household economy (accrued field)"
+   ]
+  },
+  {
+   "id": "EV.HOUSEHOLD.ALLOWANCE.KIRIMAN",
+   "parent": "EV.HOUSEHOLD.ALLOWANCE",
+   "category": "household",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Kiriman bulanan dari keluarga",
+   "implementedBy": "v37",
+   "window": {
+    "daysOfMonth": [
+     1
+    ],
+    "minutes": [
+     600,
+     600
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.paySchedule",
+     "eq": "kiriman"
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 25
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.payday.release",
+     "schedule": "kiriman"
+    }
+   ],
+   "emits": [
+    "household.payday"
+   ],
+   "subscribers": [
+    "household.settlement"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Away students still receive (transfer)"
+   ],
+   "tests": [
+    "monthly total equals previous daily allowance x30"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V38 household economy"
+   ]
+  },
+  {
+   "id": "EV.HOUSEHOLD.PENSION",
+   "parent": "EV.HOUSEHOLD",
+   "category": "household",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Uang pensiun cair",
+   "implementedBy": "v37",
+   "window": {
+    "daysOfMonth": [
+     1
+    ],
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "field": "npc.paySchedule",
+     "eq": "awalBulan"
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 25
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "month",
+   "effects": [
+    {
+     "op": "npc.payday.release",
+     "schedule": "awalBulan"
+    }
+   ],
+   "emits": [
+    "household.payday"
+   ],
+   "subscribers": [
+    "household.settlement"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Same accrual guard as payday"
+   ],
+   "tests": [
+    "released once per month"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V38 household economy"
+   ]
+  },
+  {
+   "id": "EV.HOUSEHOLD.TANGGAL_TUA",
+   "parent": "EV.HOUSEHOLD",
+   "category": "household",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Tanggal tua",
+   "implementedBy": "v37",
+   "window": {
+    "daysOfMonth": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.paySchedule",
+      "eq": "bulanan25"
+     },
+     {
+      "field": "npc.spendable",
+      "lt": 60000
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.3,
+   "cooldown": {
+    "entity": "npc",
+    "days": 25
+   },
+   "globalCapPerDay": 4,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.schedule.override",
+     "archetype": "hemat",
+     "days": 5
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -3
+    }
+   ],
+   "emits": [
+    "household.budget.tight"
+   ],
+   "subscribers": [
+    "life.choose (cheaper options)",
+    "kitchen-v29.spawn (cheapest menu)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Ends at payday regardless"
+   ],
+   "tests": [
+    "hemat override reduces discretionary visits, never blocks rent payment"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HOUSEHOLD.SCHOOL_FEE",
+   "parent": "EV.HOUSEHOLD",
+   "category": "household",
+   "kind": "scheduled",
+   "scope": "world",
+   "title_id": "Biaya tahun ajaran baru",
+   "implementedBy": "v37",
+   "window": {
+    "dates": [
+     [
+      7,
+      10
+     ]
+    ],
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.dependents",
+       "gte": 1
+      },
+      {
+       "field": "npc.spendable",
+       "gte": 150000
+      }
+     ]
+    },
+    "max": 64
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "world",
+    "days": 300
+   },
+   "globalCapPerDay": 1,
+   "oncePer": "year",
+   "effects": [
+    {
+     "op": "npc.budget.add",
+     "amount": [
+      -150000,
+      -100000
+     ],
+     "source": "externalExpense"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -2
+    }
+   ],
+   "emits": [
+    "household.expense.school"
+   ],
+   "subscribers": [
+    "household.settlement",
+    "admissions.budget"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "NPCs without spendable >= 150k skipped (arrears modelled in V38)"
+   ],
+   "tests": [
+    "budget never negative"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V38 arrears for unpaid fees"
+   ]
+  },
+  {
+   "id": "EV.SOCIAL.HANGOUT",
+   "parent": "EV.SOCIAL",
+   "category": "social",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Nongkrong sore",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1080,
+     1200
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.socialInterest",
+      "gte": 45
+     },
+     {
+      "field": "npc.energy",
+      "gte": 40
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.02,
+   "cooldown": {
+    "entity": "npc",
+    "days": 3
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.invite.place",
+     "place": "park",
+     "target": "friend"
+    }
+   ],
+   "emits": [
+    "social.invitation.created"
+   ],
+   "subscribers": [
+    "life.choose (invitation)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Plan, not guaranteed arrival (existing invitation semantics)"
+   ],
+   "tests": [
+    "existing invitation not overwritten"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SOCIAL.QUARREL",
+   "parent": "EV.SOCIAL",
+   "category": "social",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Salah paham dengan teman",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1200,
+     1200
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.mood",
+      "lt": 30
+     },
+     {
+      "field": "npc.sleep",
+      "lt": 45
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.05,
+   "cooldown": {
+    "entity": "npc",
+    "days": 14
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.connection.add",
+     "amount": [
+      -8,
+      -4
+     ],
+     "target": "friend"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -3
+    }
+   ],
+   "emits": [
+    "social.connection.changed"
+   ],
+   "subscribers": [
+    "life.social",
+    "relationships.social"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Connection never < 0",
+    "No violence; verbal disagreement only"
+   ],
+   "tests": [
+    "bounded, reciprocal"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.SOCIAL.ROMANCE.MUTUAL_INTEREST",
+   "parent": "EV.SOCIAL.ROMANCE",
+   "category": "romance",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Saling tertarik",
+   "implementedBy": "existing:src/relationships.js#social",
+   "window": {
+    "minutes": [
+     420,
+     1320
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.relationshipStage",
+      "eq": "single"
+     },
+     {
+      "field": "npc.age",
+      "gte": 20
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.0003,
+   "cooldown": {
+    "entity": "npc",
+    "days": 1
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "story.inbox",
+     "text_id": "Dua warga sepakat mulai berkencan."
+    }
+   ],
+   "emits": [
+    "relationship.dating.started"
+   ],
+   "subscribers": [
+    "guests.minute (partner preferred)",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [],
+   "failureStates": [
+    "Existing rule: both open, co-located, reciprocal affinity >= 75, adult; mutual consent only",
+    "No sexual content"
+   ],
+   "tests": [
+    "wrapper parity with v14 relationships tests"
+   ],
+   "optional": false,
+   "notes": "Probability is a storm-sim stand-in for the existing deterministic hash gate plus affinity requirement."
+  },
+  {
+   "id": "EV.SOCIAL.ROMANCE.DATE_NIGHT",
+   "parent": "EV.SOCIAL.ROMANCE",
+   "category": "romance",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Janji makan malam",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     4,
+     5,
+     6
+    ],
+    "minutes": [
+     1080,
+     1080
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.relationshipStage",
+      "in": [
+       "dating",
+       "committed"
+      ]
+     },
+     {
+      "field": "npc.spendable",
+      "gte": 30000
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.1,
+   "cooldown": {
+    "entity": "npc",
+    "days": 5
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.invite.place",
+     "place": "cafe",
+     "target": "partner"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 3
+    }
+   ],
+   "emits": [
+    "social.invitation.created"
+   ],
+   "subscribers": [
+    "life.choose",
+    "neighborhood.cafe"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Cafe closed -> park",
+    "Partner busy -> plan expires"
+   ],
+   "tests": [
+    "both partners reference each other",
+    "no money moved by the event"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.GUEST.VISIT",
+   "parent": "EV.KOS.GUEST",
+   "category": "guest",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Teman berkunjung ke kos",
+   "implementedBy": "existing:src/guests.js#minute:offer",
+   "window": {
+    "minutes": [
+     480,
+     1080
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.tenant",
+      "eq": true
+     },
+     {
+      "field": "room.rulesGuests",
+      "eq": true
+     },
+     {
+      "field": "npc.socialInterest",
+      "gte": 50
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.02,
+   "cooldown": {
+    "entity": "npc",
+    "days": 1
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.guest.invite",
+     "target": "friend"
+    }
+   ],
+   "emits": [
+    "kos.guest.planned",
+    "kos.guest.arrived",
+    "kos.guest.ended"
+   ],
+   "subscribers": [
+    "life.choose (destination kos)",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "anim_npc_knock"
+   ],
+   "failureStates": [
+    "Existing: rules.guests false, injury, curfew 21:00, consent/connection < 45 cancel"
+   ],
+   "tests": [
+    "wrapper parity with guests.test"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.GUEST.CURFEW_LATE",
+   "parent": "EV.KOS.GUEST",
+   "category": "guest",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Tamu hampir melewati jam malam",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1230,
+     1230
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "room.guestVisiting",
+      "eq": true
+     },
+     {
+      "field": "room.curfew",
+      "eq": 1260
+     },
+     {
+      "field": "npc.noise",
+      "gte": 60
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "curfew"
+      }
+     }
+    ]
+   },
+   "probability": 0.25,
+   "cooldown": {
+    "entity": "room",
+    "days": 3
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "curfew"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -2
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Pengelola kos mengingatkan tamu soal jam malam."
+    }
+   ],
+   "emits": [
+    "kos.guest.curfew_warning"
+   ],
+   "subscribers": [
+    "guests.minute (visit closes at curfew)",
+    "neighborhood.caseResolve",
+    "ui.inbox"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "ui_icon_curfew"
+   ],
+   "failureStates": [
+    "Visit still ends at curfew (existing guests.js)",
+    "room.curfew is new field; default 1260 keeps legacy"
+   ],
+   "tests": [
+    "curfew incident resolves via remind"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "new incident kind curfew in neighborhood.cases"
+   ]
+  },
+  {
+   "id": "EV.KOS.GUEST.NOISE",
+   "parent": "EV.KOS.GUEST",
+   "category": "guest",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Tamu terlalu berisik",
+   "implementedBy": "existing:src/guests.js#minute:guestNoise",
+   "window": {
+    "minutes": [
+     1200,
+     1255
+    ],
+    "every": 5
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "room.guestVisiting",
+      "eq": true
+     },
+     {
+      "field": "room.rulesQuiet",
+      "eq": true
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "guestNoise"
+      }
+     }
+    ]
+   },
+   "probability": 0.05,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "guestNoise"
+    },
+    {
+     "op": "npc.sleep.add",
+     "amount": -8,
+     "target": "neighbour"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve"
+   ],
+   "uiSurface": "inbox",
+   "assets": [],
+   "failureStates": [
+    "Existing: once per visit (v.noise flag)"
+   ],
+   "tests": [
+    "wrapper parity"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.PET.MESS",
+   "parent": "EV.KOS.PET",
+   "category": "pet",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Kucing masuk kamar tetangga",
+   "implementedBy": "existing:src/neighborhood.js#minute:incident(cat)",
+   "window": {
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.hasPet",
+      "eq": true
+     },
+     {
+      "field": "room.rulesPets",
+      "eq": true
+     },
+     {
+      "field": "npc.petCare",
+      "lt": 75
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "cat"
+      }
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.clean.add",
+     "amount": -12
+    },
+    {
+     "op": "room.incident.open",
+     "kind": "cat"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve (clean +petCare)"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "anim_cat_walk"
+   ],
+   "failureStates": [
+    "Needs neighbour (existing)",
+    "Resolve clean raises petCare"
+   ],
+   "tests": [
+    "wrapper parity"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.PET.NIGHT_MEOW",
+   "parent": "EV.KOS.PET",
+   "category": "pet",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Kucing mengeong tengah malam",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     120,
+     240
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.hasPet",
+      "eq": true
+     },
+     {
+      "field": "room.rulesPets",
+      "eq": true
+     },
+     {
+      "field": "npc.petCare",
+      "lt": 70
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "petNoise"
+      }
+     }
+    ]
+   },
+   "probability": 0.03,
+   "cooldown": {
+    "entity": "room",
+    "days": 4
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "petNoise"
+    },
+    {
+     "op": "npc.sleep.add",
+     "amount": -6,
+     "target": "neighbour"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve",
+    "neighborhood.minute (sleep)"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "sfx_cat_meow",
+    "anim_cat_sit"
+   ],
+   "failureStates": [
+    "No neighbour -> skipped"
+   ],
+   "tests": [
+    "new kind petNoise resolvable by remind/clean"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "new incident kind petNoise"
+   ]
+  },
+  {
+   "id": "EV.KOS.PET.SICK",
+   "parent": "EV.KOS.PET",
+   "category": "pet",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Kucing sakit",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     480,
+     480
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.hasPet",
+      "eq": true
+     },
+     {
+      "field": "npc.petCare",
+      "lt": 60
+     },
+     {
+      "field": "npc.spendable",
+      "gte": 80000
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.01,
+   "cooldown": {
+    "entity": "npc",
+    "days": 45
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.budget.add",
+     "amount": [
+      -80000,
+      -35000
+     ],
+     "source": "externalExpense"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -6
+    }
+   ],
+   "emits": [
+    "pet.vet.visit"
+   ],
+   "subscribers": [
+    "household.settlement"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Requires spendable >= 80k (no negative budget)"
+   ],
+   "tests": [
+    "expense recorded once"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.PET.STRAY_KITTEN",
+   "parent": "EV.KOS.PET",
+   "category": "pet",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Anak kucing berteduh",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1200,
+     1200
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.hasPet",
+      "eq": false
+     },
+     {
+      "field": "room.rulesPets",
+      "eq": true
+     },
+     {
+      "field": "npc.petCare",
+      "gte": 70
+     },
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "room.tenantPresent",
+      "eq": true
+     }
+    ]
+   },
+   "probability": 0.01,
+   "cooldown": {
+    "entity": "room",
+    "days": 120
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.pet.adopt"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": 6
+    },
+    {
+     "op": "story.inbox",
+     "text_id": "Penghuni mengadopsi anak kucing yang berteduh saat hujan."
+    }
+   ],
+   "emits": [
+    "pet.adopted"
+   ],
+   "subscribers": [
+    "neighborhood.minute (pet clean decay)",
+    "admissions.quote (pet rule)"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "mdl_kitten"
+   ],
+   "failureStates": [
+    "Room rule pets=false blocks",
+    "Owner cannot later forbid pets while tenant has pet (existing roomRule guard)"
+   ],
+   "tests": [
+    "adopt only when rule allows"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.NOISE.STREAM",
+   "parent": "EV.KOS.NOISE",
+   "category": "noise",
+   "kind": "stochastic",
+   "scope": "room",
+   "title_id": "Live streaming berisik",
+   "implementedBy": "existing:src/neighborhood.js#minute:incident(noise)",
+   "window": {
+    "minutes": [
+     1320,
+     1320
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.streams",
+      "eq": true
+     },
+     {
+      "field": "npc.noise",
+      "gt": 45
+     },
+     {
+      "field": "room.rulesQuiet",
+      "eq": true
+     },
+     {
+      "not": {
+       "field": "room.openIncidentKinds",
+       "has": "noise"
+      }
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "room.incident.open",
+     "kind": "noise"
+    },
+    {
+     "op": "npc.sleep.add",
+     "amount": -12,
+     "target": "neighbour"
+    }
+   ],
+   "emits": [
+    "kos.incident.opened"
+   ],
+   "subscribers": [
+    "neighborhood.caseResolve"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "fx_phone_glow"
+   ],
+   "failureStates": [
+    "Needs neighbour"
+   ],
+   "tests": [
+    "wrapper parity"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.NOISE.COMPLAINT_ESCALATION",
+   "parent": "EV.KOS.NOISE",
+   "category": "noise",
+   "kind": "chain",
+   "causedBy": [
+    "kos.incident.opened"
+   ],
+   "scope": "room",
+   "title_id": "Keluhan belum ditangani",
+   "implementedBy": "existing:src/neighborhood.js#minute:escalate",
+   "window": {
+    "minutes": [
+     0,
+     1435
+    ],
+    "every": 60
+   },
+   "preconditions": {
+    "field": "room.overdueCase",
+    "eq": true
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "room",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.mood.add",
+     "amount": -12
+    }
+   ],
+   "emits": [
+    "kos.incident.escalated"
+   ],
+   "subscribers": [
+    "admissions.daily (mood<20 move-out)",
+    "ui.inbox"
+   ],
+   "uiSurface": "toast",
+   "assets": [],
+   "failureStates": [
+    "Existing: escalates once per case after 1440 min"
+   ],
+   "tests": [
+    "wrapper parity"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.NOISE.RENOVATION",
+   "parent": "EV.KOS.NOISE",
+   "category": "noise",
+   "kind": "stochastic",
+   "scope": "world",
+   "title_id": "Renovasi rumah sebelah",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "minutes": [
+     540,
+     540
+    ]
+   },
+   "preconditions": null,
+   "targets": {
+    "kind": "npc",
+    "where": {
+     "all": [
+      {
+       "field": "npc.tenant",
+       "eq": true
+      },
+      {
+       "field": "npc.away",
+       "eq": false
+      }
+     ]
+    },
+    "max": 8
+   },
+   "probability": 0.02,
+   "cooldown": {
+    "entity": "world",
+    "days": 21
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.mood.add",
+     "amount": -3
+    },
+    {
+     "op": "npc.sleep.add",
+     "amount": -4
+    }
+   ],
+   "emits": [
+    "kos.noise.daytime"
+   ],
+   "subscribers": [
+    "neighborhood.minute"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "sfx_hammer_far"
+   ],
+   "failureStates": [
+    "Daytime only"
+   ],
+   "tests": [
+    "tenants only"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.KOS.SLEEP.DEPRIVED",
+   "parent": "EV.KOS.SLEEP",
+   "category": "noise",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Kurang tidur",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.sleep",
+      "lt": 30
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.5,
+   "cooldown": {
+    "entity": "npc",
+    "days": 3
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.income.mul",
+     "factor": 0.85,
+     "days": 1
+    },
+    {
+     "op": "npc.energy.add",
+     "amount": -10
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -5
+    }
+   ],
+   "emits": [
+    "life.sleep.deprived"
+   ],
+   "subscribers": [
+    "household.beforeTick (income)",
+    "training.admit (fatigue)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Income modifier only reduces earned wage, never budget below 0"
+   ],
+   "tests": [
+    "noise -> sleep -> income chain recorded with causation"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HEALTH.INJURY.MOTOR",
+   "parent": "EV.HEALTH.INJURY",
+   "category": "health",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Jatuh dari motor saat hujan",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     420,
+     1260
+    ],
+    "every": 120
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.role",
+      "eq": "Pengemudi"
+     },
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.003,
+   "cooldown": {
+    "entity": "npc",
+    "days": 60
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.injury.set",
+     "kind": "luka_motor",
+     "severity": "sedang"
+    },
+    {
+     "op": "npc.mood.add",
+     "amount": -8
+    }
+   ],
+   "emits": [
+    "health.injury.created"
+   ],
+   "subscribers": [
+    "life.choose (clinic)",
+    "household.beforeTick (income x0.35)",
+    "admissions.budget"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "anim_npc_limp",
+    "ui_icon_injury"
+   ],
+   "failureStates": [
+    "Not graphic; minor fall only",
+    "No instant cure: clinic + recovery days"
+   ],
+   "tests": [
+    "injury->clinic->recovery->income-loss chain with causation ids",
+    "max 1 per NPC per 60 days"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HEALTH.INJURY.GYM",
+   "parent": "EV.HEALTH.INJURY",
+   "category": "health",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Cedera latihan",
+   "implementedBy": "existing:src/training.js#complete",
+   "window": {
+    "minutes": [
+     960,
+     1320
+    ],
+    "every": 15
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.member",
+      "eq": true
+     },
+     {
+      "field": "npc.place",
+      "eq": "gym"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.002,
+   "cooldown": {
+    "entity": "npc",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.injury.set",
+     "kind": "keseleo",
+     "severity": "ringan"
+    }
+   ],
+   "emits": [
+    "health.injury.created"
+   ],
+   "subscribers": [
+    "life.choose (clinic)"
+   ],
+   "uiSurface": "inbox",
+   "assets": [],
+   "failureStates": [
+    "Existing formula from wear/fatigue/energy/PT"
+   ],
+   "tests": [
+    "wrapper parity with v15 training"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HEALTH.CLINIC.VISIT",
+   "parent": "EV.HEALTH.CLINIC",
+   "category": "health",
+   "kind": "chain",
+   "causedBy": [
+    "health.injury.created",
+    "health.illness.created"
+   ],
+   "scope": "npc",
+   "title_id": "Berobat ke klinik",
+   "implementedBy": "existing:src/life.js#minute:hospital",
+   "window": {
+    "minutes": [
+     0,
+     1435
+    ],
+    "every": 5
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.injured",
+      "eq": true
+     },
+     {
+      "field": "npc.place",
+      "eq": "hospital"
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "npc",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "story.inbox",
+     "text_id": "Warga ditangani di klinik."
+    }
+   ],
+   "emits": [
+    "health.clinic.treated",
+    "health.recovered"
+   ],
+   "subscribers": [
+    "household.beforeTick",
+    "life.choose (rest at home)"
+   ],
+   "uiSurface": "inbox",
+   "assets": [
+    "mdl_clinic_bed"
+   ],
+   "failureStates": [
+    "Fee Rp35.000 from NPC budget; shortfall -> medicalDebt (existing)",
+    "Recovery today 360 min: V39 must extend to severity-based days"
+   ],
+   "tests": [
+    "wrapper parity; causationId = injury eventId"
+   ],
+   "optional": false,
+   "dependsOn": [
+    "V39 severity-based recovery days"
+   ]
+  },
+  {
+   "id": "EV.HEALTH.RECOVERY.INCOME_LOSS",
+   "parent": "EV.HEALTH.RECOVERY",
+   "category": "health",
+   "kind": "chain",
+   "causedBy": [
+    "health.injury.created",
+    "health.illness.created"
+   ],
+   "scope": "npc",
+   "title_id": "Penghasilan turun saat pemulihan",
+   "implementedBy": "existing:src/household.js#beforeTick",
+   "window": {
+    "minutes": [
+     1435,
+     1435
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.injured",
+      "eq": true
+     },
+     {
+      "field": "npc.role",
+      "in": [
+       "Pekerja",
+       "Pengemudi"
+      ]
+     }
+    ]
+   },
+   "probability": 1,
+   "cooldown": {
+    "entity": "npc",
+    "days": 1
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.income.mul",
+     "factor": 0.35,
+     "days": 1
+    }
+   ],
+   "emits": [
+    "household.income.reduced"
+   ],
+   "subscribers": [
+    "admissions.budget",
+    "relationships (absence)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Mahasiswa/Warga unaffected (existing)"
+   ],
+   "tests": [
+    "wrapper parity v13"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.HEALTH.FEVER_RAINY",
+   "parent": "EV.HEALTH",
+   "category": "health",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Demam musim hujan",
+   "implementedBy": "v37",
+   "window": {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "minutes": [
+     420,
+     420
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "npc.health",
+      "lt": 90
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.01,
+   "cooldown": {
+    "entity": "npc",
+    "days": 45
+   },
+   "globalCapPerDay": 1,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.injury.set",
+     "kind": "demam",
+     "severity": "ringan"
+    },
+    {
+     "op": "npc.health.add",
+     "amount": -15
+    }
+   ],
+   "emits": [
+    "health.illness.created"
+   ],
+   "subscribers": [
+    "life.choose (clinic)",
+    "household.beforeTick"
+   ],
+   "uiSurface": "toast",
+   "assets": [
+    "ui_icon_fever"
+   ],
+   "failureStates": [
+    "Mild, non-graphic; clinic visit required for recovery"
+   ],
+   "tests": [
+    "cooldown 45 days"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.WORK.OVERTIME",
+   "parent": "EV.WORK",
+   "category": "work",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Lembur kantor",
+   "implementedBy": "v37",
+   "window": {
+    "weekdays": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "minutes": [
+     960,
+     960
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.role",
+      "eq": "Pekerja"
+     },
+     {
+      "field": "npc.energy",
+      "gte": 40
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.04,
+   "cooldown": {
+    "entity": "npc",
+    "days": 7
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.income.mul",
+     "factor": 1.15,
+     "days": 1
+    },
+    {
+     "op": "npc.energy.add",
+     "amount": -15
+    },
+    {
+     "op": "npc.schedule.override",
+     "archetype": "lembur",
+     "days": 1
+    }
+   ],
+   "emits": [
+    "work.overtime"
+   ],
+   "subscribers": [
+    "household.beforeTick",
+    "life.choose"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Raises wage via attendance multiplier, not direct cash"
+   ],
+   "tests": [
+    "income x1.15 once"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.WORK.RAIN_SURGE",
+   "parent": "EV.WORK",
+   "category": "work",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Order ojek ramai saat hujan",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     1020,
+     1020
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.role",
+      "eq": "Pengemudi"
+     },
+     {
+      "field": "world.weather",
+      "eq": "Hujan"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.2,
+   "cooldown": {
+    "entity": "npc",
+    "days": 3
+   },
+   "globalCapPerDay": 3,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.income.mul",
+     "factor": 1.1,
+     "days": 1
+    },
+    {
+     "op": "npc.energy.add",
+     "amount": -10
+    }
+   ],
+   "emits": [
+    "work.surge"
+   ],
+   "subscribers": [
+    "household.beforeTick (offsets existing rain x0.8)"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Net rain factor 0.8*1.1=0.88 stays below dry day"
+   ],
+   "tests": [
+    "net driver income on rain day still < dry day"
+   ],
+   "optional": false
+  },
+  {
+   "id": "EV.WORK.SHIFT_SWAP",
+   "parent": "EV.WORK",
+   "category": "work",
+   "kind": "stochastic",
+   "scope": "npc",
+   "title_id": "Tukar sif kerja",
+   "implementedBy": "v37",
+   "window": {
+    "minutes": [
+     600,
+     600
+    ]
+   },
+   "preconditions": {
+    "all": [
+     {
+      "field": "npc.archetype",
+      "eq": "pekerja_shift"
+     },
+     {
+      "field": "npc.injured",
+      "eq": false
+     },
+     {
+      "field": "npc.away",
+      "eq": false
+     }
+    ]
+   },
+   "probability": 0.03,
+   "cooldown": {
+    "entity": "npc",
+    "days": 14
+   },
+   "globalCapPerDay": 2,
+   "oncePer": null,
+   "effects": [
+    {
+     "op": "npc.sleep.add",
+     "amount": -8
+    },
+    {
+     "op": "npc.connection.add",
+     "amount": 2,
+     "target": "friend"
+    }
+   ],
+   "emits": [
+    "work.shift.swapped"
+   ],
+   "subscribers": [
+    "life.choose"
+   ],
+   "uiSurface": "none",
+   "assets": [],
+   "failureStates": [
+    "Only shift archetype"
+   ],
+   "tests": [
+    "archetype gate"
+   ],
+   "optional": false
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+  "tool": "tools/validate_events.cjs",
+  "contract": "V37.D1",
+  "node": "v24.14.1",
+  "counts": {
+    "events": 66,
+    "groups": 35,
+    "origins": 7,
+    "scheduled": 25,
+    "stochastic": 38,
+    "wrappersOfExisting": 11,
+    "byCategory": {
+      "season": 7,
+      "utility": 1,
+      "market": 3,
+      "holiday": 16,
+      "campus": 6,
+      "community": 3,
+      "household": 5,
+      "social": 2,
+      "romance": 2,
+      "guest": 3,
+      "pet": 4,
+      "noise": 5,
+      "health": 6,
+      "work": 3
+    }
+  },
+  "schema": {
+    "errors": [],
+    "warnings": []
+  },
+  "originBalance": {
+    "scores": {
+      "ORIGIN.RANTAU_MAHASISWA": 57.1,
+      "ORIGIN.PENSIUNAN": 59.7,
+      "ORIGIN.MANTAN_KARYAWAN_PHK": 59.2,
+      "ORIGIN.IBU_RUMAH_TANGGA": 57.5,
+      "ORIGIN.LULUSAN_SMK_TATA_BOGA": 57,
+      "ORIGIN.PENGEMUDI_OJEK": 59.3,
+      "ORIGIN.PULANG_KAMPUNG": 59.8
+    },
+    "mean": 58.51,
+    "legacyOriginsFound": 8
+  },
+  "allowlists": {
+    "dslOps": {
+      "int": [
+        "eq",
+        "ne",
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "in"
+      ],
+      "enum": [
+        "eq",
+        "ne",
+        "in"
+      ],
+      "bool": [
+        "eq",
+        "ne"
+      ],
+      "tags": [
+        "has"
+      ]
+    },
+    "dslLimits": {
+      "maxDepth": 4,
+      "maxNodes": 24
+    },
+    "fields": {
+      "exists": 37,
+      "derived": 16,
+      "new": [
+        "world.powerOut <- s.lifeEvents.power.until > now",
+        "world.waterOut <- s.lifeEvents.water.until > now",
+        "npc.away <- n.away !== null",
+        "npc.rantau <- n.life.rantau",
+        "npc.observes <- n.life.observances",
+        "npc.paySchedule <- n.household.paySchedule",
+        "npc.archetype <- n.schedule.archetype",
+        "npc.arisanMember <- n.household.arisan",
+        "room.curfew <- r.rules.curfew (default 1260 = guests.js hard-coded 21:00)"
+      ]
+    },
+    "effectOps": [
+      "npc.budget.add",
+      "npc.budget.addIncomeDays",
+      "npc.income.mul",
+      "npc.mood.add",
+      "npc.sleep.add",
+      "npc.energy.add",
+      "npc.hunger.add",
+      "npc.health.add",
+      "npc.injury.set",
+      "npc.away.set",
+      "npc.connection.add",
+      "npc.invite.place",
+      "npc.guest.invite",
+      "npc.schedule.override",
+      "npc.pet.adopt",
+      "npc.arisan.rotate",
+      "npc.payday.release",
+      "npc.memory.add",
+      "room.clean.add",
+      "room.condition.add",
+      "room.incident.open",
+      "world.demand.mul",
+      "world.price.mul",
+      "world.power.outage",
+      "world.water.outage",
+      "world.decor.set",
+      "story.inbox"
+    ]
+  },
+  "storm": {
+    "seeds": 20,
+    "days": 365,
+    "npcs": 24,
+    "rooms": 8,
+    "perSeed": [
+      {
+        "seed": 1,
+        "fired": 4214,
+        "digest": "af3adccb"
+      },
+      {
+        "seed": 2,
+        "fired": 4934,
+        "digest": "f0631030"
+      },
+      {
+        "seed": 3,
+        "fired": 4484,
+        "digest": "35871fb8"
+      },
+      {
+        "seed": 4,
+        "fired": 3807,
+        "digest": "bdf9a505"
+      },
+      {
+        "seed": 5,
+        "fired": 3239,
+        "digest": "9778ef79"
+      },
+      {
+        "seed": 6,
+        "fired": 5337,
+        "digest": "a89c3a77"
+      },
+      {
+        "seed": 7,
+        "fired": 3718,
+        "digest": "ab50c456"
+      },
+      {
+        "seed": 8,
+        "fired": 4642,
+        "digest": "c777c193"
+      },
+      {
+        "seed": 9,
+        "fired": 4241,
+        "digest": "565f7f2c"
+      },
+      {
+        "seed": 10,
+        "fired": 4905,
+        "digest": "96d3262c"
+      },
+      {
+        "seed": 11,
+        "fired": 4809,
+        "digest": "86a2795e"
+      },
+      {
+        "seed": 12,
+        "fired": 4544,
+        "digest": "636aa9cb"
+      },
+      {
+        "seed": 13,
+        "fired": 3554,
+        "digest": "85985fd8"
+      },
+      {
+        "seed": 14,
+        "fired": 4263,
+        "digest": "654edeea"
+      },
+      {
+        "seed": 15,
+        "fired": 4439,
+        "digest": "77fc6b7"
+      },
+      {
+        "seed": 16,
+        "fired": 4667,
+        "digest": "d534a799"
+      },
+      {
+        "seed": 17,
+        "fired": 4025,
+        "digest": "4acb6ce5"
+      },
+      {
+        "seed": 18,
+        "fired": 4294,
+        "digest": "7147d514"
+      },
+      {
+        "seed": 19,
+        "fired": 4634,
+        "digest": "9c42773c"
+      },
+      {
+        "seed": 20,
+        "fired": 3019,
+        "digest": "c0a072c1"
+      }
+    ],
+    "categoryMaxPerDay": {
+      "season": 2,
+      "utility": 1,
+      "market": 2,
+      "holiday": 3,
+      "campus": 1,
+      "community": 2,
+      "household": 4,
+      "social": 4,
+      "romance": 2,
+      "guest": 2,
+      "pet": 2,
+      "noise": 4,
+      "health": 2,
+      "work": 3
+    },
+    "npcMaxPerDay": 2,
+    "roomMaxPerDay": 2,
+    "totalMaxPerDay": 12,
+    "scheduledMaxPerDay": 5,
+    "chainMaxPerDay": 11,
+    "legacy": {
+      "categoryMaxPerDay": {
+        "season": 8,
+        "utility": 0,
+        "market": 0,
+        "holiday": 0,
+        "campus": 0,
+        "community": 0,
+        "household": 0,
+        "social": 0,
+        "romance": 3,
+        "guest": 6,
+        "pet": 2,
+        "noise": 3,
+        "health": 3,
+        "work": 0
+      },
+      "npcMaxPerDay": 5,
+      "roomMaxPerDay": 4,
+      "totalMaxPerDay": 16
+    },
+    "combined": {
+      "categoryMaxPerDay": {
+        "season": 10,
+        "utility": 1,
+        "market": 2,
+        "holiday": 3,
+        "campus": 1,
+        "community": 2,
+        "household": 4,
+        "social": 4,
+        "romance": 3,
+        "guest": 6,
+        "pet": 3,
+        "noise": 7,
+        "health": 3,
+        "work": 3
+      },
+      "npcMaxPerDay": 6,
+      "roomMaxPerDay": 4,
+      "totalMaxPerDay": 19
+    },
+    "risks": [
+      "combined (v37+legacy) season 10/day > cap 2",
+      "combined (v37+legacy) romance 3/day > cap 2",
+      "combined (v37+legacy) guest 6/day > cap 3",
+      "combined (v37+legacy) noise 7/day > cap 4",
+      "combined (v37+legacy) npcMaxPerDay 6 > cap 2",
+      "combined (v37+legacy) roomMaxPerDay 4 > cap 2",
+      "combined (v37+legacy) totalMaxPerDay 19 > cap 14"
+    ],
+    "batchTouchesPerNpcMaxPerDay": 3,
+    "fired": {
+      "EV.HOUSEHOLD.PENSION": 247,
+      "EV.HOUSEHOLD.ALLOWANCE.KIRIMAN": 273,
+      "EV.KOS.GUEST.VISIT": 5744,
+      "EV.SEASON.DRY.HEAT": 12373,
+      "EV.KOS.NOISE.STREAM": 5738,
+      "EV.KOS.NOISE.COMPLAINT_ESCALATION": 16888,
+      "EV.SOCIAL.ROMANCE.MUTUAL_INTEREST": 819,
+      "EV.SOCIAL.HANGOUT": 6693,
+      "EV.KOS.GUEST.NOISE": 2185,
+      "EV.SEASON.RAIN.STUCK_COMMUTE": 2827,
+      "EV.COMMUNITY.ARISAN": 272,
+      "EV.WORK.RAIN_SURGE": 2042,
+      "EV.SEASON.DRY.WATER_SHORTAGE": 64,
+      "EV.KOS.SLEEP.DEPRIVED": 14132,
+      "EV.HOUSEHOLD.SCHOOL_FEE": 20,
+      "EV.SOCIAL.QUARREL": 1842,
+      "EV.COMMUNITY.HAJATAN": 147,
+      "EV.WORK.SHIFT_SWAP": 429,
+      "EV.UTILITY.POWER.OUTAGE": 393,
+      "EV.SEASON.RAIN.ROOF_LEAK": 4072,
+      "EV.MARKET.PASAR_MALAM": 388,
+      "EV.HOUSEHOLD.TANGGAL_TUA": 255,
+      "EV.KOS.NOISE.RENOVATION": 92,
+      "EV.WORK.OVERTIME": 980,
+      "EV.HOUSEHOLD.PAYDAY.MONTHLY": 252,
+      "EV.SOCIAL.ROMANCE.DATE_NIGHT": 395,
+      "EV.HEALTH.INJURY.GYM": 502,
+      "EV.HEALTH.CLINIC.VISIT": 1057,
+      "EV.HOLIDAY.MERDEKA.DECOR": 21,
+      "EV.COMMUNITY.KERJA_BAKTI": 185,
+      "EV.HOLIDAY.MERDEKA.LOMBA": 21,
+      "EV.HEALTH.RECOVERY.INCOME_LOSS": 1689,
+      "EV.CAMPUS.WISUDA": 42,
+      "EV.CAMPUS.MABA": 21,
+      "EV.KOS.GUEST.CURFEW_LATE": 365,
+      "EV.HEALTH.INJURY.MOTOR": 207,
+      "EV.SEASON.TRANSITION.FLU": 181,
+      "EV.CAMPUS.UTS": 42,
+      "EV.CAMPUS.LATE_STUDY_NOISE": 37,
+      "EV.SEASON.RAIN.ONSET": 21,
+      "EV.SEASON.RAIN.FLOOD": 72,
+      "EV.HEALTH.FEVER_RAINY": 167,
+      "EV.KOS.PET.STRAY_KITTEN": 14,
+      "EV.KOS.PET.MESS": 3313,
+      "EV.MARKET.PRICE.CHILI_SPIKE": 75,
+      "EV.HOLIDAY.NATAL.DAY": 21,
+      "EV.HOLIDAY.TAHUNBARU.EVE": 21,
+      "EV.CAMPUS.UAS": 42,
+      "EV.CAMPUS.LIBUR_SEMESTER": 42,
+      "EV.HOLIDAY.IMLEK.DAY": 21,
+      "EV.HOLIDAY.RAMADAN.START": 21,
+      "EV.HOLIDAY.RAMADAN.SAHUR": 630,
+      "EV.HOLIDAY.RAMADAN.TAKJIL": 630,
+      "EV.HOLIDAY.RAMADAN.BUKBER": 209,
+      "EV.MARKET.PRICE.EGG_LEBARAN": 19,
+      "EV.HOLIDAY.LEBARAN.THR": 21,
+      "EV.HOLIDAY.LEBARAN.THR_DRIVER": 21,
+      "EV.HOLIDAY.LEBARAN.MUDIK": 21,
+      "EV.HOLIDAY.LEBARAN.DAY": 21,
+      "EV.HOLIDAY.LEBARAN.OPEN_HOUSE": 137,
+      "EV.HOLIDAY.IDULADHA.QURBAN": 21,
+      "EV.KOS.PET.NIGHT_MEOW": 347,
+      "EV.KOS.PET.SICK": 119,
+      "EV.CAMPUS.PARENT_VISIT": 25
+    },
+    "suppressed": {
+      "cooldown": 249153,
+      "oncePer": 0,
+      "eventCap": 2749,
+      "categoryCap": 297,
+      "totalCap": 221,
+      "npcCap": 876,
+      "roomCap": 0
+    },
+    "chains": {
+      "injuries": 1057,
+      "clinic": 1057,
+      "recovered": 1055,
+      "incomeLossDays": 1470,
+      "mudikDepart": 159,
+      "awayDepartAll": 308,
+      "awayReturnAll": 234
+    },
+    "duplicateEventIds": 0,
+    "arisanImbalance": 0,
+    "paydayImbalance": 0,
+    "violations": [],
+    "determinism": {
+      "seed1Replay": true,
+      "distinctDigests": 20
+    },
+    "firedPerSeed": {
+      "min": 3019,
+      "median": 4439,
+      "max": 5337
+    },
+    "neverFired": [
+      "EV.HOLIDAY.MERDEKA.LOMBA_SPRAIN",
+      "EV.HOLIDAY.NYEPI.DAY"
+    ],
+    "caps": {
+      "totalPerDay": 14,
+      "perNpcPerDay": 2,
+      "perRoomPerDay": 2,
+      "categoryCapsPerDay": {
+        "season": 2,
+        "utility": 1,
+        "market": 2,
+        "holiday": 3,
+        "campus": 3,
+        "community": 2,
+        "household": 6,
+        "social": 4,
+        "romance": 2,
+        "guest": 3,
+        "pet": 3,
+        "noise": 4,
+        "health": 3,
+        "work": 3
+      }
+    }
+  },
+  "pass": true
+}
