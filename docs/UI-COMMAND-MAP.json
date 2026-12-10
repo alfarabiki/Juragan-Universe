@@ -1,0 +1,3739 @@
+{
+ "schema": 1,
+ "task": "V30.4",
+ "entry": "src/kitchen-v29.js",
+ "fixtures": "fresh=create(Adi,42); open=fresh with all sectors+cafe open, xp 120, room 1 owned, +Rp5jt initial cash",
+ "probeParams": {
+  "junk": {
+   "id": -1,
+   "room": -1,
+   "slot": -1,
+   "item": "zz",
+   "recipe": "zz",
+   "key": "zz",
+   "kind": "zz",
+   "sector": "zz",
+   "supplier": "zz",
+   "job": "zz",
+   "sku": "zz",
+   "receipt": "zz",
+   "choice": "zz",
+   "qty": -1,
+   "price": -1,
+   "cost": -1,
+   "value": "zz",
+   "x": -1,
+   "y": -1,
+   "credit": "zz"
+  },
+  "adversarial": {
+   "id": 1e+308,
+   "room": 1e+308,
+   "slot": 1e+308,
+   "item": "constructor",
+   "recipe": "constructor",
+   "key": "constructor",
+   "kind": "constructor",
+   "sector": "constructor",
+   "supplier": "constructor",
+   "job": "constructor",
+   "sku": "constructor",
+   "receipt": "constructor",
+   "choice": "constructor",
+   "qty": 1e+308,
+   "price": 1e+308,
+   "cost": 1e+308,
+   "value": "constructor",
+   "x": 1e+308,
+   "y": 1e+308,
+   "credit": "constructor"
+  }
+ },
+ "summary": {
+  "emitters": [
+   "src/ui.js"
+  ],
+  "emittedCount": 70,
+  "uiLocalCount": 20,
+  "engineDispatchedCount": 50,
+  "handledStaticCount": 50,
+  "unknownActionMsg": "Aksi tidak dikenal",
+  "deadButtons": [],
+  "unreachable": [],
+  "throwing": [],
+  "badShape": [],
+  "acceptsInvalidParams": [],
+  "mutatesMoneyOnFailure": [],
+  "mutatesStateOnFailure": [],
+  "adversarialThrows": [
+   "fixtureSell",
+   "job"
+  ],
+  "adversarialAccepted": [
+   "cafeMenuToggle"
+  ],
+  "adversarialMutatesMoney": [],
+  "adversarialPollutesGlobal": [
+   "cafeMenuToggle"
+  ],
+  "deadPanels": []
+ },
+ "commands": [
+  {
+   "type": "application",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Pendaftaran tidak tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pendaftaran tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "buy",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Jumlah tidak valid"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Jumlah tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "buyDishes",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Empat piring ditambahkan"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Empat piring ditambahkan"
+     }
+    }
+   }
+  },
+  {
+   "type": "cafeBuild",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Syarat kafe belum terpenuhi"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Syarat kafe belum terpenuhi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "cafeMenuPrice",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/sector-v19.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Menu belum tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "cafeMenuPriceUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "cafeMenuStock",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/sector-v19.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Menu belum tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Stok atau kas tidak cukup",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "cafeMenuToggle",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/sector-v19.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Menu belum tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": true,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": true,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu belum tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Menu diperbarui",
+      "pollutesGlobal": [
+       "Object.enabled"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "type": "cafePrice",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Harga tidak valid"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "cafePriceUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "cafeStock",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kafe belum buka atau uang kurang"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kafe belum buka atau uang kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kafe belum buka atau uang kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kafe belum buka atau uang kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Bahan kafe ditambah"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Bahan kafe ditambah"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Bahan kafe ditambah"
+     }
+    }
+   }
+  },
+  {
+   "type": "cancelPlacement",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "caseResolve",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kos belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kos belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kos belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kos belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Kamar tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kamar tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kamar tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "clean",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Warung bersih"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Warung bersih"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Warung bersih"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Warung bersih"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Warung bersih"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Warung bersih"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Warung bersih"
+     }
+    }
+   }
+  },
+  {
+   "type": "cloudGuest",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "cloudPull",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "cloudPush",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "collect",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Belum bisa ditagih"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Belum bisa ditagih",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "cook",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Pesanan tidak tersedia"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan tidak tersedia",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "exportSave",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "fixtureMove",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v29.js",
+    "src/universe.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "fixtureMoveUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "fixturePlace",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/universe.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "fixtureSell",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/universe.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Barang tidak ditemukan"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": true,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "threw": "list?.find is not a function"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Barang tidak ditemukan",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "threw": "list?.find is not a function"
+     }
+    }
+   }
+  },
+  {
+   "type": "fixtureUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "floorBuild",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/property-v16.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kos belum siap, proyek berjalan, batas tercapai, atau kas kurang"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kos belum siap, proyek berjalan, batas tercapai, atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kos belum siap, proyek berjalan, batas tercapai, atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kos belum siap, proyek berjalan, batas tercapai, atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Konstruksi dimulai"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Konstruksi dimulai"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Konstruksi dimulai"
+     }
+    }
+   }
+  },
+  {
+   "type": "floorSkip",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/property-v16.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Penawaran berubah atau diamond kurang"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Penawaran berubah atau diamond kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "floorSkipUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "gymConfig",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Tarif tidak valid"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tarif tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "gymConfigUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "gymEquipment",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/training.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Alat tidak dapat ditambah"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Alat tidak dapat ditambah",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "hire",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Pegawai siap membantu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Pegawai siap membantu"
+     }
+    }
+   }
+  },
+  {
+   "type": "importSave",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "job",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/universe.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Proyek tidak dikenal"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": true,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "threw": "Uang belum cukup"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Proyek tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "threw": "Uang belum cukup"
+     }
+    }
+   }
+  },
+  {
+   "type": "kitchenCancel",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v23.js",
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Pesanan sudah selesai"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Pesanan sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "kitchenExpand",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v23.js",
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Kompor dan panci baru siap digunakan"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Kompor dan panci baru siap digunakan"
+     }
+    }
+   }
+  },
+  {
+   "type": "menuToggle",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Menu tidak dikenal"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Menu tidak dikenal",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "payBills",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Belum bisa membayar"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Belum bisa membayar",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "policy",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Rekrut pegawai dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Rekrut pegawai dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "price",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Harga tidak valid"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Harga tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "priceUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "ptHire",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Tidak dapat merekrut"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Tidak dapat merekrut",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tidak dapat merekrut",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tidak dapat merekrut",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "PT siap bekerja"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "PT siap bekerja"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "PT siap bekerja"
+     }
+    }
+   }
+  },
+  {
+   "type": "purchase",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Hanya transaksi simulasi"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Hanya transaksi simulasi",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "purchaseUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "quote",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "reset",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": true
+  },
+  {
+   "type": "rest",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Pegawai beristirahat (demo)"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Pegawai beristirahat (demo)"
+     }
+    }
+   }
+  },
+  {
+   "type": "retailStock",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomBuy",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kamar tidak tersedia atau kas kurang"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kamar tidak tersedia atau kas kurang",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomClean",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomList",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kamar perlu kasur layak dan kondisi baik"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kamar perlu kasur layak dan kondisi baik",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomMove",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomMoveUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "roomPlace",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomPlaceUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "roomRate",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js",
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Tarif bulanan Rp100 rb–Rp3 jt"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tarif bulanan Rp100 rb–Rp3 jt",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomRateUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "roomRepair",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomRule",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "roomSell",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Beli kamar dahulu"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Beli kamar dahulu",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "serve",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Masakan belum siap"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Masakan belum siap",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "serviceCare",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "serviceExpand",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/neighborhood.js",
+    "src/property-v16.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "servicePrice",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/admissions.js",
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Usaha belum buka"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Usaha belum buka",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "servicePriceUI",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [],
+   "uiLocal": true,
+   "paramless": false
+  },
+  {
+   "type": "skip",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js",
+    "src/neighborhood.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Proyek sudah selesai"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Proyek sudah selesai",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "stationRepair",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Kompor sedang dipakai, diservis atau masih prima"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Kompor sedang dipakai, diservis atau masih prima",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "supplier",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": false,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Supplier tidak valid"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Supplier tidak valid",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  },
+  {
+   "type": "toggle",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/engine.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": true,
+    "msg": "Warung tutup"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": true,
+      "msg": "Warung tutup"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Warung tutup"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Warung tutup"
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": true,
+      "msg": "Warung tutup"
+     },
+     "junk": {
+      "ok": true,
+      "msg": "Warung tutup"
+     },
+     "adversarial": {
+      "ok": true,
+      "msg": "Warung tutup"
+     }
+    }
+   }
+  },
+  {
+   "type": "washDishes",
+   "emittedIn": [
+    "src/ui.js"
+   ],
+   "handledIn": [
+    "src/kitchen-v29.js"
+   ],
+   "uiLocal": false,
+   "paramless": true,
+   "invalidParamResult": {
+    "ok": false,
+    "msg": "Tidak ada piring kotor"
+   },
+   "engineHandles": true,
+   "throws": false,
+   "badShape": false,
+   "acceptsInvalidParams": false,
+   "mutatesOnFailure": false,
+   "mutatesStateOnFailure": false,
+   "adversarialThrows": false,
+   "adversarialAccepted": false,
+   "adversarialMutatesMoney": false,
+   "adversarialPollutesGlobal": false,
+   "probes": {
+    "fresh": {
+     "missing": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    },
+    "open": {
+     "missing": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "junk": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     },
+     "adversarial": {
+      "ok": false,
+      "msg": "Tidak ada piring kotor",
+      "mutatesMoney": false,
+      "mutatesState": false
+     }
+    }
+   }
+  }
+ ],
+ "panels": [
+  {
+   "panel": "account",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "applications",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "build",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "business",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "cafe",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "diamond",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "district-market",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "finance",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "gym",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "gymplans",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "inbox",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "jobs",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "market",
+   "linkedIn": [
+    "index.html",
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "mission",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "owner",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "people",
+   "linkedIn": [
+    "index.html"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "property",
+   "linkedIn": [
+    "index.html",
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "rooms",
+   "linkedIn": [
+    "src/ui.js"
+   ],
+   "renders": true
+  },
+  {
+   "panel": "warung",
+   "linkedIn": [
+    "index.html",
+    "src/ui.js"
+   ],
+   "renders": true
+  }
+ ],
+ "smallTouchTargets": [
+  {
+   "selector": "button",
+   "px": 42
+  },
+  {
+   "selector": ".camera button",
+   "px": 34
+  },
+  {
+   "selector": ".row button",
+   "px": 40
+  },
+  {
+   "selector": "nav button",
+   "px": 42
+  },
+  {
+   "selector": "nav button",
+   "px": 39
+  },
+  {
+   "selector": ".maplabel",
+   "px": 32
+  },
+  {
+   "selector": ".roomgrid .roomspot",
+   "px": 40
+  },
+  {
+   "selector": ".maplabel",
+   "px": 28
+  },
+  {
+   "selector": ".left button,.right button",
+   "px": 42
+  },
+  {
+   "selector": "nav button",
+   "px": 40
+  },
+  {
+   "selector": "#panel .row button",
+   "px": 42
+  },
+  {
+   "selector": ".station button",
+   "px": 32
+  },
+  {
+   "selector": ".warung-grid button",
+   "px": 42
+  },
+  {
+   "selector": ".warung-controls .order-actions button",
+   "px": 38
+  },
+  {
+   "selector": ".warung-controls .row button",
+   "px": 36
+  },
+  {
+   "selector": ".warung-scene .actions button",
+   "px": 40
+  },
+  {
+   "selector": ".next-service button",
+   "px": 38
+  },
+  {
+   "selector": ".view-modes button",
+   "px": 32
+  },
+  {
+   "selector": ".view-modes button",
+   "px": 38
+  }
+ ]
+}
