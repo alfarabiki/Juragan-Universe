@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated_utc": "2026-12-10T08:45:37.257Z",
+  "updated_utc": "2026-12-10T08:53:07.922Z",
   "baseline_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
   "baseline_tag": "v29-baseline",
-  "head": "fbc1dcd",
+  "head": "ea9a16b",
   "remote": "origin https://github.com/alfarabiki/Juragan-Universe.git (owner-authorized push 2026-12-10)",
   "last_verified_sprint": "V29",
   "current_sprint": "V30",
@@ -208,7 +208,7 @@
     {
       "id": "V37.D1",
       "title": "Life-event design + data contracts + storm validator",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "dependencies": [],
       "owner": "game-design-research",
       "files": [
@@ -217,7 +217,7 @@
         "tools/validate_events.cjs"
       ],
       "tests": [],
-      "evidence": ""
+      "evidence": "reports/sprints/V37/design/RUN-LOG.txt"
     },
     {
       "id": "V30.6",
@@ -434,6 +434,14 @@
       "files": [],
       "tests": [],
       "evidence": ""
+    },
+    {
+      "id": "V34.1",
+      "title": "V34.1",
+      "dependencies": [],
+      "owner": "agent",
+      "status": "PASS",
+      "evidence": "reports/sprints/V34/raw/commands.log"
     }
   ],
   "gates": {
@@ -517,5 +525,6 @@
       "desc": "HUD overlaps: Warung panel covers district card/side buttons at small viewports (7 findings)",
       "sprint": "V34"
     }
-  ]
+  ],
+  "entrypoint": "src/kitchen-v34.js"
 }
