@@ -1,0 +1,16 @@
+V37.D1 run log
+UTC: 2026-12-10T08:51:24Z
+base SHA: 93401a11096b7d8ea990af8515f135168ff0395f
+node: v24.14.1 (handoff baseline recorded v22.16.0)
+platform: win32, Git Bash
+
+1. npm test (baseline, before changes) -> 103/103 pass, exit 0
+2. node tools/validate_events.cjs --seeds 2 (first iteration) -> exit 1, schema errors: 10 missing parent group nodes, 4 implementedBy rejected by hook regex (parentheses). Output not kept as file. Fixed by adding groups and allowing () in hook names.
+3. node tools/validate_events.cjs --seeds 2 -> exit 1, cap violations (sim lacked legacy incident dedup; chain consequences counted as random events) -> validate-events-iter1-FAIL-2seeds.json
+4. node tools/validate_events.cjs --seeds 3 -> exit 1, remaining overruns only from existing:* legacy wrappers -> validate-events-iter2-FAIL-3seeds.json
+   Change: report split into V37-originated (enforced, hard fail) vs legacy/combined (reported under storm.risks). See docs/DESIGN-V37-LIFE-EVENTS.md section 9 (F5).
+5. node tools/validate_events.cjs (20 seeds x 365 days) -> exit 0, pass=true, violations=0, risks=7 -> validate-events.json
+6. node --test tests/v37-event-defs.test.cjs -> 5/5 pass, exit 0 -> v37-event-defs-test.log
+7. npm test -> 108/108 pass (103 legacy + 5 new), exit 0 -> npm-test.log
+
+Not run (out of scope for D1, no src change): soak scripts, browser suites, build_inline, validate_registry.

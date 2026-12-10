@@ -1,0 +1,287 @@
+{
+  "tool": "tools/validate_events.cjs",
+  "contract": "V37.D1",
+  "node": "v24.14.1",
+  "counts": {
+    "events": 66,
+    "groups": 35,
+    "origins": 7,
+    "scheduled": 25,
+    "stochastic": 41,
+    "wrappersOfExisting": 11,
+    "byCategory": {
+      "season": 7,
+      "utility": 1,
+      "market": 3,
+      "holiday": 16,
+      "campus": 6,
+      "community": 3,
+      "household": 5,
+      "social": 2,
+      "romance": 2,
+      "guest": 3,
+      "pet": 4,
+      "noise": 5,
+      "health": 6,
+      "work": 3
+    }
+  },
+  "schema": {
+    "errors": [],
+    "warnings": []
+  },
+  "originBalance": {
+    "scores": {
+      "ORIGIN.RANTAU_MAHASISWA": 57.1,
+      "ORIGIN.PENSIUNAN": 59.7,
+      "ORIGIN.MANTAN_KARYAWAN_PHK": 59.2,
+      "ORIGIN.IBU_RUMAH_TANGGA": 57.5,
+      "ORIGIN.LULUSAN_SMK_TATA_BOGA": 57,
+      "ORIGIN.PENGEMUDI_OJEK": 59.3,
+      "ORIGIN.PULANG_KAMPUNG": 59.8
+    },
+    "mean": 58.51,
+    "legacyOriginsFound": 8
+  },
+  "allowlists": {
+    "dslOps": {
+      "int": [
+        "eq",
+        "ne",
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "in"
+      ],
+      "enum": [
+        "eq",
+        "ne",
+        "in"
+      ],
+      "bool": [
+        "eq",
+        "ne"
+      ],
+      "tags": [
+        "has"
+      ]
+    },
+    "dslLimits": {
+      "maxDepth": 4,
+      "maxNodes": 24
+    },
+    "fields": {
+      "exists": 37,
+      "derived": 14,
+      "new": [
+        "world.powerOut <- s.lifeEvents.power.until > now",
+        "world.waterOut <- s.lifeEvents.water.until > now",
+        "npc.away <- n.away !== null",
+        "npc.rantau <- n.life.rantau",
+        "npc.observes <- n.life.observances",
+        "npc.paySchedule <- n.household.paySchedule",
+        "npc.archetype <- n.schedule.archetype",
+        "npc.arisanMember <- n.household.arisan",
+        "room.curfew <- r.rules.curfew (default 1260 = guests.js hard-coded 21:00)"
+      ]
+    },
+    "effectOps": [
+      "npc.budget.add",
+      "npc.budget.addIncomeDays",
+      "npc.income.mul",
+      "npc.mood.add",
+      "npc.sleep.add",
+      "npc.energy.add",
+      "npc.hunger.add",
+      "npc.health.add",
+      "npc.injury.set",
+      "npc.away.set",
+      "npc.connection.add",
+      "npc.invite.place",
+      "npc.guest.invite",
+      "npc.schedule.override",
+      "npc.pet.adopt",
+      "npc.arisan.rotate",
+      "npc.payday.release",
+      "npc.memory.add",
+      "room.clean.add",
+      "room.condition.add",
+      "room.incident.open",
+      "world.demand.mul",
+      "world.price.mul",
+      "world.power.outage",
+      "world.water.outage",
+      "world.decor.set",
+      "story.inbox"
+    ]
+  },
+  "storm": {
+    "seeds": 2,
+    "days": 365,
+    "npcs": 24,
+    "rooms": 8,
+    "perSeed": [
+      {
+        "seed": 1,
+        "fired": 3934,
+        "digest": "d72b4bb"
+      },
+      {
+        "seed": 2,
+        "fired": 4933,
+        "digest": "eba1f075"
+      }
+    ],
+    "categoryMaxPerDay": {
+      "season": 6,
+      "utility": 1,
+      "market": 1,
+      "holiday": 3,
+      "campus": 1,
+      "community": 2,
+      "household": 0,
+      "social": 3,
+      "romance": 4,
+      "guest": 3,
+      "pet": 2,
+      "noise": 8,
+      "health": 6,
+      "work": 3
+    },
+    "npcMaxPerDay": 7,
+    "roomMaxPerDay": 3,
+    "totalMaxPerDay": 20,
+    "scheduledMaxPerDay": 5,
+    "batchTouchesPerNpcMaxPerDay": 2,
+    "fired": {
+      "EV.HOUSEHOLD.PENSION": 39,
+      "EV.HOUSEHOLD.ALLOWANCE.KIRIMAN": 39,
+      "EV.KOS.GUEST.VISIT": 740,
+      "EV.SEASON.DRY.HEAT": 3184,
+      "EV.KOS.NOISE.COMPLAINT_ESCALATION": 2540,
+      "EV.KOS.NOISE.STREAM": 2190,
+      "EV.SOCIAL.ROMANCE.MUTUAL_INTEREST": 740,
+      "EV.SOCIAL.HANGOUT": 943,
+      "EV.SEASON.RAIN.STUCK_COMMUTE": 382,
+      "EV.COMMUNITY.ARISAN": 39,
+      "EV.WORK.RAIN_SURGE": 391,
+      "EV.SEASON.DRY.WATER_SHORTAGE": 10,
+      "EV.SOCIAL.ROMANCE.DATE_NIGHT": 71,
+      "EV.HOUSEHOLD.SCHOOL_FEE": 3,
+      "EV.COMMUNITY.HAJATAN": 24,
+      "EV.WORK.SHIFT_SWAP": 22,
+      "EV.UTILITY.POWER.OUTAGE": 56,
+      "EV.MARKET.PASAR_MALAM": 44,
+      "EV.KOS.NOISE.RENOVATION": 15,
+      "EV.WORK.OVERTIME": 120,
+      "EV.HOUSEHOLD.PAYDAY.MONTHLY": 36,
+      "EV.HEALTH.INJURY.GYM": 71,
+      "EV.HEALTH.CLINIC.VISIT": 111,
+      "EV.HOLIDAY.MERDEKA.DECOR": 3,
+      "EV.COMMUNITY.KERJA_BAKTI": 29,
+      "EV.HOLIDAY.MERDEKA.LOMBA": 3,
+      "EV.HEALTH.RECOVERY.INCOME_LOSS": 210,
+      "EV.CAMPUS.WISUDA": 6,
+      "EV.CAMPUS.MABA": 3,
+      "EV.HEALTH.INJURY.MOTOR": 40,
+      "EV.CAMPUS.UTS": 6,
+      "EV.CAMPUS.LATE_STUDY_NOISE": 2,
+      "EV.SEASON.RAIN.ONSET": 3,
+      "EV.SEASON.RAIN.FLOOD": 20,
+      "EV.MARKET.PRICE.CHILI_SPIKE": 12,
+      "EV.HOLIDAY.NATAL.DAY": 3,
+      "EV.HOLIDAY.TAHUNBARU.EVE": 3,
+      "EV.CAMPUS.UAS": 6,
+      "EV.CAMPUS.LIBUR_SEMESTER": 6,
+      "EV.HOLIDAY.IMLEK.DAY": 3,
+      "EV.HOLIDAY.RAMADAN.START": 3,
+      "EV.HOLIDAY.RAMADAN.SAHUR": 90,
+      "EV.HOLIDAY.RAMADAN.TAKJIL": 90,
+      "EV.HOLIDAY.RAMADAN.BUKBER": 21,
+      "EV.MARKET.PRICE.EGG_LEBARAN": 3,
+      "EV.HOLIDAY.LEBARAN.THR": 3,
+      "EV.HOLIDAY.LEBARAN.THR_DRIVER": 3,
+      "EV.HOLIDAY.LEBARAN.MUDIK": 3,
+      "EV.HOLIDAY.LEBARAN.DAY": 3,
+      "EV.HOLIDAY.LEBARAN.OPEN_HOUSE": 20,
+      "EV.HOLIDAY.IDULADHA.QURBAN": 3,
+      "EV.KOS.PET.MESS": 365,
+      "EV.KOS.PET.NIGHT_MEOW": 22,
+      "EV.KOS.PET.SICK": 3,
+      "EV.CAMPUS.PARENT_VISIT": 1
+    },
+    "suppressed": {
+      "cooldown": 365608,
+      "oncePer": 0,
+      "eventCap": 88,
+      "categoryCap": 30,
+      "totalCap": 19,
+      "npcCap": 69,
+      "roomCap": 0
+    },
+    "chains": {
+      "injuries": 111,
+      "clinic": 111,
+      "recovered": 111,
+      "incomeLossDays": 191,
+      "mudikDepart": 19,
+      "mudikReturn": 24
+    },
+    "duplicateEventIds": 0,
+    "arisanImbalance": 0,
+    "violations": [
+      "category season 6 > cap",
+      "category romance 4 > cap",
+      "category noise 8 > cap",
+      "category health 6 > cap",
+      "per-NPC cap exceeded",
+      "per-room cap exceeded",
+      "total cap exceeded"
+    ],
+    "determinism": {
+      "seed1Replay": true,
+      "distinctDigests": 2
+    },
+    "firedPerSeed": {
+      "min": 3934,
+      "median": 4933,
+      "max": 4933
+    },
+    "neverFired": [
+      "EV.HEALTH.FEVER_RAINY",
+      "EV.HOLIDAY.MERDEKA.LOMBA_SPRAIN",
+      "EV.HOLIDAY.NYEPI.DAY",
+      "EV.HOUSEHOLD.TANGGAL_TUA",
+      "EV.KOS.GUEST.CURFEW_LATE",
+      "EV.KOS.GUEST.NOISE",
+      "EV.KOS.PET.STRAY_KITTEN",
+      "EV.KOS.SLEEP.DEPRIVED",
+      "EV.SEASON.RAIN.ROOF_LEAK",
+      "EV.SEASON.TRANSITION.FLU",
+      "EV.SOCIAL.QUARREL"
+    ],
+    "caps": {
+      "totalPerDay": 14,
+      "perNpcPerDay": 2,
+      "perRoomPerDay": 2,
+      "categoryCapsPerDay": {
+        "season": 2,
+        "utility": 1,
+        "market": 2,
+        "holiday": 3,
+        "campus": 3,
+        "community": 2,
+        "household": 6,
+        "social": 4,
+        "romance": 2,
+        "guest": 3,
+        "pet": 3,
+        "noise": 4,
+        "health": 3,
+        "work": 3
+      }
+    }
+  },
+  "pass": false
+}

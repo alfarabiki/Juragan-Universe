@@ -1,0 +1,726 @@
+{
+ "schemaVersion": 1,
+ "contract": "V37.D1",
+ "note": "Fixed in-game calendar. No real-date dependency. 1 tick = 5 game minutes, 288 ticks/day (engine). Calendar is derived from s.day and persisted epoch s.calendar; nothing else stored.",
+ "daysPerMonth": 30,
+ "monthsPerYear": 12,
+ "daysPerYear": 360,
+ "ticksPerDay": 288,
+ "minutesPerTick": 5,
+ "epoch": {
+  "startOffset": 180,
+  "startWeekday": 0,
+  "formula": "c=(s.day-1)+startOffset; year=floor(c/360)+1; month=floor((c%360)/30)+1; dayOfMonth=c%30+1; weekday=(s.day-1+startWeekday)%7 (0=Senin)",
+  "note": "New game day 1 = Senin, 1 Juli tahun 1. Persist as s.calendar={v:1,startOffset,startWeekday} at migration so future default changes never shift existing saves."
+ },
+ "monthNames_id": [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember"
+ ],
+ "weekdayNames_id": [
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu",
+  "Minggu"
+ ],
+ "seasons": {
+  "hujan": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "pancaroba": [
+   4,
+   10
+  ],
+  "kemarau": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "rainChanceByMonth": [
+  0.55,
+  0.5,
+  0.45,
+  0.3,
+  0.18,
+  0.12,
+  0.08,
+  0.06,
+  0.1,
+  0.25,
+  0.45,
+  0.55
+ ],
+ "weatherNote": "Engine draws one rng() per midnight (s.weather=rng(s)<.25?Hujan:Cerah). V37 replaces only the threshold with rainChanceByMonth[month-1]; draw count unchanged. Gate behind s.calendar.seasonalWeather (true for new games, false for migrated saves until owner approves rebalance).",
+ "fixedHolidays": [
+  {
+   "id": "tahunbaru",
+   "month": 1,
+   "day": 1,
+   "length": 1,
+   "title_id": "Tahun Baru"
+  },
+  {
+   "id": "kemerdekaan",
+   "month": 8,
+   "day": 17,
+   "length": 1,
+   "title_id": "Hari Kemerdekaan"
+  },
+  {
+   "id": "natal",
+   "month": 12,
+   "day": 25,
+   "length": 1,
+   "title_id": "Natal"
+  }
+ ],
+ "lunar": {
+  "ramadan": {
+   "anchor": 75,
+   "cycleNum": 10631,
+   "cycleDen": 30,
+   "length": 30,
+   "formula": "start_k = anchor + floor(k*10631/30) (tabular lunar year 354.367 days), calendar absolute day c",
+   "title_id": "Ramadan"
+  },
+  "derived": {
+   "lebaran": {
+    "offset": 30,
+    "length": 2,
+    "title_id": "Idul Fitri"
+   },
+   "iduladha": {
+    "offset": 99,
+    "length": 1,
+    "title_id": "Idul Adha"
+   }
+  },
+  "table": [
+   {
+    "k": 0,
+    "ramadan": 75,
+    "lebaran": 105,
+    "iduladha": 174,
+    "ramadanDate": {
+     "year": 1,
+     "month": "Maret",
+     "day": 16,
+     "gameDay": -104
+    },
+    "lebaranDate": {
+     "year": 1,
+     "month": "April",
+     "day": 16,
+     "gameDay": -74
+    },
+    "iduladhaDate": {
+     "year": 1,
+     "month": "Juni",
+     "day": 25,
+     "gameDay": -5
+    }
+   },
+   {
+    "k": 1,
+    "ramadan": 429,
+    "lebaran": 459,
+    "iduladha": 528,
+    "ramadanDate": {
+     "year": 2,
+     "month": "Maret",
+     "day": 10,
+     "gameDay": 250
+    },
+    "lebaranDate": {
+     "year": 2,
+     "month": "April",
+     "day": 10,
+     "gameDay": 280
+    },
+    "iduladhaDate": {
+     "year": 2,
+     "month": "Juni",
+     "day": 19,
+     "gameDay": 349
+    }
+   },
+   {
+    "k": 2,
+    "ramadan": 783,
+    "lebaran": 813,
+    "iduladha": 882,
+    "ramadanDate": {
+     "year": 3,
+     "month": "Maret",
+     "day": 4,
+     "gameDay": 604
+    },
+    "lebaranDate": {
+     "year": 3,
+     "month": "April",
+     "day": 4,
+     "gameDay": 634
+    },
+    "iduladhaDate": {
+     "year": 3,
+     "month": "Juni",
+     "day": 13,
+     "gameDay": 703
+    }
+   },
+   {
+    "k": 3,
+    "ramadan": 1138,
+    "lebaran": 1168,
+    "iduladha": 1237,
+    "ramadanDate": {
+     "year": 4,
+     "month": "Februari",
+     "day": 29,
+     "gameDay": 959
+    },
+    "lebaranDate": {
+     "year": 4,
+     "month": "Maret",
+     "day": 29,
+     "gameDay": 989
+    },
+    "iduladhaDate": {
+     "year": 4,
+     "month": "Juni",
+     "day": 8,
+     "gameDay": 1058
+    }
+   },
+   {
+    "k": 4,
+    "ramadan": 1492,
+    "lebaran": 1522,
+    "iduladha": 1591,
+    "ramadanDate": {
+     "year": 5,
+     "month": "Februari",
+     "day": 23,
+     "gameDay": 1313
+    },
+    "lebaranDate": {
+     "year": 5,
+     "month": "Maret",
+     "day": 23,
+     "gameDay": 1343
+    },
+    "iduladhaDate": {
+     "year": 5,
+     "month": "Juni",
+     "day": 2,
+     "gameDay": 1412
+    }
+   },
+   {
+    "k": 5,
+    "ramadan": 1846,
+    "lebaran": 1876,
+    "iduladha": 1945,
+    "ramadanDate": {
+     "year": 6,
+     "month": "Februari",
+     "day": 17,
+     "gameDay": 1667
+    },
+    "lebaranDate": {
+     "year": 6,
+     "month": "Maret",
+     "day": 17,
+     "gameDay": 1697
+    },
+    "iduladhaDate": {
+     "year": 6,
+     "month": "Mei",
+     "day": 26,
+     "gameDay": 1766
+    }
+   },
+   {
+    "k": 6,
+    "ramadan": 2201,
+    "lebaran": 2231,
+    "iduladha": 2300,
+    "ramadanDate": {
+     "year": 7,
+     "month": "Februari",
+     "day": 12,
+     "gameDay": 2022
+    },
+    "lebaranDate": {
+     "year": 7,
+     "month": "Maret",
+     "day": 12,
+     "gameDay": 2052
+    },
+    "iduladhaDate": {
+     "year": 7,
+     "month": "Mei",
+     "day": 21,
+     "gameDay": 2121
+    }
+   },
+   {
+    "k": 7,
+    "ramadan": 2555,
+    "lebaran": 2585,
+    "iduladha": 2654,
+    "ramadanDate": {
+     "year": 8,
+     "month": "Februari",
+     "day": 6,
+     "gameDay": 2376
+    },
+    "lebaranDate": {
+     "year": 8,
+     "month": "Maret",
+     "day": 6,
+     "gameDay": 2406
+    },
+    "iduladhaDate": {
+     "year": 8,
+     "month": "Mei",
+     "day": 15,
+     "gameDay": 2475
+    }
+   },
+   {
+    "k": 8,
+    "ramadan": 2909,
+    "lebaran": 2939,
+    "iduladha": 3008,
+    "ramadanDate": {
+     "year": 9,
+     "month": "Januari",
+     "day": 30,
+     "gameDay": 2730
+    },
+    "lebaranDate": {
+     "year": 9,
+     "month": "Februari",
+     "day": 30,
+     "gameDay": 2760
+    },
+    "iduladhaDate": {
+     "year": 9,
+     "month": "Mei",
+     "day": 9,
+     "gameDay": 2829
+    }
+   },
+   {
+    "k": 9,
+    "ramadan": 3264,
+    "lebaran": 3294,
+    "iduladha": 3363,
+    "ramadanDate": {
+     "year": 10,
+     "month": "Januari",
+     "day": 25,
+     "gameDay": 3085
+    },
+    "lebaranDate": {
+     "year": 10,
+     "month": "Februari",
+     "day": 25,
+     "gameDay": 3115
+    },
+    "iduladhaDate": {
+     "year": 10,
+     "month": "Mei",
+     "day": 4,
+     "gameDay": 3184
+    }
+   },
+   {
+    "k": 10,
+    "ramadan": 3618,
+    "lebaran": 3648,
+    "iduladha": 3717,
+    "ramadanDate": {
+     "year": 11,
+     "month": "Januari",
+     "day": 19,
+     "gameDay": 3439
+    },
+    "lebaranDate": {
+     "year": 11,
+     "month": "Februari",
+     "day": 19,
+     "gameDay": 3469
+    },
+    "iduladhaDate": {
+     "year": 11,
+     "month": "April",
+     "day": 28,
+     "gameDay": 3538
+    }
+   },
+   {
+    "k": 11,
+    "ramadan": 3973,
+    "lebaran": 4003,
+    "iduladha": 4072,
+    "ramadanDate": {
+     "year": 12,
+     "month": "Januari",
+     "day": 14,
+     "gameDay": 3794
+    },
+    "lebaranDate": {
+     "year": 12,
+     "month": "Februari",
+     "day": 14,
+     "gameDay": 3824
+    },
+    "iduladhaDate": {
+     "year": 12,
+     "month": "April",
+     "day": 23,
+     "gameDay": 3893
+    }
+   }
+  ]
+ },
+ "lunisolar": {
+  "imlek": {
+   "baseDoy": 20,
+   "step": 19,
+   "mod": 30,
+   "length": 1,
+   "title_id": "Tahun Baru Imlek"
+  },
+  "nyepi": {
+   "baseDoy": 65,
+   "step": 19,
+   "mod": 30,
+   "length": 1,
+   "optional": true,
+   "districts": [
+    "Bali"
+   ],
+   "title_id": "Hari Raya Nyepi"
+  }
+ },
+ "lunisolarFormula": "abs(year)=(year-1)*360+baseDoy+((year-1)*step)%mod",
+ "lunisolarTable": [
+  {
+   "year": 1,
+   "imlek": 20,
+   "nyepi": 65,
+   "imlekDate": {
+    "year": 1,
+    "month": "Januari",
+    "day": 21,
+    "gameDay": -159
+   },
+   "nyepiDate": {
+    "year": 1,
+    "month": "Maret",
+    "day": 6,
+    "gameDay": -114
+   }
+  },
+  {
+   "year": 2,
+   "imlek": 399,
+   "nyepi": 444,
+   "imlekDate": {
+    "year": 2,
+    "month": "Februari",
+    "day": 10,
+    "gameDay": 220
+   },
+   "nyepiDate": {
+    "year": 2,
+    "month": "Maret",
+    "day": 25,
+    "gameDay": 265
+   }
+  },
+  {
+   "year": 3,
+   "imlek": 748,
+   "nyepi": 793,
+   "imlekDate": {
+    "year": 3,
+    "month": "Januari",
+    "day": 29,
+    "gameDay": 569
+   },
+   "nyepiDate": {
+    "year": 3,
+    "month": "Maret",
+    "day": 14,
+    "gameDay": 614
+   }
+  },
+  {
+   "year": 4,
+   "imlek": 1127,
+   "nyepi": 1172,
+   "imlekDate": {
+    "year": 4,
+    "month": "Februari",
+    "day": 18,
+    "gameDay": 948
+   },
+   "nyepiDate": {
+    "year": 4,
+    "month": "April",
+    "day": 3,
+    "gameDay": 993
+   }
+  },
+  {
+   "year": 5,
+   "imlek": 1476,
+   "nyepi": 1521,
+   "imlekDate": {
+    "year": 5,
+    "month": "Februari",
+    "day": 7,
+    "gameDay": 1297
+   },
+   "nyepiDate": {
+    "year": 5,
+    "month": "Maret",
+    "day": 22,
+    "gameDay": 1342
+   }
+  },
+  {
+   "year": 6,
+   "imlek": 1825,
+   "nyepi": 1870,
+   "imlekDate": {
+    "year": 6,
+    "month": "Januari",
+    "day": 26,
+    "gameDay": 1646
+   },
+   "nyepiDate": {
+    "year": 6,
+    "month": "Maret",
+    "day": 11,
+    "gameDay": 1691
+   }
+  },
+  {
+   "year": 7,
+   "imlek": 2204,
+   "nyepi": 2249,
+   "imlekDate": {
+    "year": 7,
+    "month": "Februari",
+    "day": 15,
+    "gameDay": 2025
+   },
+   "nyepiDate": {
+    "year": 7,
+    "month": "Maret",
+    "day": 30,
+    "gameDay": 2070
+   }
+  },
+  {
+   "year": 8,
+   "imlek": 2553,
+   "nyepi": 2598,
+   "imlekDate": {
+    "year": 8,
+    "month": "Februari",
+    "day": 4,
+    "gameDay": 2374
+   },
+   "nyepiDate": {
+    "year": 8,
+    "month": "Maret",
+    "day": 19,
+    "gameDay": 2419
+   }
+  },
+  {
+   "year": 9,
+   "imlek": 2902,
+   "nyepi": 2947,
+   "imlekDate": {
+    "year": 9,
+    "month": "Januari",
+    "day": 23,
+    "gameDay": 2723
+   },
+   "nyepiDate": {
+    "year": 9,
+    "month": "Maret",
+    "day": 8,
+    "gameDay": 2768
+   }
+  },
+  {
+   "year": 10,
+   "imlek": 3281,
+   "nyepi": 3326,
+   "imlekDate": {
+    "year": 10,
+    "month": "Februari",
+    "day": 12,
+    "gameDay": 3102
+   },
+   "nyepiDate": {
+    "year": 10,
+    "month": "Maret",
+    "day": 27,
+    "gameDay": 3147
+   }
+  }
+ ],
+ "campus": [
+  {
+   "from": [
+    1,
+    1
+   ],
+   "phase": "uas"
+  },
+  {
+   "from": [
+    1,
+    15
+   ],
+   "phase": "libur"
+  },
+  {
+   "from": [
+    2,
+    16
+   ],
+   "phase": "kuliah"
+  },
+  {
+   "from": [
+    4,
+    1
+   ],
+   "phase": "uts"
+  },
+  {
+   "from": [
+    4,
+    11
+   ],
+   "phase": "kuliah"
+  },
+  {
+   "from": [
+    6,
+    11
+   ],
+   "phase": "uas"
+  },
+  {
+   "from": [
+    6,
+    26
+   ],
+   "phase": "libur"
+  },
+  {
+   "from": [
+    8,
+    25
+   ],
+   "phase": "ospek"
+  },
+  {
+   "from": [
+    9,
+    1
+   ],
+   "phase": "kuliah"
+  },
+  {
+   "from": [
+    10,
+    16
+   ],
+   "phase": "uts"
+  },
+  {
+   "from": [
+    10,
+    26
+   ],
+   "phase": "kuliah"
+  }
+ ],
+ "campusEvents": {
+  "wisuda": [
+   [
+    2,
+    3
+   ],
+   [
+    8,
+    22
+   ]
+  ],
+  "maba": [
+   [
+    8,
+    25
+   ]
+  ]
+ },
+ "paydays": {
+  "bulanan25": {
+   "dayOfMonth": 25,
+   "roles": [
+    "Pekerja"
+   ]
+  },
+  "awalBulan": {
+   "dayOfMonth": 1,
+   "roles": [
+    "Warga (pensiunan)"
+   ]
+  },
+  "kiriman": {
+   "dayOfMonth": 1,
+   "roles": [
+    "Mahasiswa"
+   ]
+  },
+  "harian": {
+   "every": 1,
+   "roles": [
+    "Pengemudi",
+    "Warga (pedagang)"
+   ]
+  }
+ }
+}

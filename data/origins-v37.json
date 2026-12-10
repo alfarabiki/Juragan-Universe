@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "contract": "V37.D1",
+ "note": "Player origin templates and NPC origin-seed distributions. Values are gameplay approximations, not census or wage data. No origin grants diamonds, paid items or premium shortcuts.",
+ "balance": {
+  "cashMin": 2500000,
+  "cashMax": 3350000,
+  "cashBandSource": "src/engine.js origins: 2.5M..3.2M plus 0..3 x 50k seeded jitter",
+  "skills": ["masak", "layanan", "keuangan", "sosial", "teknik"],
+  "skillPoints": 6,
+  "weights": { "cashPer": 100000, "conditionPer": 10, "reputationPer": 10, "skillPoint": 2, "relationship": 1.5 },
+  "tolerance": 0.05,
+  "skillEffectsPerPoint": {
+   "masak": "manual cook work -2% (cap -8%)",
+   "layanan": "customer patience +1.5% (cap +6%)",
+   "keuangan": "supplier unit price -0.75% (cap -3%)",
+   "sosial": "starting loyalty of linked NPCs +1 (cap +4)",
+   "teknik": "repair job cost -1.25% (cap -5%)"
+  },
+  "rngContract": "createV37(name, seed, originId) consumes exactly the same s.rng draws as engine.create (origin index + cash jitter) even when originId is chosen, so NPC generation for a seed is unchanged."
+ },
+ "origins": [
+  { "id": "ORIGIN.RANTAU_MAHASISWA", "title_id": "Anak rantau mahasiswa", "story_id": "Kuliah jauh dari rumah, membuka warung kecil dekat kampus untuk membiayai hidup.", "district": "Kampus", "startingCash": 2600000, "cashJitterSteps": 3, "warungCondition": 80, "reputation": 66, "skills": { "masak": 1, "layanan": 2, "keuangan": 1, "sosial": 2, "teknik": 0 }, "startingRelationships": [ { "role": "Mahasiswa", "kind": "teman kuliah", "trust": 45 }, { "role": "Mahasiswa", "kind": "teman kuliah", "trust": 40 }, { "role": "Warga", "kind": "tetangga kos", "trust": 30 } ], "tradeoff_id": "Modal paling tipis; permintaan naik-turun mengikuti UTS, UAS dan libur semester.", "paidAdvantage": false },
+  { "id": "ORIGIN.PENSIUNAN", "title_id": "Pensiunan", "story_id": "Setelah pensiun, kamu memakai tabungan untuk usaha yang dekat dengan warga.", "district": "Perumahan", "startingCash": 3050000, "cashJitterSteps": 3, "warungCondition": 70, "reputation": 72, "skills": { "masak": 1, "layanan": 1, "keuangan": 3, "sosial": 1, "teknik": 0 }, "startingRelationships": [ { "role": "Warga", "kind": "tetangga", "trust": 50 }, { "role": "Warga", "kind": "teman arisan", "trust": 45 } ], "tradeoff_id": "Dikenal warga dan cermat mengatur uang, tetapi gerobak lama perlu perawatan.", "paidAdvantage": false },
+  { "id": "ORIGIN.MANTAN_KARYAWAN_PHK", "title_id": "Mantan karyawan (PHK)", "story_id": "Kantor melakukan pengurangan karyawan; pesangon menjadi modal usaha.", "district": "Perkantoran", "startingCash": 3300000, "cashJitterSteps": 3, "warungCondition": 65, "reputation": 62, "skills": { "masak": 1, "layanan": 2, "keuangan": 2, "sosial": 0, "teknik": 1 }, "startingRelationships": [ { "role": "Pekerja", "kind": "mantan rekan kerja", "trust": 40 } ], "tradeoff_id": "Modal terbesar, tetapi belum dikenal pelanggan dan peralatan bekas.", "paidAdvantage": false },
+  { "id": "ORIGIN.IBU_RUMAH_TANGGA", "title_id": "Ibu rumah tangga", "story_id": "Masakan rumahanmu sering dipesan tetangga; kini saatnya membuka warung.", "district": "Perumahan", "startingCash": 2700000, "cashJitterSteps": 3, "warungCondition": 85, "reputation": 70, "skills": { "masak": 3, "layanan": 0, "keuangan": 2, "sosial": 1, "teknik": 0 }, "startingRelationships": [ { "role": "Warga", "kind": "teman arisan", "trust": 50 }, { "role": "Warga", "kind": "tetangga", "trust": 40 } ], "tradeoff_id": "Resep kuat dan hemat, tetapi pelayanan saat ramai masih perlu dilatih.", "paidAdvantage": false },
+  { "id": "ORIGIN.LULUSAN_SMK_TATA_BOGA", "title_id": "Lulusan SMK tata boga", "story_id": "Baru lulus SMK tata boga, kamu ingin membuktikan keterampilan dapur.", "district": "Pasar", "startingCash": 2850000, "cashJitterSteps": 3, "warungCondition": 84, "reputation": 66, "skills": { "masak": 4, "layanan": 1, "keuangan": 0, "sosial": 0, "teknik": 1 }, "startingRelationships": [ { "role": "Pekerja", "kind": "teman sekolah", "trust": 40 } ], "tradeoff_id": "Dapur paling cepat, tetapi belum berpengalaman mengatur keuangan dan jaringan.", "paidAdvantage": false },
+  { "id": "ORIGIN.PENGEMUDI_OJEK", "title_id": "Mantan pengemudi ojek", "story_id": "Bertahun-tahun mengantar penumpang, kamu tahu jam ramai di setiap sudut kota.", "district": "Terminal", "startingCash": 2850000, "cashJitterSteps": 3, "warungCondition": 75, "reputation": 68, "skills": { "masak": 0, "layanan": 2, "keuangan": 0, "sosial": 2, "teknik": 2 }, "startingRelationships": [ { "role": "Pengemudi", "kind": "rekan pangkalan", "trust": 50 }, { "role": "Pengemudi", "kind": "rekan pangkalan", "trust": 40 }, { "role": "Pekerja", "kind": "pelanggan langganan", "trust": 30 } ], "tradeoff_id": "Jaringan luas dan bisa merawat peralatan, tetapi resep masih sederhana.", "paidAdvantage": false },
+  { "id": "ORIGIN.PULANG_KAMPUNG", "title_id": "Kembali ke kampung", "story_id": "Kamu pulang untuk melanjutkan usaha keluarga di kampung halaman.", "district": "Kampung", "startingCash": 2900000, "cashJitterSteps": 3, "warungCondition": 88, "reputation": 70, "skills": { "masak": 2, "layanan": 1, "keuangan": 1, "sosial": 2, "teknik": 0 }, "startingRelationships": [ { "role": "Warga", "kind": "keluarga besar", "trust": 55 }, { "role": "Warga", "kind": "teman masa kecil", "trust": 45 } ], "tradeoff_id": "Awal yang seimbang; pasar kampung lebih kecil dan sensitif harga.", "paidAdvantage": false }
+ ],
+ "relationshipBinding": "startingRelationships bind to EXISTING seeded NPCs: for each entry pick the lowest-id NPC with matching role not already bound (deterministic). No new NPC entity is created (CLAUDE.md: no duplicate NPC). Trust is written to s.bonds/social.connections only at new-game creation.",
+ "legacyMap": {
+  "Warisan Bapak": "ORIGIN.PULANG_KAMPUNG",
+  "Tabungan pertama": "ORIGIN.MANTAN_KARYAWAN_PHK",
+  "Mimpi mahasiswa": "ORIGIN.RANTAU_MAHASISWA",
+  "Teman seperjalanan": "ORIGIN.PENGEMUDI_OJEK",
+  "Dapur Ibu": "ORIGIN.IBU_RUMAH_TANGGA",
+  "Kesempatan kedua": "ORIGIN.MANTAN_KARYAWAN_PHK",
+  "Rantau": "ORIGIN.RANTAU_MAHASISWA",
+  "Kembali ke kampung": "ORIGIN.PULANG_KAMPUNG"
+ },
+ "legacyMapRule": "Migration only adds s.origin.templateId for display/story. It never changes cash, condition, reputation, skills or relationships of an existing save; skills default to 0 for legacy saves.",
+ "npcSeeds": {
+  "derivation": "All NPC origin seeds derive from hash(s.seed, npc.id, salt), never from s.rng, so existing NPC generation and replay are unchanged.",
+  "archetypesByRole": {
+   "Mahasiswa": ["mahasiswa_pagi", "mahasiswa_malam"],
+   "Pekerja": ["pekerja_kantor", "pekerja_shift"],
+   "Pengemudi": ["ojek_harian"],
+   "Warga": ["pedagang_pasar", "pengurus_rumah", "pensiunan"]
+  },
+  "payScheduleByArchetype": {
+   "mahasiswa_pagi": "kiriman", "mahasiswa_malam": "kiriman", "pekerja_kantor": "bulanan25", "pekerja_shift": "bulanan25",
+   "ojek_harian": "harian", "pedagang_pasar": "harian", "pengurus_rumah": "harian", "pensiunan": "awalBulan"
+  },
+  "rantauShareByRole": { "Mahasiswa": 0.7, "Pekerja": 0.4, "Pengemudi": 0.3, "Warga": 0.1 },
+  "observanceShares": { "primary": { "lebaran": 0.86, "natal": 0.11, "nyepi": 0.03 }, "imlekAdditional": 0.04, "uiRule": "Never displayed as a religion label; only drives holiday schedule/mudik story text." },
+  "arisanShareByRole": { "Warga": 0.6, "Pekerja": 0.2, "Mahasiswa": 0, "Pengemudi": 0.1 }
+ },
+ "scheduleArchetypes": {
+  "mahasiswa_pagi": [ { "from": 0, "to": 360, "place": "home" }, { "from": 360, "to": 450, "place": "warung" }, { "from": 450, "to": 900, "place": "work" }, { "from": 900, "to": 1080, "place": "cafe" }, { "from": 1080, "to": 1320, "place": "park" }, { "from": 1320, "to": 1440, "place": "home" } ],
+  "mahasiswa_malam": [ { "from": 0, "to": 120, "place": "cafe" }, { "from": 120, "to": 600, "place": "home" }, { "from": 600, "to": 1020, "place": "work" }, { "from": 1020, "to": 1140, "place": "warung" }, { "from": 1140, "to": 1440, "place": "cafe" } ],
+  "pekerja_kantor": [ { "from": 0, "to": 360, "place": "home" }, { "from": 360, "to": 450, "place": "warung" }, { "from": 450, "to": 960, "place": "work" }, { "from": 960, "to": 1140, "place": "gym" }, { "from": 1140, "to": 1320, "place": "park" }, { "from": 1320, "to": 1440, "place": "home" } ],
+  "pekerja_shift": [ { "from": 0, "to": 600, "place": "home" }, { "from": 600, "to": 840, "place": "park" }, { "from": 840, "to": 1380, "place": "work" }, { "from": 1380, "to": 1440, "place": "warung" } ],
+  "ojek_harian": [ { "from": 0, "to": 330, "place": "home" }, { "from": 330, "to": 720, "place": "work" }, { "from": 720, "to": 780, "place": "warung" }, { "from": 780, "to": 1260, "place": "work" }, { "from": 1260, "to": 1440, "place": "home" } ],
+  "pedagang_pasar": [ { "from": 0, "to": 180, "place": "home" }, { "from": 180, "to": 660, "place": "work" }, { "from": 660, "to": 780, "place": "warung" }, { "from": 780, "to": 1200, "place": "home" }, { "from": 1200, "to": 1440, "place": "home" } ],
+  "pengurus_rumah": [ { "from": 0, "to": 300, "place": "home" }, { "from": 300, "to": 480, "place": "retail" }, { "from": 480, "to": 900, "place": "home" }, { "from": 900, "to": 1020, "place": "laundry" }, { "from": 1020, "to": 1200, "place": "park" }, { "from": 1200, "to": 1440, "place": "home" } ],
+  "pensiunan": [ { "from": 0, "to": 300, "place": "home" }, { "from": 300, "to": 420, "place": "park" }, { "from": 420, "to": 540, "place": "warung" }, { "from": 540, "to": 960, "place": "home" }, { "from": 960, "to": 1080, "place": "park" }, { "from": 1080, "to": 1440, "place": "home" } ],
+  "puasa": [ { "from": 0, "to": 150, "place": "home" }, { "from": 150, "to": 270, "place": "warung" }, { "from": 270, "to": 480, "place": "home" }, { "from": 480, "to": 960, "place": "work" }, { "from": 960, "to": 1020, "place": "home" }, { "from": 1020, "to": 1140, "place": "warung" }, { "from": 1140, "to": 1440, "place": "home" } ],
+  "belajar": [ { "from": 0, "to": 420, "place": "home" }, { "from": 420, "to": 900, "place": "work" }, { "from": 900, "to": 1260, "place": "cafe" }, { "from": 1260, "to": 1440, "place": "home" } ],
+  "hemat": [ { "from": 0, "to": 360, "place": "home" }, { "from": 360, "to": 960, "place": "work" }, { "from": 960, "to": 1200, "place": "park" }, { "from": 1200, "to": 1440, "place": "home" } ],
+  "lembur": [ { "from": 0, "to": 360, "place": "home" }, { "from": 360, "to": 1200, "place": "work" }, { "from": 1200, "to": 1260, "place": "warung" }, { "from": 1260, "to": 1440, "place": "home" } ],
+  "istirahat": [ { "from": 0, "to": 1440, "place": "home" } ]
+ },
+ "scheduleRule": "Archetype blocks are preferences fed into the existing life.js choose() offers as a bonus score; they never teleport an NPC, bypass travel, budget, opening hours, capacity or injury routing."
+}
