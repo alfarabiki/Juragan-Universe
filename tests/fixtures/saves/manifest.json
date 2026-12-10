@@ -1,0 +1,842 @@
+{
+ "generator": "tools/make_save_fixtures.cjs",
+ "seed": 42,
+ "funded": 10000000,
+ "xp": 300,
+ "days": 9,
+ "scenario": "seeded funding + XP fixture (not organic); actions via each entrypoint action(); 125 + 9x288 ticks",
+ "fixtures": {
+  "v2-engine": {
+   "entry": "src/engine.js",
+   "sha256": "fdc018b46375c0e62634c13575368abb45a2a9b0ee489a6d3ad136cf37a57eb1",
+   "bytes": 30986,
+   "t": 2717,
+   "day": 10,
+   "cash": 8584000,
+   "ledger": 144,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 0,
+   "ownedRooms": 0,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 0,
+     "fail": 1
+    },
+    "roomBuy": {
+     "ok": 0,
+     "fail": 3
+    },
+    "roomPlace": {
+     "ok": 0,
+     "fail": 6
+    },
+    "roomList": {
+     "ok": 0,
+     "fail": 3
+    },
+    "cook": {
+     "ok": 20,
+     "fail": 6850
+    },
+    "serve": {
+     "ok": 6,
+     "fail": 0
+    }
+   }
+  },
+  "v6-universe": {
+   "entry": "src/universe.js",
+   "sha256": "17cd885c970f99141edca1bf60d1ea9f419b06c6e3f05fcce86e7a6b3a33f18d",
+   "bytes": 34739,
+   "t": 2717,
+   "day": 10,
+   "cash": 8584000,
+   "ledger": 144,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 0,
+   "ownedRooms": 0,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 0,
+     "fail": 1
+    },
+    "roomBuy": {
+     "ok": 0,
+     "fail": 3
+    },
+    "roomPlace": {
+     "ok": 0,
+     "fail": 6
+    },
+    "roomList": {
+     "ok": 0,
+     "fail": 3
+    },
+    "cook": {
+     "ok": 20,
+     "fail": 6850
+    },
+    "serve": {
+     "ok": 6,
+     "fail": 0
+    }
+   }
+  },
+  "v7-neighborhood": {
+   "entry": "src/neighborhood.js",
+   "sha256": "830a6859b279590505f1624dce3b311b7ec28cb76c62b81abe957b6d464f848d",
+   "bytes": 41463,
+   "t": 2717,
+   "day": 10,
+   "cash": 7433100,
+   "ledger": 195,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 75,
+   "tenants": 4,
+   "ownedRooms": 0,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 0,
+     "fail": 3
+    },
+    "roomPlace": {
+     "ok": 3,
+     "fail": 3
+    },
+    "roomList": {
+     "ok": 0,
+     "fail": 3
+    },
+    "cook": {
+     "ok": 20,
+     "fail": 7106
+    },
+    "serve": {
+     "ok": 9,
+     "fail": 0
+    }
+   }
+  },
+  "v8-life": {
+   "entry": "src/life.js",
+   "sha256": "cc0a187df3a9f5ef63f9f25e56724649452acc6c066bab156f0c4cee1b7a7034",
+   "bytes": 90155,
+   "t": 2717,
+   "day": 10,
+   "cash": 7455100,
+   "ledger": 195,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 75,
+   "tenants": 4,
+   "ownedRooms": 0,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 0,
+     "fail": 3
+    },
+    "roomPlace": {
+     "ok": 3,
+     "fail": 3
+    },
+    "roomList": {
+     "ok": 0,
+     "fail": 3
+    },
+    "cook": {
+     "ok": 30,
+     "fail": 4581
+    },
+    "serve": {
+     "ok": 17,
+     "fail": 0
+    }
+   }
+  },
+  "v12-admissions": {
+   "entry": "src/admissions.js",
+   "sha256": "2bf2307739f85e55e60372ad527603c55d64abb27fbb7180242829b971866df3",
+   "bytes": 88019,
+   "t": 2717,
+   "day": 10,
+   "cash": 8629000,
+   "ledger": 162,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 13,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 29,
+     "fail": 5023
+    },
+    "serve": {
+     "ok": 14,
+     "fail": 0
+    },
+    "application": {
+     "ok": 3,
+     "fail": 3
+    }
+   }
+  },
+  "v13-household": {
+   "entry": "src/household.js",
+   "sha256": "8575281bc8a509cbc2aaabdfee28ca8b40d235b3d49b56d33b98d792220dfa1e",
+   "bytes": 92983,
+   "t": 2717,
+   "day": 10,
+   "cash": 8637800,
+   "ledger": 158,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 13,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 32,
+     "fail": 4622
+    },
+    "serve": {
+     "ok": 17,
+     "fail": 0
+    },
+    "application": {
+     "ok": 3,
+     "fail": 2
+    }
+   }
+  },
+  "v14-relationships": {
+   "entry": "src/relationships.js",
+   "sha256": "ab13e8905e325a488a5b0b6a5a3961913e4afbb91fef3df8f9953f8bef6e6fc5",
+   "bytes": 96077,
+   "t": 2717,
+   "day": 10,
+   "cash": 8632800,
+   "ledger": 158,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 13,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 32,
+     "fail": 4693
+    },
+    "serve": {
+     "ok": 17,
+     "fail": 0
+    },
+    "application": {
+     "ok": 3,
+     "fail": 2
+    }
+   }
+  },
+  "v15-training": {
+   "entry": "src/training.js",
+   "sha256": "fb0a95657d1f8bcea23e0c9894ad222dc9278377842fa1a2816a54aa5ec97a9a",
+   "bytes": 103080,
+   "t": 2717,
+   "day": 10,
+   "cash": 8609800,
+   "ledger": 159,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 31,
+     "fail": 4624
+    },
+    "serve": {
+     "ok": 15,
+     "fail": 0
+    },
+    "application": {
+     "ok": 3,
+     "fail": 1
+    }
+   }
+  },
+  "v16-property": {
+   "entry": "src/property-v16.js",
+   "sha256": "208ad29c06c300be6f597ce153c17c82921d60324f47d0e433d72f61106b71e9",
+   "bytes": 103189,
+   "t": 2717,
+   "day": 10,
+   "cash": 8609800,
+   "ledger": 159,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 31,
+     "fail": 4624
+    },
+    "serve": {
+     "ok": 15,
+     "fail": 0
+    },
+    "application": {
+     "ok": 3,
+     "fail": 1
+    }
+   }
+  },
+  "v17-market": {
+   "entry": "src/market-v17.js",
+   "sha256": "974358aecd3c50915fe52985957e3735314fae396d8c9d949e2d782844544bcd",
+   "bytes": 104120,
+   "t": 2717,
+   "day": 10,
+   "cash": 8158300,
+   "ledger": 152,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 75,
+   "tenants": 2,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 34,
+     "fail": 4570
+    },
+    "serve": {
+     "ok": 21,
+     "fail": 0
+    },
+    "application": {
+     "ok": 2,
+     "fail": 1
+    }
+   }
+  },
+  "v19-sector": {
+   "entry": "src/sector-v19.js",
+   "sha256": "d4896c9b7f600a1ffe7f97e9a21dc8129f99a9c746ecd51611a14f7821c75479",
+   "bytes": 104318,
+   "t": 2717,
+   "day": 10,
+   "cash": 8158300,
+   "ledger": 152,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 75,
+   "tenants": 2,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 34,
+     "fail": 4570
+    },
+    "serve": {
+     "ok": 21,
+     "fail": 0
+    },
+    "application": {
+     "ok": 2,
+     "fail": 1
+    }
+   }
+  },
+  "v23-kitchen": {
+   "entry": "src/kitchen-v23.js",
+   "sha256": "66130a434565fdc785d9f285db2d1ac424b1b824e9b58ca503b02d74a3f3f615",
+   "bytes": 105640,
+   "t": 2717,
+   "day": 10,
+   "cash": 8144300,
+   "ledger": 153,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 76,
+   "tenants": 2,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 14,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 22,
+     "fail": 3937
+    },
+    "serve": {
+     "ok": 16,
+     "fail": 0
+    },
+    "application": {
+     "ok": 2,
+     "fail": 1
+    }
+   }
+  },
+  "v29-kitchen": {
+   "entry": "src/kitchen-v29.js",
+   "sha256": "da9ee82090e72976741f53a39c9d796f5ee85bf77562ab8cc7f67c8a79fee51a",
+   "bytes": 106599,
+   "t": 2717,
+   "day": 10,
+   "cash": 8257900,
+   "ledger": 130,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 43,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 12,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "serve": {
+     "ok": 3,
+     "fail": 4
+    },
+    "washDishes": {
+     "ok": 9,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 5,
+     "fail": 4905
+    },
+    "application": {
+     "ok": 3,
+     "fail": 0
+    }
+   }
+  },
+  "v30-core": {
+   "entry": "src/core-v30.js",
+   "sha256": "2859144c26f0fcdbd167b5df469e0a1042cf21aa639b334087f6fb9b40a0290d",
+   "bytes": 253271,
+   "t": 2717,
+   "day": 10,
+   "cash": 8257900,
+   "ledger": 130,
+   "diamond": 42,
+   "diamondLog": 1,
+   "served": 43,
+   "tenants": 3,
+   "ownedRooms": 3,
+   "actions": {
+    "hire": {
+     "ok": 1,
+     "fail": 0
+    },
+    "buy": {
+     "ok": 12,
+     "fail": 0
+    },
+    "job": {
+     "ok": 2,
+     "fail": 0
+    },
+    "skip": {
+     "ok": 1,
+     "fail": 0
+    },
+    "cafeBuild": {
+     "ok": 1,
+     "fail": 0
+    },
+    "roomBuy": {
+     "ok": 3,
+     "fail": 0
+    },
+    "roomPlace": {
+     "ok": 6,
+     "fail": 0
+    },
+    "roomList": {
+     "ok": 3,
+     "fail": 0
+    },
+    "serve": {
+     "ok": 3,
+     "fail": 4
+    },
+    "washDishes": {
+     "ok": 9,
+     "fail": 0
+    },
+    "cook": {
+     "ok": 5,
+     "fail": 4905
+    },
+    "application": {
+     "ok": 3,
+     "fail": 0
+    }
+   }
+  }
+ }
+}

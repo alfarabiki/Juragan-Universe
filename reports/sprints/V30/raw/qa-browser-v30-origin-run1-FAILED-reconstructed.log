@@ -1,0 +1,45 @@
+# RECONSTRUCTED LOG - the raw file for this run was accidentally overwritten by run2 (QA tooling error, since fixed:
+# the log runner now refuses to overwrite). Content below is copied verbatim from the console capture of this run as
+# shown to the QA agent (lines were truncated at ~330 chars in that view; RESULT_JSON line and the 3 server-side
+# ConnectionAbortedError [WinError 10053] tracebacks are summarised, not reproduced).
+# command: python tests/browser_v30_origin.py   (test revision before SW-step diagnostics were added)
+# cwd: <worktree>
+# start_utc: 2026-12-10T03:20:18+00:00
+# env: PYTHONUTF8=1 CHROMIUM_PATH=<unset>
+# concurrent load: node --test tests/v30-migration.test.cjs ran 03:23:27-03:23:39 (overlapping the SW step)
+[server] 3x "Exception occurred during processing of request ... ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine" (client ports 56067, 61273, 59294)
+INFO  serving agent-af3cfc62f4c03b5d7 at http://127.0.0.1:63377 browser C:\Program Files\Google\Chrome\Application\chrome.exe
+PASS  real Storage object (not a mock) on http origin :: [object Storage] true
+PASS  fresh start: intro dialog shown, nothing saved yet
+PASS  Start writes a save to real localStorage
+PASS  UI buy changed stock and ledger :: cash 2650000->2566000 ledger 0->3
+PASS  UI diamond skip spent diamond :: diamond 60->54
+PASS  UI cook+serve via buttons :: cooked=True served=True served_total=1
+PASS  in-memory state == localStorage bytes after actions
+PASS  page.reload() restores state byte-identical (cash/ledger/day/orders/diamond) :: sha 71ed2779899e6890 vs 71ed2779899e6890
+PASS  reload continues game (no intro)
+PASS  autosave cadence: 1 tick + save per second :: {'t_before': 41, 't_after_3s': 44}
+PASS  no page errors in session 1
+PASS  close browser + relaunch same profile restores state byte-identical :: sha 8141a0c9178f1371 vs 8141a0c9178f1371
+PASS  legacy v2-engine boots from real storage, migrated, valid, money/ledger/diamond/tenants/NPC budgets kept
+PASS  legacy v8-life boots from real storage, migrated, valid, money/ledger/diamond/tenants/NPC budgets kept
+PASS  legacy v16-property boots from real storage, migrated, valid, money/ledger/diamond/tenants/NPC budgets kept
+PASS  legacy v29-kitchen boots from real storage, migrated, valid, money/ledger/diamond/tenants/NPC budgets kept
+PASS  corrupt save [garbage-json]: no crash, invalid save rejected (not loaded) :: {'page_errors': [], 'fresh_game_loaded': True, 'intro_shown': True, 'bad_bytes_kept_until_start': True, 'player_notified': False, 'overwritten_on_start': True, 'backup_keys': [], ...}
+XFAIL V30.5-D2 corrupt save [garbage-json]: player told the save was rejected ::  | intro-open
+XFAIL V30.5-D3 corrupt save [garbage-json]: rejected bytes preserved (backup) after New Game :: overwritten_on_start=True keys_after=['juragan-universe-v5']
+PASS  corrupt save [tampered-cash]: no crash, invalid save rejected (not loaded)
+XFAIL V30.5-D2 corrupt save [tampered-cash]: player told the save was rejected ::  | intro-open
+XFAIL V30.5-D3 corrupt save [tampered-cash]: rejected bytes preserved (backup) after New Game :: overwritten_on_start=True keys_after=['juragan-universe-v5']
+PASS  corrupt save [truncated]: no crash, invalid save rejected (not loaded)
+XFAIL V30.5-D2 corrupt save [truncated]: player told the save was rejected ::  | intro-open
+XFAIL V30.5-D3 corrupt save [truncated]: rejected bytes preserved (backup) after New Game :: overwritten_on_start=True keys_after=['juragan-universe-v5']
+FAIL  service_worker step completed :: TimeoutError('Page.wait_for_function: Timeout 30000ms exceeded.')
+INFO  WebGL[default-headless] args=[]: renderer "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+INFO  WebGL[swiftshader] args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader']: renderer "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+INFO  WebGL[angle-d3d11+ignore-blocklist] args=['--use-angle=d3d11', '--ignore-gpu-blocklist']: renderer "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+FINDING 390x844 warung / 844x390 world+warung / 1200x676 warung / 360x640 warung / 640x360 world+warung: overlapping HUD elements (same set as run2)
+PASS  captures 390x844 / 844x390 / 1200x676 / 360x640 / 640x360: no page errors
+SUMMARY hard_fail=1 xfail=6 xpass=0 findings=7
+# end_utc: 2026-12-10T03:23:54+00:00 duration_s: 216.4
+# exit_code: 1
