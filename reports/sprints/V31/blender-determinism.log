@@ -1,0 +1,9 @@
+V31 Blender prop export determinism (Blender 5.3.1, tools/make_props_blender.py, --factory-startup)
+runs 1-2  : 13/22 GLBs differed between identical runs (FAIL). Logs: blender-props-run1.log, run2.log
+runs 2-3  : sendok etc. differed; cause 1 = varying triangle order in index buffer (same triangles).
+runs 4-5  : after flushing denormals only: still 13 differ (FAIL). Logs run4/run5.
+runs 6-7  : after canonical triangle sort: 1 differs (bak_cuci, ~2.5e-11 float jitter in solidify/bevel normals) (FAIL).
+runs 8-9  : after snapping float accessors to 2^-20 grid + recomputing min/max + rebuilding GLB: 0 diffs (PASS).
+run 10-11 : flame geometry changed (content change, not a determinism test).
+runs 11-12: final script, 0 diffs across all 22 GLB + manifest.json (PASS). Command: diff -r -q <snapshot run11> assets/props -> exit 0.
+Residual risk: a value jittering across a 2^-20 grid boundary would still differ; not observed. Different Blender versions will change bytes.

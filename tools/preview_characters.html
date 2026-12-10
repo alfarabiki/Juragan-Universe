@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>V31 pratinjau karakter + properti (standalone, bukan runtime game)</title>
+<style>
+html,body{margin:0;background:#EEE9DF;overflow:hidden;font-family:system-ui,Segoe UI,sans-serif;color:#303A36}
+canvas{display:block;position:absolute;left:0;top:0}
+#ui{position:absolute;right:8px;top:8px;background:#F4F0E6E6;border-radius:8px;padding:6px 8px;font-size:13px}
+#err{position:absolute;left:8px;bottom:8px;color:#8a3b2e;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="lab"></canvas>
+<div id="ui"><label>Klip <select id="clip"></select></label></div>
+<div id="err"></div>
+<script>
+'use strict';
+// Standalone GLB viewer (NOT the game runtime): parses glTF 2.0 binary, samples LINEAR clips,
+// CPU skinning, flat shading, orthographic isometric camera, joint-attached props. No dependencies.
+// Query: scene=lineup|warung|props  clip=idle|walk|...|mixed  t=<sec freeze>  ppm=<px per metre>
+//        w,h  yaw,pitch (deg)  tx,tz (camera target, m)  cy (target height)  layout=row|grid
+//        labels=0|1  ids=a,b  spacing  cols
+const Q = new URLSearchParams(location.search);
+const W = +Q.get('w') || innerWidth, Hh = +Q.get('h') || innerHeight;
+const CBASE = '../assets/characters/', PBASE = '../assets/props/';
+const SCENE = Q.get('scene') || 'lineup', CLIP = Q.get('clip') || 'idle', FREEZE = Q.has('t') ? +Q.get('t') : null;
+const PPM = +Q.get('ppm') || 110, YAW = (+(Q.get('yaw') ?? 45)) * Math.PI / 180, PITCH = (+(Q.get('pitch') ?? 30)) * Math.PI / 180;
+const LAYOUT = Q.get('layout') || 'row', LABELS = Q.get('labels') !== '0';
+window.__ready = false; window.__errors = [];
+const err = m => { window.__errors.push(String(m)); document.getElementById('err').textContent += m + ' '; };
+window.addEventListener('error', e => err(e.message));
+
+const cv = document.getElementById('gl'), lab = document.getElementById('lab');
+for (const c of [cv, lab]) { c.width = W; c.height = Hh; c.style.width = W + 'px'; c.style.height = Hh + 'px'; }
+const gl = cv.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
+window.__gl = { webgl: !!gl };
+if (gl) {
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  window.__gl.vendor = gl.getParameter(gl.VENDOR); window.__gl.renderer = gl.getParameter(gl.RENDERER); window.__gl.version = gl.getParameter(gl.VERSION);
+  if (dbg) { window.__gl.unmaskedVendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL); window.__gl.unmaskedRenderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL); }
+} else err('WebGL tidak tersedia');
+
+// ---------- math ----------
+function m4mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+function trs(t, q, s) { const [x, y, z, w] = q, [a, b, c] = s || [1, 1, 1]; return new Float32Array([(1 - 2 * (y * y + z * z)) * a, 2 * (x * y + z * w) * a, 2 * (x * z - y * w) * a, 0, 2 * (x * y - z * w) * b, (1 - 2 * (x * x + z * z)) * b, 2 * (y * z + x * w) * b, 0, 2 * (x * z + y * w) * c, 2 * (y * z - x * w) * c, (1 - 2 * (x * x + y * y)) * c, 0, t[0], t[1], t[2], 1]); }
+function qEuler(dx, dy, dz) { const h = Math.PI / 360, X = [Math.sin(dx * h), 0, 0, Math.cos(dx * h)], Y = [0, Math.sin(dy * h), 0, Math.cos(dy * h)], Z = [0, 0, Math.sin(dz * h), Math.cos(dz * h)]; return qmul(qmul(Y, X), Z); }
+function qmul(a, b) { return [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]]; }
+function slerp(a, b, u) { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], bb = b; if (d < 0) { d = -d; bb = b.map(v => -v); }
+  if (d > .9995) { const r = a.map((v, i) => v + (bb[i] - v) * u), l = Math.hypot(...r); return r.map(v => v / l); }
+  const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - u) * th) / s, wb = Math.sin(u * th) / s; return a.map((v, i) => v * wa + bb[i] * wb); }
+const xf = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+
+// ---------- GLB ----------
+function parseGLB(ab) {
+  const dv = new DataView(ab);
+  if (dv.getUint32(0, true) !== 0x46546C67 || dv.getUint32(4, true) !== 2) throw new Error('bukan GLB v2');
+  const jl = dv.getUint32(12, true), json = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 20, jl)));
+  const bo = 20 + jl + 8, bin = ab.slice(bo, bo + dv.getUint32(20 + jl, true));
+  const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+  const acc = i => { const a = json.accessors[i], v = json.bufferViews[a.bufferView], n = a.count * NC[a.type], o = (v.byteOffset || 0) + (a.byteOffset || 0);
+    if (v.byteStride) throw new Error('byteStride tidak didukung');
+    return ({ 5126: Float32Array, 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array })[a.componentType].from(new ({ 5126: Float32Array, 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array })[a.componentType](bin, o, n)); };
+  return { json, acc };
+}
+function parents(json) { const p = json.nodes.map(() => -1); json.nodes.forEach((n, i) => (n.children || []).forEach(c => p[c] = i)); return p; }
+const nodeLocal = n => n.matrix ? new Float32Array(n.matrix) : trs(n.translation || [0, 0, 0], n.rotation || [0, 0, 0, 1], n.scale);
+// prims -> flat triangle arrays (positions in node space for skinned, world for static) + colours (+emissive flag)
+function primsToTris(json, acc, primList, matOf) {
+  const pos = [], col = [], jnt = [], wt = [];
+  for (const { p, m } of primList) {
+    const P = acc(p.attributes.POSITION), I = p.indices !== undefined ? acc(p.indices) : null, n = I ? I.length : P.length / 3;
+    const J = p.attributes.JOINTS_0 !== undefined ? acc(p.attributes.JOINTS_0) : null, Wt = J ? acc(p.attributes.WEIGHTS_0) : null;
+    const mat = json.materials[p.material] || {}, c = (mat.pbrMetallicRoughness || {}).baseColorFactor || [.8, .8, .8, 1], e = (mat.emissiveFactor || [0, 0, 0]).some(v => v > 0) ? 1 : 0;
+    for (let k = 0; k < n; k++) { const v = I ? I[k] : k; let q = [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]; if (m) q = xf(m, ...q); pos.push(...q); col.push(c[0], c[1], c[2], e);
+      if (J) { jnt.push(J[v * 4], J[v * 4 + 1], J[v * 4 + 2], J[v * 4 + 3]); wt.push(Wt[v * 4], Wt[v * 4 + 1], Wt[v * 4 + 2], Wt[v * 4 + 3]); } }
+  }
+  return { pos: new Float32Array(pos), col: new Float32Array(col), jnt: new Uint8Array(jnt), wt: new Float32Array(wt) };
+}
+function loadChar({ json, acc }) {
+  const meshNode = json.nodes.findIndex(n => n.mesh !== undefined), skin = json.skins[0];
+  const t = primsToTris(json, acc, json.meshes[json.nodes[meshNode].mesh].primitives.map(p => ({ p })));
+  const anims = {};
+  for (const a of json.animations) { let dur = 0;
+    const ch = a.channels.map(c => { const s = a.samplers[c.sampler], ti = acc(s.input); dur = Math.max(dur, ti[ti.length - 1]); return { node: c.target.node, path: c.target.path, t: ti, v: acc(s.output) }; });
+    anims[a.name] = { dur, ch }; }
+  const jointIndex = Object.fromEntries(skin.joints.map((j, k) => [json.nodes[j].name.replace(/^J_/, ''), j]));
+  return Object.assign(t, { nodes: json.nodes, parent: parents(json), joints: skin.joints, ibm: acc(skin.inverseBindMatrices), anims, jointIndex });
+}
+function loadProp({ json, acc }) {
+  const par = parents(json), world = []; const W_ = i => world[i] || (world[i] = par[i] < 0 ? nodeLocal(json.nodes[i]) : m4mul(W_(par[i]), nodeLocal(json.nodes[i])));
+  const list = []; json.nodes.forEach((n, i) => { if (n.mesh !== undefined) for (const p of json.meshes[n.mesh].primitives) list.push({ p, m: W_(i) }); });
+  return primsToTris(json, acc, list);
+}
+// ---------- animation / skinning ----------
+function sample(ch, time) {
+  const t = ch.t, n = ch.path === 'rotation' ? 4 : 3; let i = 0; while (i < t.length - 2 && t[i + 1] <= time) i++;
+  const u = Math.min(1, Math.max(0, (time - t[i]) / ((t[i + 1] - t[i]) || 1)));
+  const a = Array.from(ch.v.subarray(i * n, i * n + n)), b = Array.from(ch.v.subarray((i + 1) * n, (i + 1) * n + n));
+  return n === 4 ? slerp(a, b, u) : a.map((v, k) => v + (b[k] - v) * u);
+}
+function pose(C, clip, time) {
+  const A = C.anims[clip], N = C.nodes.length, T = C.nodes.map(n => n.translation || [0, 0, 0]), R = C.nodes.map(n => n.rotation || [0, 0, 0, 1]);
+  if (A) { const tt = A.dur ? ((time % A.dur) + A.dur) % A.dur : 0; for (const ch of A.ch) (ch.path === 'rotation' ? R : T)[ch.node] = sample(ch, tt); }
+  const world = new Array(N); const get = i => world[i] || (world[i] = C.parent[i] < 0 ? trs(T[i], R[i]) : m4mul(get(C.parent[i]), trs(T[i], R[i])));
+  for (let i = 0; i < N; i++) get(i);
+  const JM = C.joints.map((j, k) => m4mul(world[j], C.ibm.subarray(k * 16, k * 16 + 16)));
+  const out = new Float32Array(C.pos.length);
+  for (let v = 0; v < C.pos.length / 3; v++) {
+    const x = C.pos[v * 3], y = C.pos[v * 3 + 1], z = C.pos[v * 3 + 2]; let ox = 0, oy = 0, oz = 0;
+    for (let k = 0; k < 4; k++) { const w = C.wt[v * 4 + k]; if (!w) continue; const m = JM[C.jnt[v * 4 + k]];
+      ox += w * (m[0] * x + m[4] * y + m[8] * z + m[12]); oy += w * (m[1] * x + m[5] * y + m[9] * z + m[13]); oz += w * (m[2] * x + m[6] * y + m[10] * z + m[14]); }
+    out[v * 3] = ox; out[v * 3 + 1] = oy; out[v * 3 + 2] = oz;
+  }
+  return { pos: out, world };
+}
+// ---------- GL ----------
+let prog, buf;
+function initGL() {
+  const vs = `attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform mat4 vp;varying vec3 vc;
+  void main(){vec3 L=normalize(vec3(-0.45,0.85,0.55));float d=max(dot(n,L),0.0);float h=0.5+0.5*n.y;
+  vec3 lin=mix(c.rgb*(0.30+0.16*h+0.72*d),c.rgb*1.15,c.a);vc=pow(lin,vec3(1.0/2.2));gl_Position=vp*vec4(p,1.0);}`;
+  const fs = `precision mediump float;varying vec3 vc;void main(){gl_FragColor=vec4(vc,1.0);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) err(gl.getShaderInfoLog(o)); return o; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  buf = gl.createBuffer(); gl.enable(gl.DEPTH_TEST);
+}
+function camera() {
+  const d = [Math.cos(PITCH) * Math.sin(YAW), Math.sin(PITCH), Math.cos(PITCH) * Math.cos(YAW)];
+  const r = [Math.cos(YAW), 0, -Math.sin(YAW)], u = [-Math.sin(PITCH) * Math.sin(YAW), Math.cos(PITCH), -Math.sin(PITCH) * Math.cos(YAW)];
+  const tg = [+(Q.get('tx') || 0), +(Q.get('cy') ?? 0.8), +(Q.get('tz') || 0)];
+  const sx = 2 * PPM / W, sy = 2 * PPM / Hh, fz = 1 / 60, tr = r[0] * tg[0] + r[2] * tg[2], tu = u[0] * tg[0] + u[1] * tg[1] + u[2] * tg[2];
+  return { r, u, d, m: new Float32Array([r[0] * sx, u[0] * sy, -d[0] * fz, 0, r[1] * sx, u[1] * sy, -d[1] * fz, 0, r[2] * sx, u[2] * sy, -d[2] * fz, 0, -tr * sx, -tu * sy, 0, 1]) };
+}
+// ---------- scenes ----------
+const CLIPS = ['idle', 'walk', 'sit', 'sit_eat', 'cook_stir', 'carry_tray', 'pay', 'wash'];
+// Warung vignette (FB-1): cooking at the burner, eating at the table, serving, washing, paying.
+// actors: [id, x, z, yawDeg, clip, phase]; props: [id, x, y, z, yawDeg, anim] or attached {a: actorIndex, j: joint, off, rot}
+const WARUNG = {
+  actors: [
+    ['npc_eko', -1.55, -1.74, 0, 'cook_stir', 0], ['npc_siti', 0.3, -0.45, 0, 'sit_eat', 0.2], ['npc_rizky', 0.9, -0.45, 0, 'sit', 0.6],
+    ['npc_agus', 0.12, 0.65, 180, 'sit_eat', 0.9], ['npc_dewi', 2.0, -0.2, 180, 'idle', 0.3], ['npc_hadi', -0.6, -0.15, 90, 'carry_tray', 0],
+    ['npc_wulan', -1.7, 0.15, -90, 'wash', 0.4], ['npc_budi', 2.0, -0.85, 180, 'pay', 0.5], ['npc_maya', 2.0, -1.8, 0, 'idle', 0], ['npc_andi', 2.6, 0.75, -90, 'walk', 0.1]
+  ],
+  props: [
+    ['meja_masak', -1.3, 0, -1.2, 0], ['kompor', -1.55, .724, -1.2, 0], ['api_kompor', -1.55, .808, -1.2, 0, 'flame'], ['wajan_isi', -1.58, .845, -1.2, 0, 'wok'],
+    ['uap', -1.55, .93, -1.2, 0, 'steam'], ['panci', -0.95, .724, -1.25, 0], ['uap', -0.95, .98, -1.25, 0, 'steam2'], ['tabung_lpg', -2.15, 0, -1.3, 0],
+    ['piring', -0.8, .724, -1.0, 0], ['piring', -0.8, .75, -1.0, 20],
+    ['meja', 0.6, 0, 0.1, 0], ['kursi_plastik', 0.3, 0, -0.47, 0], ['kursi_plastik', 0.9, 0, -0.47, 0], ['kursi_plastik', 0.12, 0, 0.67, 0], ['kursi_plastik', 0.75, 0, 0.67, 0],
+    ['piring_nasi_goreng', 0.3, .754, -0.06, 0], ['gelas_kopi', 1.02, .754, -0.02, 0], ['piring_mie_goreng', 0.78, .754, -0.04, 0], ['mangkok_mie', 0.12, .754, 0.26, 0],
+    ['piring_nasi', 0.55, .754, 0.28, 0], ['piring_kotor', 1.05, .754, 0.3, 0],
+    ['bak_cuci', -2.2, 0, 0.15, 90], ['piring_kotor', -2.05, .74, 0.35, 0], ['meja', 2.0, 0, -1.35, 0], ['gelas_kopi', 1.7, .754, -1.4, 0],
+    ['sutil', 0, 0, 0, 0, null, { a: 0, j: 'hand_R', off: [0, -0.05, 0.02], rot: [0, 0, 0] }],
+    ['sendok', 0, 0, 0, 0, null, { a: 1, j: 'hand_R', off: [0, -0.07, 0.02], rot: [90, 0, 0] }],
+    ['sendok', 0, 0, 0, 0, null, { a: 3, j: 'hand_R', off: [0, -0.07, 0.02], rot: [90, 0, 0] }],
+    ['nampan', 0, 0, 0, 0, null, { a: 5, j: 'chest', off: [0, -0.16, 0.36], rot: [0, 0, 0] }],
+    ['piring_nasi_telur', 0, 0, 0, 0, null, { a: 5, j: 'chest', off: [-0.06, -0.147, 0.36], rot: [0, 0, 0] }],
+    ['gelas_kopi', 0, 0, 0, 0, null, { a: 5, j: 'chest', off: [0.12, -0.147, 0.4], rot: [0, 0, 0] }],
+    ['piring', 0, 0, 0, 0, null, { a: 6, j: 'hand_L', off: [-0.02, -0.08, 0.06], rot: [0, 0, 70] }]
+  ]
+};
+let chars = [], props = [], cam, propData = {};
+function propAnim(kind, t, i) {
+  const f = (t + i * 0.37);
+  if (kind === 'flame') { const s = 0.85 + 0.35 * Math.abs(Math.sin(f * 13)) + 0.1 * Math.sin(f * 31); return { s: [1 + 0.08 * Math.sin(f * 17), s, 1 + 0.08 * Math.cos(f * 19)] }; }
+  if (kind === 'steam' || kind === 'steam2') { const k = (f * (kind === 'steam' ? 0.9 : 0.6)) % 1; return { dy: k * 0.28, s: [0.7 + k, 0.7 + k, 0.7 + k] }; }
+  if (kind === 'wok') return { dx: 0.018 * Math.sin(f * 2 * Math.PI / 1.2 * 2), r: 5 * Math.sin(f * 2 * Math.PI / 1.2 * 2) };
+  return {};
+}
+function buildScene(time) {
+  const pn = [], cl = [];
+  const tri = (P, C, m) => { for (let i = 0; i < P.length; i += 9) {
+    const a = xf(m, P[i], P[i + 1], P[i + 2]), b = xf(m, P[i + 3], P[i + 4], P[i + 5]), d = xf(m, P[i + 6], P[i + 7], P[i + 8]);
+    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+    let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const l = Math.hypot(...n) || 1; n = n.map(v => v / l);
+    if (n[0] * cam.d[0] + n[1] * cam.d[1] + n[2] * cam.d[2] < 0) n = n.map(v => -v); // double-sided lighting
+    for (const [k, q] of [[0, a], [1, b], [2, d]]) { pn.push(...q, ...n); const c = (i / 3 + k) * 4; cl.push(C[c], C[c + 1], C[c + 2], C[c + 3]); } } };
+  ground(pn, cl);
+  const posed = chars.map(c => { const r = pose(c.data, c.clip, time + c.phase); c.M = trs(c.off, qEuler(0, c.yaw, 0)); tri(r.pos, c.data.col, c.M); return r; });
+  props.forEach((p, i) => {
+    const d = propData[p.id]; if (!d) return; const an = propAnim(p.anim, time, i);
+    let M;
+    if (p.attach) { const c = chars[p.attach.a], jw = posed[p.attach.a].world[c.data.jointIndex[p.attach.j]]; M = m4mul(c.M, m4mul(jw, trs(p.attach.off, qEuler(...p.attach.rot)))); }
+    else M = trs([p.pos[0] + (an.dx || 0), p.pos[1] + (an.dy || 0), p.pos[2]], qEuler(0, p.yaw + (an.r || 0), 0), an.s);
+    tri(d.pos, d.col, M);
+  });
+  return { pn, cl };
+}
+function ground(out, colr) {
+  const tile = .5, ext = 10, g = v => Math.pow(v, 2.2), a = [.86, .82, .74].map(g), b = [.80, .76, .68].map(g);
+  for (let x = -ext; x < ext; x++) for (let z = -ext; z < ext; z++) {
+    const c = (x + z) & 1 ? a : b, x0 = x * tile, z0 = z * tile, x1 = x0 + tile, z1 = z0 + tile;
+    for (const p of [[x0, z0], [x1, z0], [x1, z1], [x0, z0], [x1, z1], [x0, z1]]) { out.push(p[0], -0.002, p[1], 0, 1, 0); colr.push(...c, 0); }
+  }
+  for (const c of chars) { const s = [.5, .46, .40].map(g);
+    for (let k = 0; k < 12; k++) { const a0 = k / 12 * 6.283, a1 = (k + 1) / 12 * 6.283;
+      for (const p of [[0, 0], [Math.cos(a0) * .26, Math.sin(a0) * .2], [Math.cos(a1) * .26, Math.sin(a1) * .2]]) { out.push(c.off[0] + p[0], 0.001, c.off[2] + p[1], 0, 1, 0); colr.push(...s, 0); } } }
+}
+function draw(time) {
+  const { pn, cl } = buildScene(time), nv = pn.length / 6, data = new Float32Array(nv * 10);
+  for (let v = 0; v < nv; v++) { for (let k = 0; k < 6; k++) data[v * 10 + k] = pn[v * 6 + k]; for (let k = 0; k < 4; k++) data[v * 10 + 6 + k] = cl[v * 4 + k]; }
+  gl.viewport(0, 0, W, Hh); gl.clearColor(0xEE / 255, 0xE9 / 255, 0xDF / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+  for (const [nm, sz, of] of [['p', 3, 0], ['n', 3, 3], ['c', 4, 6]]) { const l = gl.getAttribLocation(prog, nm); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, 40, of * 4); }
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'vp'), false, cam.m);
+  gl.drawArrays(gl.TRIANGLES, 0, nv);
+  const ctx = lab.getContext('2d'); ctx.clearRect(0, 0, W, Hh);
+  if (!LABELS) return;
+  const proj = (x, y, z) => { const m = cam.m; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) + 1) / 2 * W, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13])) / 2 * Hh]; };
+  ctx.textAlign = 'center';
+  for (const c of chars) { const [px, py] = proj(c.off[0], 0, c.off[2]);
+    ctx.font = '600 12px system-ui,Segoe UI,sans-serif'; ctx.fillStyle = '#303A36'; ctx.fillText(c.meta.name, px, py + 18);
+    ctx.font = '10px system-ui,Segoe UI,sans-serif'; ctx.fillStyle = '#647C90'; ctx.fillText(SCENE === 'warung' ? c.clip : c.meta.role, px, py + 30);
+    if (SCENE !== 'warung') ctx.fillText(c.meta.sex + ' · ' + c.meta.triangles + ' tri', px, py + 41); }
+  if (SCENE === 'props') for (const p of props) { const [px, py] = proj(p.pos[0], 0, p.pos[2]); ctx.font = '10px system-ui,Segoe UI,sans-serif'; ctx.fillStyle = '#303A36'; ctx.fillText(p.id, px, py + 16); }
+}
+async function getGLB(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return parseGLB(await r.arrayBuffer()); }
+async function main() {
+  if (!gl) return;
+  initGL(); cam = camera();
+  const man = await (await fetch(CBASE + 'manifest.json')).json(), byId = Object.fromEntries(man.identities.map(m => [m.id, m]));
+  const charData = async id => (byId[id].data ||= loadChar(await getGLB(CBASE + byId[id].file)));
+  if (SCENE === 'warung') {
+    for (const [id, x, z, yaw, clip, ph] of WARUNG.actors) chars.push({ meta: byId[id], data: await charData(id), off: [x, 0, z], yaw, clip, phase: ph });
+    props = WARUNG.props.map(([id, x, y, z, yaw, anim, attach]) => ({ id, pos: [x, y, z], yaw, anim, attach }));
+  } else if (SCENE === 'props') {
+    // rows along the screen-right axis, each row nearer the camera; widths from manifest dims
+    const pm = await (await fetch(PBASE + 'manifest.json')).json(), want = (Q.get('cats') || 'furniture,cookware,food').split(',');
+    const rowOf = p => /furniture|station|fuel/.test(p.category) ? 'furniture' : /dining/.test(p.category) ? 'food' : 'cookware';
+    const fwd = [Math.sin(YAW), 0, Math.cos(YAW)];
+    want.forEach((row, ri) => {
+      const items = pm.props.filter(p => rowOf(p) === row), gap = row === 'food' ? 0.12 : 0.3;
+      const widths = items.map(p => Math.max(p.dims[0], p.dims[2]) + gap), total = widths.reduce((a, b) => a + b, 0); let acc = -total / 2;
+      items.forEach((p, i) => { const k = acc + widths[i] / 2; acc += widths[i]; const f = (ri - (want.length - 1) / 2) * (row === 'food' ? 0.5 : 1.3);
+        props.push({ id: p.id, pos: [cam.r[0] * k + fwd[0] * f, p.id === 'sutil' ? 0.29 : 0, cam.r[2] * k + fwd[2] * f], yaw: 0, anim: p.id === 'api_kompor' ? 'flame' : null }); });
+    });
+  } else {
+    const want = Q.get('ids') ? Q.get('ids').split(',') : null, n = man.identities.filter(m => !want || want.includes(m.id)).length, sp = +Q.get('spacing') || .85;
+    for (const m of man.identities) { if (want && !want.includes(m.id)) continue; const i = chars.length;
+      let off; if (LAYOUT === 'grid') { const cols = +Q.get('cols') || 4; off = [((i % cols) - (cols - 1) / 2) * 1.3, 0, (Math.floor(i / cols) - 1) * 1.4]; }
+      else { const k = (i - (n - 1) / 2) * sp; off = [cam.r[0] * k, 0, cam.r[2] * k]; }
+      chars.push({ meta: m, data: await charData(m.id), off, yaw: 0, clip: CLIP === 'mixed' ? CLIPS[i % CLIPS.length] : CLIP, phase: CLIP === 'mixed' ? i * .37 : 0 }); }
+  }
+  for (const id of new Set(props.map(p => p.id))) propData[id] = loadProp(await getGLB(PBASE + id + '.glb'));
+  const sel = document.getElementById('clip'); for (const c of ['mixed', ...CLIPS]) { const o = document.createElement('option'); o.textContent = c; o.selected = c === CLIP; sel.appendChild(o); }
+  sel.onchange = () => { Q.set('clip', sel.value); location.search = Q.toString(); };
+  window.__info = { scene: SCENE, characters: chars.length, props: props.length, clip: CLIP, ppm: PPM, yaw: +(Q.get('yaw') ?? 45), pitch: +(Q.get('pitch') ?? 30),
+    triangles: chars.reduce((t, c) => t + c.meta.triangles, 0) + props.reduce((t, p) => t + (propData[p.id] ? propData[p.id].pos.length / 9 : 0), 0) };
+  if (FREEZE !== null) { document.getElementById('ui').style.display = 'none'; draw(FREEZE); window.__ready = true; return; }
+  const t0 = performance.now(); const loop = () => { draw((performance.now() - t0) / 1000); window.__ready = true; requestAnimationFrame(loop); }; loop();
+}
+main().catch(e => err(e.stack || e));
+</script>
+</body>
+</html>

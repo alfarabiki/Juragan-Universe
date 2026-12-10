@@ -1,0 +1,422 @@
+{
+  "blender": "5.3.1",
+  "importer": "io_import_scene_gltf2 (bundled)",
+  "characters": [
+    {
+      "id": "npc_budi",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray",
+        "cook_stir",
+        "idle",
+        "pay",
+        "sit",
+        "sit_eat",
+        "walk",
+        "wash"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 702,
+      "pass": true
+    },
+    {
+      "id": "npc_siti",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.001",
+        "cook_stir.001",
+        "idle.001",
+        "pay.001",
+        "sit.001",
+        "sit_eat.001",
+        "walk.001",
+        "wash.001"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 806,
+      "pass": true
+    },
+    {
+      "id": "npc_rizky",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.002",
+        "cook_stir.002",
+        "idle.002",
+        "pay.002",
+        "sit.002",
+        "sit_eat.002",
+        "walk.002",
+        "wash.002"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 690,
+      "pass": true
+    },
+    {
+      "id": "npc_dewi",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.003",
+        "cook_stir.003",
+        "idle.003",
+        "pay.003",
+        "sit.003",
+        "sit_eat.003",
+        "walk.003",
+        "wash.003"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 726,
+      "pass": true
+    },
+    {
+      "id": "npc_andi",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.004",
+        "cook_stir.004",
+        "idle.004",
+        "pay.004",
+        "sit.004",
+        "sit_eat.004",
+        "walk.004",
+        "wash.004"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 688,
+      "pass": true
+    },
+    {
+      "id": "npc_rina",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.005",
+        "cook_stir.005",
+        "idle.005",
+        "pay.005",
+        "sit.005",
+        "sit_eat.005",
+        "walk.005",
+        "wash.005"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 790,
+      "pass": true
+    },
+    {
+      "id": "npc_agus",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.006",
+        "cook_stir.006",
+        "idle.006",
+        "pay.006",
+        "sit.006",
+        "sit_eat.006",
+        "walk.006",
+        "wash.006"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 766,
+      "pass": true
+    },
+    {
+      "id": "npc_lina",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.007",
+        "cook_stir.007",
+        "idle.007",
+        "pay.007",
+        "sit.007",
+        "sit_eat.007",
+        "walk.007",
+        "wash.007"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 770,
+      "pass": true
+    },
+    {
+      "id": "npc_eko",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.008",
+        "cook_stir.008",
+        "idle.008",
+        "pay.008",
+        "sit.008",
+        "sit_eat.008",
+        "walk.008",
+        "wash.008"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 700,
+      "pass": true
+    },
+    {
+      "id": "npc_wulan",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.009",
+        "cook_stir.009",
+        "idle.009",
+        "pay.009",
+        "sit.009",
+        "sit_eat.009",
+        "walk.009",
+        "wash.009"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 726,
+      "pass": true
+    },
+    {
+      "id": "npc_hadi",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.010",
+        "cook_stir.010",
+        "idle.010",
+        "pay.010",
+        "sit.010",
+        "sit_eat.010",
+        "walk.010",
+        "wash.010"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 714,
+      "pass": true
+    },
+    {
+      "id": "npc_maya",
+      "armature": true,
+      "mesh": true,
+      "bones": 18,
+      "vertexGroups": 18,
+      "armatureModifier": true,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "actions": [
+        "carry_tray.011",
+        "cook_stir.011",
+        "idle.011",
+        "pay.011",
+        "sit.011",
+        "sit_eat.011",
+        "walk.011",
+        "wash.011"
+      ],
+      "clipsFound": [
+        "idle",
+        "walk",
+        "sit",
+        "sit_eat",
+        "cook_stir",
+        "carry_tray",
+        "pay",
+        "wash"
+      ],
+      "meshTriangles": 724,
+      "pass": true
+    }
+  ],
+  "render": {
+    "ok": true,
+    "file": "reports/sprints/V31/captures/blender-import-walk.png",
+    "engine": "BLENDER_WORKBENCH",
+    "frame": 6,
+    "fps": 24
+  },
+  "pass": true
+}

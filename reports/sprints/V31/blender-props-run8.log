@@ -1,0 +1,138 @@
+INFO Draco is available, use library at C:\Users\alfar\scoop\apps\blender\current\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Users\alfar\scoop\apps\blender\current\blender.shared\bf_intern_meshopt_bridge.dll
+15:44:42 | INFO: Starting glTF 2.0 export
+15:44:42 | INFO: Extracting primitive: kompor
+15:44:42 | INFO: Primitives created: 3
+15:44:42 | INFO: Finished glTF 2.0 export in 0.06023263931274414 s
+
+PROP kompor 300 tris [0.46, 0.12, 0.41]
+15:44:42 | INFO: Starting glTF 2.0 export
+15:44:42 | INFO: Extracting primitive: api_kompor
+15:44:42 | INFO: Primitives created: 2
+15:44:42 | INFO: Finished glTF 2.0 export in 0.02152705192565918 s
+
+PROP api_kompor 94 tris [0.161, 0.085, 0.168]
+15:44:42 | INFO: Starting glTF 2.0 export
+15:44:42 | INFO: Extracting primitive: tabung_lpg
+15:44:42 | INFO: Primitives created: 3
+15:44:43 | INFO: Finished glTF 2.0 export in 0.020407676696777344 s
+
+PROP tabung_lpg 324 tris [0.312, 0.46, 0.32]
+15:44:43 | INFO: Starting glTF 2.0 export
+15:44:43 | INFO: Extracting primitive: wajan
+15:44:43 | INFO: Primitives created: 3
+15:44:43 | INFO: Finished glTF 2.0 export in 0.04383420944213867 s
+
+PROP wajan 476 tris [0.763, 0.1417, 0.48]
+15:44:43 | INFO: Starting glTF 2.0 export
+15:44:43 | INFO: Extracting primitive: wajan_isi
+15:44:43 | INFO: Primitives created: 6
+15:44:43 | INFO: Finished glTF 2.0 export in 0.056340694427490234 s
+
+PROP wajan_isi 796 tris [0.763, 0.1417, 0.48]
+15:44:43 | INFO: Starting glTF 2.0 export
+15:44:43 | INFO: Extracting primitive: panci
+15:44:43 | INFO: Primitives created: 2
+15:44:43 | INFO: Finished glTF 2.0 export in 0.021478652954101562 s
+
+PROP panci 276 tris [0.41, 0.2675, 0.32]
+15:44:44 | INFO: Starting glTF 2.0 export
+15:44:44 | INFO: Extracting primitive: sutil
+15:44:44 | INFO: Primitives created: 2
+15:44:44 | INFO: Finished glTF 2.0 export in 0.016394615173339844 s
+
+PROP sutil 24 tris [0.07, 0.28, 0.02]
+15:44:44 | INFO: Starting glTF 2.0 export
+15:44:44 | INFO: Extracting primitive: meja_masak
+15:44:44 | INFO: Primitives created: 4
+15:44:44 | INFO: Finished glTF 2.0 export in 0.017871379852294922 s
+
+PROP meja_masak 180 tris [1.2, 0.724, 0.6]
+15:44:44 | INFO: Starting glTF 2.0 export
+15:44:44 | INFO: Extracting primitive: bak_cuci
+15:44:44 | INFO: Primitives created: 3
+15:44:44 | INFO: Finished glTF 2.0 export in 0.022387027740478516 s
+
+PROP bak_cuci 464 tris [0.6, 0.7511, 0.48]
+15:44:44 | INFO: Starting glTF 2.0 export
+15:44:44 | INFO: Extracting primitive: uap
+15:44:45 | INFO: Primitives created: 1
+15:44:45 | INFO: Finished glTF 2.0 export in 0.009054899215698242 s
+
+PROP uap 192 tris [0.1184, 0.232, 0.0956]
+15:44:45 | INFO: Starting glTF 2.0 export
+15:44:45 | INFO: Extracting primitive: piring
+15:44:45 | INFO: Primitives created: 2
+15:44:45 | INFO: Finished glTF 2.0 export in 0.016310930252075195 s
+
+PROP piring 272 tris [0.3076, 0.0352, 0.3076]
+15:44:45 | INFO: Starting glTF 2.0 export
+15:44:45 | INFO: Extracting primitive: piring_kotor
+15:44:45 | INFO: Primitives created: 4
+15:44:45 | INFO: Finished glTF 2.0 export in 0.04739236831665039 s
+
+PROP piring_kotor 416 tris [0.3076, 0.0352, 0.3076]
+15:44:45 | INFO: Starting glTF 2.0 export
+15:44:45 | INFO: Extracting primitive: piring_nasi
+15:44:45 | INFO: Primitives created: 6
+15:44:45 | INFO: Finished glTF 2.0 export in 0.050167083740234375 s
+
+PROP piring_nasi 820 tris [0.3076, 0.0821, 0.3076]
+15:44:46 | INFO: Starting glTF 2.0 export
+15:44:46 | INFO: Extracting primitive: piring_nasi_goreng
+15:44:46 | INFO: Primitives created: 8
+15:44:46 | INFO: Finished glTF 2.0 export in 0.03781247138977051 s
+
+PROP piring_nasi_goreng 624 tris [0.3076, 0.0912, 0.3076]
+15:44:46 | INFO: Starting glTF 2.0 export
+15:44:46 | INFO: Extracting primitive: piring_nasi_telur
+15:44:46 | INFO: Primitives created: 7
+15:44:46 | INFO: Finished glTF 2.0 export in 0.038674116134643555 s
+
+PROP piring_nasi_telur 568 tris [0.3076, 0.0839, 0.3076]
+15:44:46 | INFO: Starting glTF 2.0 export
+15:44:46 | INFO: Extracting primitive: piring_mie_goreng
+15:44:46 | INFO: Primitives created: 7
+15:44:46 | INFO: Finished glTF 2.0 export in 0.03124856948852539 s
+
+PROP piring_mie_goreng 924 tris [0.3076, 0.092, 0.3076]
+15:44:47 | INFO: Starting glTF 2.0 export
+15:44:47 | INFO: Extracting primitive: mangkok_mie
+15:44:47 | INFO: Primitives created: 6
+15:44:47 | INFO: Finished glTF 2.0 export in 0.06250691413879395 s
+
+PROP mangkok_mie 820 tris [0.22, 0.0905, 0.22]
+15:44:47 | INFO: Starting glTF 2.0 export
+15:44:47 | INFO: Extracting primitive: gelas_kopi
+15:44:47 | INFO: Primitives created: 2
+15:44:47 | INFO: Finished glTF 2.0 export in 0.009885072708129883 s
+
+PROP gelas_kopi 236 tris [0.1552, 0.108, 0.14]
+15:44:47 | INFO: Starting glTF 2.0 export
+15:44:47 | INFO: Extracting primitive: sendok
+15:44:47 | INFO: Primitives created: 1
+15:44:47 | INFO: Finished glTF 2.0 export in 0.01906895637512207 s
+
+PROP sendok 60 tris [0.04, 0.01, 0.178]
+15:44:47 | INFO: Starting glTF 2.0 export
+15:44:47 | INFO: Extracting primitive: nampan
+15:44:47 | INFO: Primitives created: 2
+15:44:47 | INFO: Finished glTF 2.0 export in 0.024906396865844727 s
+
+PROP nampan 156 tris [0.422, 0.025, 0.302]
+15:44:48 | INFO: Starting glTF 2.0 export
+15:44:48 | INFO: Extracting primitive: meja
+15:44:48 | INFO: Primitives created: 3
+15:44:48 | INFO: Finished glTF 2.0 export in 0.012648344039916992 s
+
+PROP meja 192 tris [1.2, 0.754, 0.6]
+15:44:48 | INFO: Starting glTF 2.0 export
+15:44:48 | INFO: Extracting primitive: kursi_plastik
+15:44:48 | INFO: Primitives created: 1
+15:44:48 | INFO: Finished glTF 2.0 export in 0.011257648468017578 s
+
+PROP kursi_plastik 268 tris [0.344, 0.4218, 0.344]
+PASS: 22 props -> D:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-a0ba076e615426a47\assets\props
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
