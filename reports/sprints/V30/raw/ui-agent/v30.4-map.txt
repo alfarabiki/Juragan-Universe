@@ -1,0 +1,14 @@
+emitted=70 uiLocal=20 engineDispatched=50 handledStatic=50
+deadButtons: -
+unreachable: -
+throwing: -
+badShape: -
+acceptsInvalidParams: -
+mutatesMoneyOnFailure: -
+mutatesStateOnFailure: -
+adversarialThrows: fixtureSell, job
+adversarialAccepted: cafeMenuToggle
+adversarialMutatesMoney: -
+adversarialPollutesGlobal: cafeMenuToggle
+deadPanels: -
+wrote docs\UI-COMMAND-MAP.json

@@ -1,0 +1,153 @@
+
+> juragan-universe-alpha@29.0.0 test
+> node --test tests/*.test.cjs
+
+✔ room is paid individually, cannot furnish or list before ownership; no auto occupancy (215.1121ms)
+✔ monthly affordability, liquid balance and pet restriction independently enforced (4.3349ms)
+✔ application then owner approval debits same NPC budget exactly once, locks 30-day contract (39.1263ms)
+✔ changed quote expires; applicant cannot be charged after repricing (5.7118ms)
+✔ gym and PT use recurring affordability, trainer slots and rolling PT spend (115.648ms)
+✔ legacy opened rooms preserved and closed room slots migrated without free inventory (1.8511ms)
+✔ 30-day renewal uses locked rent; default exits and returns room to market (6.5162ms)
+✔ new capacity after paid expansion is unowned and empty (2.9132ms)
+✔ discretionary spending preserves accrued monthly commitments; emergency balance remains available (6.1721ms)
+✔ seed repeatable; different seeds yield different worlds (47.7025ms)
+✔ procurement ledger and invalid quantity (1.8663ms)
+✔ order cook serve consumes inputs and pays from NPC (15.3351ms)
+✔ employee delegation serves customers (38.393ms)
+✔ level gate and job skip no world advance or duplicate charge (1.7295ms)
+✔ natural completion and blocked duplicate (35.679ms)
+✔ simulated purchase idempotent; unknown receipt rejected (66.0823ms)
+✔ cross-business same NPC and ledger (8.0773ms)
+✔ save roundtrip and tamper check (6.1839ms)
+✔ 50 seeded runs, bounded state and balanced ledgers (440.5143ms)
+✔ FIFO spoilage and inventory reconciliation (1.2071ms)
+✔ supplier selection changes actual cost (0.8822ms)
+✔ delegation replenishes stock and controls cleanliness (8.0399ms)
+✔ sector capacity and stock management (1.0432ms)
+✔ laundry capacity and actual service settlement (2.7619ms)
+✔ leases and memberships do not charge before due date (2.8602ms)
+✔ invalid save shapes safely rejected (0.4909ms)
+✔ 100 seeds: 14 simulated days, all sectors active, no negative balances (3433.4255ms)
+✔ natural progression from origin through all five businesses, without unlocking or injecting money (317.1595ms)
+✔ visit needs mutual affinity, consent, policy and physical co-location (11.6035ms)
+✔ visitor must arrive with host, leaves after time, no duplicated visit (2.4514ms)
+✔ rule change cancels planned visit and health prevents attendance (1.367ms)
+✔ nighttime noisy guest affects only physically present neighbour and generates complaint once (3.6464ms)
+✔ deterministic travel, one physical location, elapsed minute accounting (748.1059ms)
+✔ NPC at hospital cannot place food order; treatment pays external provider once and recovers (30.3217ms)
+✔ social interactions require co-location and are reciprocal (3.1148ms)
+✔ low condition and gym usage can create an injury, leading to medical visit (14.2946ms)
+✔ 20 seeded worlds, 10 days, shared ledgers and routes valid (13598.8255ms)
+✔ mutual social plans require both NPCs to be interested and physically together (1.7316ms)
+✔ serialized world preserves journey, health, room and financial state (147.3161ms)
+✔ all 90 inter-place pedestrian routes connected, no blocked cells and no diagonal shortcuts (209.3222ms)
+✔ legacy in-flight journey migration preserves deadline and builds path (8.5084ms)
+✔ route cache isolated from save mutation (0.5525ms)
+✔ V6 migration preserves ledger, occupants and IDs (11.8422ms)
+✔ room footprint, corridor, move and sell; no charge on rejection (4.7551ms)
+✔ every simulated minute checked, deterministic noise and victim effect; resolve exactly once (5.6012ms)
+✔ cat incident affects hygiene; cleaning and pet care prevent immediate replay (1.8777ms)
+✔ AC prevents heat complaint but raises electricity costs (3.3407ms)
+✔ rent charged once at due date, not by legacy engine (15.2849ms)
+✔ café construction uses real job clock and diamond; sales debit shared NPC budget (10.5311ms)
+✔ room expansion syncs capacity (1.377ms)
+✔ 30 seeded multi-business worlds for 10 game days, no invariant failure (3838.0976ms)
+✔ migrate legacy save without losing balances (6.6243ms)
+✔ furniture placement, collision, capacity, move and resale (4.898ms)
+✔ blocked construction and sector restriction (0.9669ms)
+✔ NPC daily schedule and social memory are deterministic (100.4827ms)
+✔ 25 seeded V6 worlds keep valid property, NPC and accounting (1003.8837ms)
+✔ V13 migration preserves existing money, room, member and save integrity (13.9085ms)
+✔ V13 sick worker earns less, dependents consume budget and savings remain separate (10.9584ms)
+✔ V13 household costs lower affordability and protected amount is not discretionary (1.5797ms)
+✔ V14 mutual affinity and choice; exclusive reciprocal partner; separate money (54.3871ms)
+✔ V14 opt-out and remote contact cannot create relationship (1.5384ms)
+✔ V14 commitment and separation update both partners (1.9027ms)
+✔ V15 PT charges exactly once, capacity and daily limit enforced, equipment purchase tracked (14.8662ms)
+✔ V15 completed program affects fitness or triggers hospital path; no phantom payment (39.8026ms)
+✔ V15 rejects absent and injured NPCs and does not consume money (1.482ms)
+✔ V15 save migration and deterministic seeded simulation (344.6723ms)
+✔ V15 injury from completed exercise reaches hospital and creates medical expense (18.3641ms)
+✔ floor requires open kos and funds (11.6662ms)
+✔ paid construction, no premature rooms or repeat payment (99.0311ms)
+✔ diamond quote stale and replay rejected; no double completion (51.3693ms)
+✔ new room requires purchase and bed before listing (5.4911ms)
+✔ V15 save migrated without losing cash or room fixtures (2.0844ms)
+✔ rival purchase debits NPC and external expense, not player (16.8753ms)
+✔ rival refuses repeat, poor NPC, wrong location, stockout (1.5901ms)
+✔ player pricing changes relative offer attractiveness (27.11ms)
+✔ seeded market simulation valid with actual external sales (1862.7483ms)
+✔ V19 menu purchase, stock, sale and ledger conservation (16.5987ms)
+✔ V19 reject stock overflow, invalid price, closed cafe and unaffordable purchase (2.3615ms)
+✔ V19 legacy migration preserves cash and old cafe settings (4.463ms)
+(node:21288) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sandbox purchase replay, cross account, conflicting sku, spend, insufficient funds (14.5987ms)
+✔ cloud CAS save, isolation, invalid data, durable SQLite reopen (263.3799ms)
+✔ HTTP sandbox auth, cookie, save and admin isolation (1164.3122ms)
+✔ production mode fails closed (0.7982ms)
+✔ one physical stove; recruiting does not add equipment (31.7605ms)
+✔ expansion debits exactly once per purchased slot; maximum four (3.1589ms)
+✔ plate ready then eating; payment once and seat held (38.0237ms)
+✔ closed, broken, repair and missing ingredients are explicit (19.3298ms)
+✔ cancel cooked order tracks waste and frees station without refund (2.6524ms)
+✔ expired cooked order tracks waste (6.54ms)
+✔ insufficient funds show reason; credit alternative or cancel (3.9309ms)
+✔ V22 migration preserves old in-flight orders; reject corrupt station (4.1062ms)
+✔ seat sale cannot strand customers (2.5322ms)
+✔ staff skips blocked order instead of stalling the service queue (2.9078ms)
+✔ V24 six recipes, menu gating, ingredient costs and FIFO consumption (118.1604ms)
+✔ V24 last menu protected, disabled item is not selected by new orders (1103.341ms)
+✔ V24 new perishables expire, stock and ledger reconcile (357.7071ms)
+✔ V25 distinct station wear, unavailable slot skipped (3.4689ms)
+✔ V25 bought stations, cap and migration preserve ongoing orders (2.3975ms)
+✔ V26 service transfers exactly one plate and one payment; dirty after dining (18.1931ms)
+✔ V26 blocked plate service gives remedy and keeps order and cash (14.8508ms)
+✔ V26 automated dish wash is accounted (2.4599ms)
+✔ V28 table move blocks while occupied; validated move retains ownership and cash (2.6619ms)
+✔ V29 rejects tampered plate and station ledgers (3.111ms)
+✔ V30.4 UI emits commands from ui.js and every engine-bound type has a handler (54.539ms)
+✔ V30.4 UI-local types are intercepted in ui.js and never need an engine handler (1.7176ms)
+✔ V30.4 no emitted command throws or returns a malformed result on missing/invalid params (1.2491ms)
+✔ V30.4 parameterised commands reject missing/invalid params with a reason (1.3994ms)
+✔ V30.4 failed commands never change cash, ledger, diamond or any other state (0.6216ms)
+✔ V30.4 every UI panel link renders (0.5509ms)
+✔ V30.4 kos capacity button is labelled with the floor cost it actually charges (2.1226ms)
+⚠ V30.4 engine rejects prototype-key params without throwing or polluting globals (8.1946ms) # engine: job/fixtureSell throw, cafeMenuToggle writes Object.enabled
+ℹ tests 111
+ℹ suites 0
+ℹ pass 110
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 1
+ℹ duration_ms 15538.5149
+
+✖ failing tests:
+
+test at tests\v30-ui-commands.test.cjs:11:1
+⚠ V30.4 engine rejects prototype-key params without throwing or polluting globals (8.1946ms) # engine: job/fixtureSell throw, cafeMenuToggle writes Object.enabled
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'fixtureSell',
+  +   'job'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (D:\Code\Personal\Games\Juragan Universe\.claude\worktrees\agent-a854e75803ed3cb54\tests\v30-ui-commands.test.cjs:11:172)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'fixtureSell', 'job' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,13 @@
+{
+ "kosFloorLabel": true,
+ "kosFloorCharged": 750000,
+ "toast": "Konstruksi dimulai",
+ "gymBuilding": true,
+ "laundryLocked": true,
+ "cafeLocked": true,
+ "noBillsNoButton": true,
+ "focusKeptAfterTicks": true,
+ "priceSaved": true,
+ "inputBlurredAfterSave": true,
+ "errors": []
+}
