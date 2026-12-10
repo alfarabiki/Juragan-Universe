@@ -50,3 +50,10 @@ Floor facade, interior shading, walking motion, map parity work, five new origin
 - V27: five sector cutaway previews, existing gym/room retained.
 - V28: warung fixture move grid linked to table positions; protect occupied seats.
 - V29: lighting, zoom modes, detailed props, responsive UI and regression/soak. Browser first failure preserved; corrected. 103 tests, 420 cumulative game days, 16 worlds, two browser suites. NO-GO; Canvas fallback only.
+
+## V30 (2026-12-10) - baseline reproduction, events, service QA
+- `src/core-v30.js` top wrapper: event envelope, bounded log, command idempotency (`requestId`); `docs/EVENT-CATALOG.json`.
+- Service serve/wash fixes, UI command map (70 types), prototype-key guards, server hardening, rejected-save backup, import migrate.
+- Real-origin storage proof, 14 legacy save fixtures, 160 pass / 0 fail / 8 todo.
+- Correction: lead overwrote historical v29 evidence PNGs during re-runs; restored (187b97f) and runner redirected. See reports/sprints/V30/REPORT.md.
+- V35.S1 spike merged: ADR-0001 selects Three.js (pinned 0.187.0) as main runtime; Godot BLOCKED (not installed).
