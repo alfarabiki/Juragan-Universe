@@ -1,0 +1,616 @@
+{
+ "env": {
+  "utc": "20261210T032438Z",
+  "git_sha": "93401a11096b7d8ea990af8515f135168ff0395f",
+  "git_dirty": true,
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "node": "v24.14.1",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "argv": [
+   "tools/gpu_bench.py",
+   "--configs",
+   "headless-default",
+   "--seconds",
+   "2",
+   "--parity-ticks",
+   "10"
+  ],
+  "playwright": "1.61.0",
+  "host_gpu_wmi": "{\n    \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n    \"DriverVersion\":  \"32.0.101.5542\"\n}",
+  "host_cpu_wmi": "12th Gen Intel(R) Core(TM) i7-1255U"
+ },
+ "probe": [
+  {
+   "config": "headless-default",
+   "headless": true,
+   "args": [
+    "--enable-precise-memory-info"
+   ],
+   "browser_version": "158.0.8127.37",
+   "command_line": "unavailable: CDPSession.send: Protocol error (Browser.getBrowserCommandLine): Command line not returned because --enable-automation not set.",
+   "cdp_gpu": {
+    "devices": [
+     {
+      "vendorId": 32902,
+      "deviceId": 18088,
+      "subSysId": 2317291580,
+      "revision": 12,
+      "vendorString": "",
+      "deviceString": "Intel(R) Iris(R) Xe Graphics",
+      "driverVendor": "Intel",
+      "driverVersion": "32.0.101.5542"
+     },
+     {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "subSysId": 0,
+      "revision": 0,
+      "vendorString": "",
+      "deviceString": "Microsoft Basic Render Driver",
+      "driverVendor": "",
+      "driverVersion": "10.0.26100.9818"
+     }
+    ],
+    "featureStatus": {
+     "2d_canvas": "enabled",
+     "direct_rendering_display_compositor": "disabled_off_ok",
+     "gpu_compositing": "enabled",
+     "multiple_raster_threads": "enabled_on",
+     "opengl": "enabled_on",
+     "rasterization": "enabled",
+     "skia_graphite": "disabled_off",
+     "trees_in_viz": "disabled_off",
+     "video_decode": "enabled",
+     "video_encode": "enabled",
+     "webgl": "enabled",
+     "webgpu": "enabled",
+     "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": 20
+   },
+   "probe": {
+    "webgl2": {
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "vendor": "WebKit",
+     "renderer": "WebKit WebGL",
+     "unmaskedVendor": "Google Inc. (Intel)",
+     "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "maxTextureSize": 16384,
+     "timerQuery": true
+    },
+    "webgl": {
+     "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+     "vendor": "WebKit",
+     "renderer": "WebKit WebGL",
+     "unmaskedVendor": "Google Inc. (Intel)",
+     "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "maxTextureSize": 16384,
+     "timerQuery": true
+    },
+    "webglNoMajorPerfCaveat": true,
+    "webgpu": {
+     "vendor": "intel",
+     "architecture": "gen-12lp",
+     "device": "",
+     "description": "",
+     "isFallbackAdapter": false
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "dpr": 1,
+    "hardwareConcurrency": 12
+   },
+   "class": "hardware",
+   "chrome_gpu_screenshot": "chrome-gpu-headless-default.png"
+  }
+ ],
+ "bench": [
+  {
+   "scene": "A-v29-play",
+   "viewport": "desktop-1200x676",
+   "frames": 120,
+   "seconds": 2.0,
+   "fps_mean": 59.52,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 33.3,
+    "mean": 16.801,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 11.3,
+    "p95": 14.9,
+    "p99": 18.4,
+    "max": 30.3
+   },
+   "js_heap_used_mb": 80.13,
+   "main_thread_busy_pct": 70.7,
+   "script_pct": 66.5,
+   "diagnostics": {
+    "renderer": "WebGL",
+    "frames": 185,
+    "triangles": 6574,
+    "models": 38
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-A-v29-play-desktop-1200x676.png",
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g1",
+   "viewport": "desktop-1200x676",
+   "frames": 121,
+   "seconds": 2.0,
+   "fps_mean": 60.02,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.9,
+    "p99": 17.0,
+    "max": 17.3,
+    "mean": 16.663,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 4.7,
+    "p95": 7,
+    "p99": 7.9,
+    "max": 8
+   },
+   "js_heap_used_mb": 15.44,
+   "main_thread_busy_pct": 34.5,
+   "script_pct": 30.9,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 191,
+    "triangles": 35912,
+    "calls": 618,
+    "geometries": 214,
+    "textures": 3,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 24,
+    "grid": 1,
+    "shadows": true,
+    "pixelRatio": 1
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g1-desktop-1200x676.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 578.9909805185652,
+     "y": 258.9636742711841
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 578.990966796875,
+     "y": 258.96368408203125
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g1-noshadow",
+   "viewport": "desktop-1200x676",
+   "frames": 121,
+   "seconds": 2.0,
+   "fps_mean": 60.02,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.9,
+    "max": 17.0,
+    "mean": 16.661,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 1.8,
+    "p95": 2.3,
+    "p99": 3.1,
+    "max": 3.2
+   },
+   "js_heap_used_mb": 13.95,
+   "main_thread_busy_pct": 13.2,
+   "script_pct": 11.1,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 190,
+    "triangles": 17956,
+    "calls": 309,
+    "geometries": 214,
+    "textures": 1,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 24,
+    "grid": 1,
+    "shadows": false,
+    "pixelRatio": 1
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g1-noshadow-desktop-1200x676.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 578.9909805185652,
+     "y": 258.9636742711841
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 578.990966796875,
+     "y": 258.96368408203125
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g3",
+   "viewport": "desktop-1200x676",
+   "frames": 121,
+   "seconds": 2.0,
+   "fps_mean": 60.02,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.9,
+    "max": 16.9,
+    "mean": 16.661,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 7,
+    "p95": 12.8,
+    "p99": 14.3,
+    "max": 14.5
+   },
+   "js_heap_used_mb": 20.88,
+   "main_thread_busy_pct": 48.2,
+   "script_pct": 46.0,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 191,
+    "triangles": 54540,
+    "calls": 966,
+    "geometries": 214,
+    "textures": 3,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 72,
+    "grid": 3,
+    "shadows": true,
+    "pixelRatio": 1
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g3-desktop-1200x676.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 578.9909805185652,
+     "y": 258.9636742711841
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 578.990966796875,
+     "y": 258.96368408203125
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "A-v29-play",
+   "viewport": "portrait-390x844",
+   "frames": 118,
+   "seconds": 2.03,
+   "fps_mean": 57.56,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.3,
+    "max": 33.4,
+    "mean": 17.373,
+    "over_33ms": 1
+   },
+   "raf_cpu_ms": {
+    "p50": 15.9,
+    "p95": 19.3,
+    "p99": 21.7,
+    "max": 44.8
+   },
+   "js_heap_used_mb": 24.28,
+   "main_thread_busy_pct": 97.6,
+   "script_pct": 93.9,
+   "diagnostics": {
+    "renderer": "WebGL",
+    "frames": 188,
+    "triangles": 6574,
+    "models": 38
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-A-v29-play-portrait-390x844.png",
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g1",
+   "viewport": "portrait-390x844",
+   "frames": 121,
+   "seconds": 2.0,
+   "fps_mean": 60.02,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9,
+    "mean": 16.662,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 5.5,
+    "p95": 6.9,
+    "p99": 7.6,
+    "max": 8.1
+   },
+   "js_heap_used_mb": 15.36,
+   "main_thread_busy_pct": 37.5,
+   "script_pct": 33.8,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 191,
+    "triangles": 35268,
+    "calls": 603,
+    "geometries": 214,
+    "textures": 3,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 24,
+    "grid": 1,
+    "shadows": true,
+    "pixelRatio": 1.5
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g1-portrait-390x844.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 183.87330006694776,
+     "y": 380.14114595054633
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 183.87330627441406,
+     "y": 380.1411437988281
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g1-noshadow",
+   "viewport": "portrait-390x844",
+   "frames": 121,
+   "seconds": 2.0,
+   "fps_mean": 60.02,
+   "frame_ms": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.9,
+    "max": 16.9,
+    "mean": 16.661,
+    "over_33ms": 0
+   },
+   "raf_cpu_ms": {
+    "p50": 2.5,
+    "p95": 4.1,
+    "p99": 6.4,
+    "max": 14.3
+   },
+   "js_heap_used_mb": 12.59,
+   "main_thread_busy_pct": 19.7,
+   "script_pct": 16.7,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 193,
+    "triangles": 17312,
+    "calls": 294,
+    "geometries": 208,
+    "textures": 1,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 24,
+    "grid": 1,
+    "shadows": false,
+    "pixelRatio": 1.5
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g1-noshadow-portrait-390x844.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 183.87330006694776,
+     "y": 380.14114595054633
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 183.87330627441406,
+     "y": 380.1411437988281
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  },
+  {
+   "scene": "B-three-g3",
+   "viewport": "portrait-390x844",
+   "frames": 85,
+   "seconds": 2.07,
+   "fps_mean": 40.66,
+   "frame_ms": {
+    "p50": 16.8,
+    "p95": 49.9,
+    "p99": 50.0,
+    "max": 66.6,
+    "mean": 24.594,
+    "over_33ms": 16
+   },
+   "raf_cpu_ms": {
+    "p50": 18.1,
+    "p95": 48.6,
+    "p99": 50.3,
+    "max": 70.7
+   },
+   "js_heap_used_mb": 21.45,
+   "main_thread_busy_pct": 99.8,
+   "script_pct": 95.2,
+   "diagnostics": {
+    "renderer": "three.js WebGL",
+    "three": "187",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "frames": 149,
+    "triangles": 64044,
+    "calls": 1124,
+    "geometries": 214,
+    "textures": 3,
+    "modelsLoaded": 44,
+    "modelsListed": 38,
+    "modelsUnlisted": [
+     "food_nasi",
+     "food_mie",
+     "food_kopi",
+     "food_goreng",
+     "food_telur",
+     "food_miegoreng"
+    ],
+    "glbFailures": [],
+    "npcs": 72,
+    "grid": 3,
+    "shadows": true,
+    "pixelRatio": 1.5
+   },
+   "page_errors": [],
+   "screenshot": "headless-default-B-three-g3-portrait-390x844.png",
+   "pick": {
+    "target": "warung:fridge",
+    "at": {
+     "x": 183.87330006694776,
+     "y": 380.14114595054633
+    },
+    "result": {
+     "id": "warung:fridge",
+     "x": 183.87330627441406,
+     "y": 380.1411437988281
+    }
+   },
+   "config": "headless-default",
+   "class": "hardware"
+  }
+ ],
+ "parity": {
+  "config": "headless-default",
+  "ticks": 10,
+  "node": {
+   "day": 1,
+   "minute": 1130,
+   "valid": true,
+   "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"
+  },
+  "browser_no_render": {
+   "day": 1,
+   "minute": 1130,
+   "valid": true,
+   "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"
+  },
+  "render_only_check": {
+   "before": "603dfdc9a4c4509191a6d27c043ee75b916b2df1dfd1c91248396b4e83387f4b",
+   "after": "603dfdc9a4c4509191a6d27c043ee75b916b2df1dfd1c91248396b4e83387f4b",
+   "frames": 60
+  },
+  "browser_render_grid1": {
+   "day": 1,
+   "minute": 1130,
+   "valid": true,
+   "hash": "a16a82767ef825bd282d65b80e3bd38e6b10dfeb0cab203b8bc2e5cdda2908d9"
+  },
+  "verdict": "PASS"
+ },
+ "bench_configs": [
+  "headless-default"
+ ]
+}
